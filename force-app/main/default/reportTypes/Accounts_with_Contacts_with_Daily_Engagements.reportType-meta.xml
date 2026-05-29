@@ -5,6 +5,10 @@
     <deployed>true</deployed>
     <description>Report Type for accounts, contacts and their engagements per day.</description>
     <join>
+        <join>
+            <outerJoin>true</outerJoin>
+            <relationship>ContactDailyMetric</relationship>
+        </join>
         <outerJoin>true</outerJoin>
         <relationship>Contacts</relationship>
     </join>
@@ -228,6 +232,16 @@
         <columns>
             <checkedByDefault>false</checkedByDefault>
             <field>SicDesc</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>OperatingHours</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>PersonActionCadenceState</field>
             <table>Account</table>
         </columns>
         <columns>
@@ -927,17 +941,182 @@
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
-            <field>Number_of_Locations_Rollup__c</field>
+            <field>X6Sense_Revenue_EST__c</field>
             <table>Account</table>
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
-            <field>Has_Activated_Orders__c</field>
+            <field>Primary_Industry_1__c</field>
             <table>Account</table>
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
-            <field>Segment__c</field>
+            <field>NumberOfEmployeesPickList__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>CustomerSegment__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Manually_Adjusted_Industrty__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Manually_Adjusted_Employees__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>US_Regions__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>MSA_Signed__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Potential_ACV_Of_Account__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>BDR_Target_Account_Validation__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>CMP_Tenant_ID__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AE_Target_Account_Validation__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Bypass_Territory_assignment__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>X6QA_First_Activity_by_AE__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>X6QA_Last_Activity_by_AE__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>X6QA_First_Activity_by_ISR__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>X6QA_Last_Activity_by_ISR__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Contact_Source_First_Touch__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Contact_Source_First_Touch_drilldown_1__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Contact_Source_First_Touch_drilldown_2__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Contact_Source_Recent_Touch__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Contact_Source_Recent_Touch_drilldown_1__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Contact_Source_Recent_Touch_drilldown_2__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>CMP_Namespace__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Is_6QA_Work_Status__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Customer_Start_Date__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Churn_Date__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Next_Renewal_Date__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Total_TCV_of_Active_Won_Opportunities__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Converted_Lead__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Bypass_Flow__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ARR__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Total_Recurring__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Total_One_time__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>LTV__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Bypass_Quote_Approve__c</field>
             <table>Account</table>
         </columns>
         <masterLabel>Accounts</masterLabel>
@@ -1160,6 +1339,11 @@
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
+            <field>ActionCadenceState</field>
+            <table>Account.Contacts</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
             <field>CreatedDate</field>
             <table>Account.Contacts</table>
         </columns>
@@ -1211,6 +1395,16 @@
         <columns>
             <checkedByDefault>false</checkedByDefault>
             <field>Jigsaw</field>
+            <table>Account.Contacts</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>FirstCallDateTime</field>
+            <table>Account.Contacts</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>FirstEmailDateTime</field>
             <table>Account.Contacts</table>
         </columns>
         <columns>
@@ -1888,9 +2082,224 @@
             <field>X6Sense_Job_Function__c</field>
             <table>Account.Contacts</table>
         </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Primary_Campaign_Source__c</field>
+            <table>Account.Contacts</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Lead_Source_First_touch__c</field>
+            <table>Account.Contacts</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Lead_Source_First_touch_drilldown_1__c</field>
+            <table>Account.Contacts</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Lead_Source_First_touch_drilldown_2__c</field>
+            <table>Account.Contacts</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Lead_Source_Recent_touch__c</field>
+            <table>Account.Contacts</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Lead_Source_Recent_touch_drilldown_1__c</field>
+            <table>Account.Contacts</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Lead_Source_Recent_touch_drilldown_2__c</field>
+            <table>Account.Contacts</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Contact_Role__c</field>
+            <table>Account.Contacts</table>
+        </columns>
         <masterLabel>Contacts</masterLabel>
     </sections>
     <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Date</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllEmailsTrackedSentCount</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllEmailsHardBouncedCount</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllEmailsSoftBouncedCount</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllEmailsBouncedCount</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllEmailsOutOfOfficeCount</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllCallsMeaningfulConnect</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllCallsNotInterested</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllCallsUnqualified</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllCallsLeftVoicemail</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllCallsCallBackLater</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllCallsUncategorized</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllTotalCallsCount</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>UniqueEmailsOpenedCount</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>UniqueEmailsRepliedCount</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>UniqueEmailsLinkClickedCount</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>DailyCutOffTimeStamp</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllEmailsUntrackedSentCount</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllEmailsSentCount</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllEmailsDeliveredCount</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>LinkClickTrackableSends</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>OpenTrackableSends</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ReplyTrackableSends</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>SoftBounceTrackableSends</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>HardBounceTrackableSends</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>OutOfOfficeTrackableSends</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>TrackableSendReplyRate</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>TrackableSendOpenRate</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>TrackableSendLinkClickRate</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>TrackableSendOutOfOfficeRate</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>TrackableSendSoftBounceRate</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>TrackableSendHardBounceRate</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllEmailsDeliveredRate</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>InboundEngagementsCount</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>OutboundEngagementsCount</field>
+            <table>Account.Contacts.ContactDailyMetric</table>
+        </columns>
         <masterLabel>Contact Daily Metrics</masterLabel>
     </sections>
 </ReportType>

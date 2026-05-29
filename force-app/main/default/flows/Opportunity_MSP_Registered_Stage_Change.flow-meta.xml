@@ -39,7 +39,7 @@
             </value>
         </inputParameters>
         <nameSegment>emailSimple</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <actionCalls>
         <name>Send_Email_For_Propose_Stage</name>
@@ -68,7 +68,7 @@
             </value>
         </inputParameters>
         <nameSegment>emailSimple</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <apiVersion>60.0</apiVersion>
     <assignments>
@@ -115,7 +115,7 @@
                 <leftValueReference>$Record.StageName</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Propose</stringValue>
+                    <stringValue>Proposing</stringValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -137,7 +137,7 @@
                 <leftValueReference>$Record.StageName</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Finalize</stringValue>
+                    <stringValue>Finalizing</stringValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -213,7 +213,7 @@
         <recordTriggerType>Update</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Active</status>
+    <status>Draft</status>
     <textTemplates>
         <name>BodyForFinalizeStage</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>

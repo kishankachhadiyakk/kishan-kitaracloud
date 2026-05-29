@@ -9,9 +9,10 @@
     <navType>Standard</navType>
     <tabs>standard-home</tabs>
     <tabs>standard-FlowRecord</tabs>
-    <tabs>Locations__c</tabs>
-    <tabs>InvoiceCustom__c</tabs>
-    <tabs>Child_Quote_Line__c</tabs>
+    <tabs>Nilesecure_Exception_Logs__c</tabs>
+    <tabs>standard-Monitor</tabs>
+    <tabs>standard-ActionHub</tabs>
+    <tabs>standard-FlowLogs</tabs>
     <uiType>Lightning</uiType>
     <utilityBar>FlowsApp_UtilityBar</utilityBar>
 </CustomApplication>

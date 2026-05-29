@@ -1,5 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Exception</name>
+        <label>Exception</label>
+        <locationX>440</locationX>
+        <locationY>431</locationY>
+        <actionName>FlowExceptionLog</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>FlowAPIName</name>
+            <value>
+                <stringValue>Lead_Update_CampaignMember_LeadStatus</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>FlowFaultMessage</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>LogEntryMessage</name>
+            <value>
+                <stringValue>Lead_Update_CampaignMember_LeadStatus</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>RecordID</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>FlowExceptionLog</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
     <apiVersion>58.0</apiVersion>
     <environments>Default</environments>
     <interviewLabel>Lead - Update CampaignMember.LeadStatus {!$Flow.CurrentDateTime}</interviewLabel>
@@ -28,6 +63,9 @@
         <label>Update CampaignMembers.LeadStatus</label>
         <locationX>176</locationX>
         <locationY>323</locationY>
+        <faultConnector>
+            <targetReference>Exception</targetReference>
+        </faultConnector>
         <inputAssignments>
             <field>Lead_Condition__c</field>
             <value>

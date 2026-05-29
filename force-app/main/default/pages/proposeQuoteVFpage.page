@@ -1,0 +1,536 @@
+<apex:page standardController="SBQQ__Quote__c" 
+           extensions="NileProposalController" 
+           renderAs="pdf" 
+           applyBodyTag="false"
+           standardStylesheets="false"
+           showHeader="false"
+           sidebar="false">
+    <head>
+        <style>
+            <apex:outputText rendered="{!showDraftBackground}">
+            @page {
+            background-image: url("{!URLFOR($Resource.draftImage)}");
+            background-repeat: repeat;
+            background-position: center center;
+            background-size: auto;	
+            
+                }
+            </apex:outputText>
+            @page{
+            size: letter;
+            <!--margin: 1in 0.75in 0.75in 0.75in;-->
+            margin: 0.75in 0.75in 1in 0.75in;
+            
+            @top-left {
+            content: element(pdfHeaderLeft);
+            }
+            
+            @top-center {
+            content: element(pdfHeaderCenter);
+            }
+            
+            @top-right {
+            content: element(pdfHeaderRight);
+            }
+            @bottom-left { content: element(pdfFooterCenter); }
+            }
+           
+            /* ---- Running footer ---- */
+            .pdf-footer-center { position: running(pdfFooterCenter); }
+            
+            body { 
+            font-family: Arial, Helvetica, sans-serif; 
+            font-size: 10pt; 
+            color: #000;
+            line-height: 1.4;
+            }
+            
+            .header {
+            margin-bottom: 20px;
+            }
+            
+            .header h1 {
+            font-size: 18pt;
+            margin: 0 0 10px 0;
+            font-weight: bold;
+            }
+            
+            .header .date {
+            font-size: 19pt;
+            margin-bottom: 15px;
+            text-align: right;
+            }
+            
+            .info-table {
+            width: 100%;
+            
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 11px;
+            }
+            
+            .info-table td {
+            border: 0px solid #000;
+            border-style: none;
+            vertical-align: top;
+            }
+            
+            .info-table td:first-child {
+            width: 35%;
+            
+            }
+            
+            .section-title {
+            text-decoration: underline;
+            margin: 20px 0 10px 0;
+            font-size: 9pt;
+            }
+            
+            .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 10px;
+            }
+            
+            .pricing-table th {
+            border: 1px solid #D8D8D8;
+            padding: 1px 4px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 10px;
+            }
+            
+            .pricing-table td {
+            border-left: 1px solid #D8D8D8;
+            border-right: 1px solid #D8D8D8;
+            border-top: none;
+            border-bottom: none;
+            padding: 0px 3px;
+            vertical-align: top;
+            font-size: 10px;
+            }
+            
+            .pricing-table tbody tr:last-child td {
+            border-bottom: 1px solid #D8D8D8 !important;
+            }
+            
+            .pricing-table td.number {
+            text-align: right;
+            }
+            
+            .pricing-table td.qty {
+            text-align: center;
+            }                        
+            
+            .subscription-details ul {
+            list-style-type: disc;
+            list-style-position: inside;
+            margin-left: 0px;
+            padding: 0;
+            margin-bottom: -14px;
+            }
+            
+            .subscription-details li {
+            margin-bottom: 2px;
+            line-height: 1.1; 
+            font-size: 10px;
+            text-indent: 5px;
+            }
+
+            .subscription-details table {
+            width: 100%;
+            border-collapse: collapse;
+            }
+            
+            .subscription-details td {
+            border: 1px solid #000;
+            font-size: 10px;
+            border-style: none;
+           
+            vertical-align: top;
+            }
+            
+            .subscription-details td:first-child {
+            width: 35%;
+            word-spacing: 5px;
+            }
+            
+            .site-metrics-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 9pt;
+            }
+            
+            .site-metrics-table th {
+            border: 1px solid #D8D8D8;
+            padding: 6px 4px;
+            
+            font-weight: bold;
+            text-align: left;
+            font-size: 10px;
+            }
+            
+            .site-metrics-table td {
+            border-left: 1px solid #D8D8D8;
+            border-right: 1px solid #D8D8D8;
+            border-top: none;
+            border-bottom: none;
+            padding: 0px 4px;
+            text-align: center;
+            font-size: 10px;
+            }
+            
+            .terms ul {
+            margin: 13px 0;
+            font-size: 10px;
+            }
+            
+            .terms li {
+            padding-left: 16px;
+            margin-bottom: 4px;
+            line-height: 1;
+            font-size: 10px;
+            }
+            
+            .termsP{
+            font-size: 10px;
+            }
+            
+            .signature {
+            margin-top: 20px;
+            font-size: 10px;
+            }
+            
+            .signature p {
+            margin: 3px 0;
+            }
+            
+            .footer-text {
+            text-align: center;
+            font-size: 9pt;
+            color: #666;
+            margin-top: 30px;
+            }
+            
+            a {
+            color: #FF0092;
+            text-decoration: underline;
+            }
+            
+.custom-bullet-list {
+    list-style-type: disc;
+    list-style-position: outside;
+    padding-left: 6px;
+            line-height: 1;
+            font-size: 10px;      
+    margin: 1px 0;
+}
+
+.custom-bullet-list li {
+    margin-left: 10px;     
+    margin-bottom: 2px;
+    font-size: 10px;
+}
+
+            
+            .watermark {
+            position: fixed;
+            top: 45%;
+            left: 25%;
+            transform: rotate(-45deg);
+            font-size: 75pt;
+            color: #CFCFCF;
+            opacity: 0.1;
+            z-index: -1;
+            font-weight: bold;
+            letter-spacing: 15px;
+            white-space: nowrap;
+            }
+            body {
+            page-break-after: avoid;
+            }
+            
+        </style>
+    </head>
+    <body>
+       <!-- <div class="watermark">DRAFT</div> -->
+        <!-- Header -->
+        <!-- PDF HEADER DEFINITIONS -->
+        <div style="position: running(pdfHeaderLeft);">
+            <img src="{!logoUrl}" height="40" width="81" style="margin-left:10px; margin-top:25px;"/>
+        </div>
+        
+        <div style="position: running(pdfHeaderCenter);
+                    font-size:15pt;
+                    font-weight:bold;
+                    color:#1f3c88;
+                    margin-top:25px;
+                    margin-left:10px;
+                    text-align:center;">
+            {!proposalTitle}
+
+        </div>
+        
+        <div style="position: running(pdfHeaderRight);
+                    font-size:12px;
+                    margin-top:25px;
+                    text-align:right;">
+            <apex:outputText value="{0,date,MMM dd, yyyy}">
+                <apex:param value="{!TODAY()}" />
+            </apex:outputText>
+        </div>
+        <div style="border-top:2px solid black; margin:10px 0;"></div>
+        
+         <!-- ===================== RUNNING FOOTER ===================== -->
+        <div class="pdf-footer-center" style="text-align:center; font-size:7.5pt; color:#666; margin-top:0.45in;">
+            
+            <!-- Line 1 -->
+            <div style="margin-right:1.5in;">
+                3590 N First St, Suite 300, San Jose, CA 95134, United States America
+            </div>
+            
+            <!-- Line 2 -->
+            <div style="margin-right:1.5in; padding-bottom:10px">
+                <a href="https://www.nilesecure.com">www.nilesecure.com</a>
+            </div>
+            
+            <!-- Gradient Image -->
+            <img src="{!URLFOR($Resource.Nile_OF_Footer)}"
+                 style="display:block; width:9.5in; margin:0; padding:0; margin-left:-0.75in;" />
+        </div>
+        
+        <!-- Quote Information Table -->
+        <table class="info-table">
+            <tr>
+                <td>Opportunity</td>
+                <td><strong>{!quote.SBQQ__Opportunity2__r.Name}</strong></td>
+            </tr>
+            <tr>
+                <td>Quote</td>
+                <td><strong>{!quote.Name}</strong></td>
+            </tr>
+            <tr>
+                
+                <td>{!IF(isCustomerProposal, 'Customer', 'Partner')}</td>
+
+              <!--  <td><strong>{!quote.Partner_Name_Formula__c}</strong></td>  -->
+                <td><strong>{!partnerOrCustomerName}</strong></td>
+
+            </tr>
+        </table>
+        
+        <!-- Pricing and Services Summary -->
+        <div class="section-title">Pricing and Services Summary</div>
+        <table class="pricing-table">
+            <colgroup>
+                <col style="width:22%;" />  <!-- Product Name -->
+                <col style="width:17%;" />  <!-- Location -->
+                <col style="width:8%;" />  <!-- Start Date -->
+                <col style="width:7%;" />   <!-- Term -->
+                <col style="width:8%;" />  <!-- End Date -->
+                <col style="width:5%;" />   <!-- Qty -->
+                <col style="width:8%;" />   <!-- Type -->
+                <col style="width:12%;" />  <!-- ACV -->
+                <col style="width:13%;" />  <!-- TCV -->
+            </colgroup>
+            
+            <thead>
+                <tr>
+                    <th>Product Name</th>
+                    <th>Location</th>
+                    <th>Start Date</th>
+                    <th>Term (mo)</th>
+                    <th>End Date</th>
+                    <th>Qty</th>
+                    <th>Type</th>
+                    <th>ACV</th>
+                    <th>TCV</th>
+                </tr>
+            </thead>
+            <tbody>
+                <apex:variable var="rowCount" value="{!0}" />
+                <apex:variable var="totalRows" value="{!parentLineItems.size}" />
+                <apex:repeat value="{!parentLineItems}" var="item">
+                    <tr>
+                        <td>{!item.SBQQ__ProductName__c}</td>
+                        <td>{!item.Location_Name__c}</td>
+                        <td class="qty">
+                            <apex:outputText value="{0,date,MMM dd, yyyy}">
+                                <apex:param value="{!item.SBQQ__StartDate__c}" />
+                            </apex:outputText>
+                        </td>
+                        <td class="qty">{!item.SBQQ__SubscriptionTerm__c}</td>
+                        <td class="qty">
+                            <apex:outputText value="{0,date,MMM dd, yyyy}">
+                                <apex:param value="{!item.SBQQ__EndDate__c}" />
+                            </apex:outputText>
+                        </td>
+                        <td class="qty">{!item.Quantity_Formula__c}</td>
+                        <td class="qty">{!item.SBQQ__SubscriptionType__c}</td>
+                        <td class="number">
+                            <apex:outputText value="{0, number, ###,##0.00}">
+                                <apex:param value="{!item.ACV_Price__c}" />
+                            </apex:outputText>
+                        </td>
+                        <td class="number">
+                            <apex:outputText value="{0, number, ###,##0.00}">
+                                <apex:param value="{!item.TCV_Price__c}" />
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                </apex:repeat>
+            </tbody>
+        </table>
+        <div style="border-bottom: 1px solid #D8D8D8; margin-top: -20px;"></div>
+
+       <!--   
+        <div class="section-title">Subscription details</div>
+        <div class="subscription-details">
+            <table>
+                <tr>
+                    <td>• &nbsp;&nbsp;&nbsp;&nbsp;  Subscription Term (months)</td>
+                    <td>{!quote.SBQQ__SubscriptionTerm__c}</td>
+                </tr>
+                <tr>
+                    <td>• &nbsp;&nbsp;&nbsp;&nbsp;   Billing frequency</td>
+                    <td>{!quote.SBQQ__BillingFrequency__c}</td>
+                </tr>
+                <tr>
+                    <td>•  Payment terms (days)</td>
+                    <td>{!quote.SBQQ__PaymentTerms__c}</td>
+                </tr>
+                <tr>
+                    <td>•  Renewal Term (months)</td>
+                    <td>{!quote.SBQQ__RenewalTerm__c}</td>
+                </tr>
+            </table>
+        </div>  -->
+        <div class="section-title">Subscription details</div>
+        <div class="subscription-details">
+            <ul>                
+                <li><b> &nbsp;&nbsp;  Subscription Term (months)   </b><span style="margin-left: 48px;">{!quote.SBQQ__SubscriptionTerm__c}</span></li>
+                <li><b> &nbsp;&nbsp;  Billing frequency </b><span style="margin-left: 100px;">{!quote.SBQQ__BillingFrequency__c}</span></li>
+                <li><b> &nbsp;&nbsp;  Payment terms (days)</b><span style="margin-left: 80px;">{!quote.SBQQ__PaymentTerms__c}</span></li>
+                <li><b> &nbsp;&nbsp;  Renewal Term (months)</b><span style="margin-left: 70px;">{!quote.SBQQ__RenewalTerm__c}</span></li>        
+            </ul>
+        </div>
+
+        <!-- Site Metrics (Conditional - only show if ACV_NAS__c is not $0.00) -->
+        <apex:outputPanel rendered="{!showSiteMetrics}">
+            <div class="section-title">Site metrics</div>
+            <table class="site-metrics-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Locations Name</th>
+                        <th>Building Type</th>
+                        <th>Sq Ft per Floor</th>
+                        <th>Number of Floors</th>
+                        <th>Number of Closets per Floor</th>
+                        <th>Number of Wired Ports per Floor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <apex:repeat value="{!uniqueLocations}" var="loc">
+                        <tr>
+                            <td>{!loc.UL_Sequence__c}</td>
+                            <td>{!loc.Locations__r.Name}</td>
+                            <td>{!loc.Locations__r.Building_Type__c}</td>
+                            <td>
+                                <apex:outputText value="{0, number, ###,###}">
+                                    <apex:param value="{!loc.Locations__r.Sq_ft_per_Floor__c}" />
+                                </apex:outputText>
+                            </td>
+                            <td>{!loc.Locations__r.Number_of_Floors__c}</td>
+                            <td>{!loc.Locations__r.Number_of_Closets_per_floor__c}</td>
+                            <td>{!loc.Locations__r.Wired_ports_per_floor__c}</td>
+                        </tr>
+                    </apex:repeat>
+                </tbody>
+            </table>
+                    <div style="border-bottom: 1px solid #D8D8D8; margin-top: -20px;"></div>
+        </apex:outputPanel>
+        
+        <!-- Customer's 1:1 BOM -->
+        <apex:outputPanel rendered="{!showCustomerBOM}">
+    <div class="section-title">Customer's 1:1 BOM</div>
+
+    <ul class="custom-bullet-list">
+        <apex:repeat value="{!customerBOMRows}" var="row">
+            <li>
+                <table width="100%" style="border-collapse:collapse;">
+                    <tr>
+                        <td width="30%"> &nbsp;&nbsp; &nbsp;&nbsp;{!row.label}</td>
+                        <td width="70%">
+                            {!row.value}
+                        </td>
+                    </tr>
+                </table>
+            </li>
+        </apex:repeat>
+    </ul>
+</apex:outputPanel>
+
+
+        
+        <!-- Terms and Conditions -->
+        <div class="section-title">Terms and Conditions</div>
+        <div class="terms">
+            <ul>
+                <li> &nbsp;&nbsp; &nbsp;&nbsp;  Price is determined based on the Service and Subscription term commitment outlined above, and the customer's provided site metrics or the &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; listed custom-BOM. Any deviation from these factors would imply revisiting the pricing.</li>
+                <li> &nbsp;&nbsp; &nbsp;&nbsp;  Currency: US Dollar (USD).</li>
+                <li> &nbsp;&nbsp; &nbsp;&nbsp;  The first invoice will be generated upon the start of the Services term and will be issued on the 1st of the following month.</li>
+                <li> &nbsp;&nbsp; &nbsp;&nbsp;  
+                    Proposal is valid until &nbsp;
+                    <apex:outputText value="{0,date,MMM dd, yyyy}">
+                        <apex:param value="{!quote.SBQQ__ExpirationDate__c}" />
+                    </apex:outputText>.
+                </li>
+                <li> &nbsp;&nbsp; &nbsp;&nbsp;  Price does not include cabling, or any other deployment services.</li>
+                <li> &nbsp;&nbsp; &nbsp;&nbsp;  Price does not include customs, any applicable logistics costs, or any applicable taxes.</li>
+                <li> &nbsp;&nbsp; &nbsp;&nbsp;  Price excludes any other infrastructure integration or migration dependencies that are not Nile's responsibilities.</li>
+                <li> &nbsp;&nbsp; &nbsp;&nbsp;  Expedited shipping is available at an additional cost.</li>
+                
+                <li> &nbsp;&nbsp; &nbsp;&nbsp; {!subscriptionAgreementPrefix}                    
+                    <a href="https://nilesecure.com/termsandconditions"
+                       target="_blank"
+                       style="color:#e6007e;
+                              text-decoration:underline;
+                              display:inline;
+                              {!IF(isCustomerProposal, '', 'margin-left:18px;')}">
+                        https://nilesecure.com/termsandconditions
+                    </a>
+                    ('Agreement').
+                </li>
+
+    
+               <!---     <br/>
+                    <span style="padding-left: 18px; display: inline-block;">
+                        <a href="https://nilesecure.com/termsandconditions">https://nilesecure.com/termsandconditions
+                        </a>
+                    </span>
+                    ('Agreement').  
+                </li> -->
+            </ul>
+        </div>
+        
+        <!-- Closing -->
+        <p class="termsP">Please review the proposal and let us know if you have any questions or if you would like to discuss it further.</p>
+        
+        <!-- Signature Block -->
+        <div class="signature">
+            <p>Best,</p>
+            <p>{!quote.SBQQ__SalesRep__r.Name}</p>
+            <p>{!quote.SBQQ__SalesRep__r.Title}</p>
+            <p>{!quote.SBQQ__SalesRep__r.Email}</p>
+            <p>{!quote.SBQQ__SalesRep__r.Phone}</p>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer-text">
+            
+        </div>
+    </body>
+</apex:page>

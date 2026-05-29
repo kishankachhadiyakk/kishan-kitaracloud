@@ -1,0 +1,10 @@
+.slds-spinner_container {
+    background-color: transparent !important;
+}
+
+/* If it's the modal overlay specifically */
+.modal-container .slds-spinner_container,
+.slds-modal__container .slds-spinner_container {
+    background-color: transparent !important;
+    backdrop-filter: none !important;
+}

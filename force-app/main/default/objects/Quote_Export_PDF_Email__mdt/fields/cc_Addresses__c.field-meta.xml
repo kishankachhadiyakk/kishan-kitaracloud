@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>cc_Addresses__c</fullName>
+    <description>This Field used to add Email Address for CC Address in Send Export PDF Email Button</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>This Field used to add Email Address for CC Address in Send Export PDF Email Button</inlineHelpText>
+    <label>cc Addresses</label>
+    <length>32768</length>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

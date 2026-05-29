@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AuthProvider xmlns="http://soap.sforce.com/2006/04/metadata">
+    <authorizeUrl>https://nileglobal--uat.sandbox.my.salesforce.com/services/oauth2/authorize</authorizeUrl>
+    <consumerKey>3MVG96Vhuar0sPRoP4dgaYuyt8Y4orvVg7F8CRfYGYht8qOqWHtGj3_hQ5mHKu9UHqa3DVEHsH8AO9o7utNrR</consumerKey>
+    <consumerSecret>Placeholder_Value</consumerSecret>
+    <friendlyName>ToolingAPI_AuthProvider</friendlyName>
+    <includeOrgIdInIdentifier>true</includeOrgIdInIdentifier>
+    <isPkceEnabled>true</isPkceEnabled>
+    <providerType>Salesforce</providerType>
+    <requireMfa>false</requireMfa>
+    <sendAccessTokenInHeader>false</sendAccessTokenInHeader>
+    <sendClientCredentialsInHeader>false</sendClientCredentialsInHeader>
+    <sendSecretInApis>true</sendSecretInApis>
+    <tokenUrl>https://nileglobal--uat.sandbox.my.salesforce.com/services/oauth2/token</tokenUrl>
+</AuthProvider>

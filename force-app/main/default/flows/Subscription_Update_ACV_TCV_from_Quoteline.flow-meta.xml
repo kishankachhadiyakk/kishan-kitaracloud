@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <environments>Default</environments>
+    <formulas>
+        <name>Acv</name>
+        <dataType>Currency</dataType>
+        <expression>IF(
+    ISBLANK($Record.SBQQ__OriginalQuoteLine__c),
+
+    /* Original is blank → use Quote Line, prorate for partial year but cap at 1 year */
+    (
+        ( $Record.SBQQ__QuoteLine__r.ACV_Price__c
+          / $Record.SBQQ__QuoteLine__r.SBQQ__Quantity__c )
+        * MIN({!$Record.SBQQ__ProrateMultiplier__c}, 1)
+        * $Record.SBQQ__Quantity__c
+    ),
+
+    IF(
+        $Record.SBQQ__OriginalQuoteLine__c != $Record.SBQQ__QuoteLine__c,
+
+        /* Amendment with a different original line → use original line&apos;s ACV per unit */
+        (
+            ( $Record.SBQQ__OriginalQuoteLine__r.ACV_Price__c
+              / $Record.SBQQ__OriginalQuoteLine__r.SBQQ__Quantity__c )
+            * MIN({!$Record.SBQQ__ProrateMultiplier__c}, 1)
+            * $Record.SBQQ__Quantity__c
+        ),
+
+        /* Same line → straight ACV (annualized, no term multiplication) */
+        $Record.SBQQ__QuoteLine__r.ACV_Price__c
+    )
+)</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>Prorate</name>
+        <dataType>Number</dataType>
+        <expression>(
+  (
+    ( YEAR({!$Record.SBQQ__EndDate__c}) - YEAR({!$Record.SBQQ__StartDate__c}) ) * 12
+    + ( MONTH({!$Record.SBQQ__EndDate__c}) - MONTH({!$Record.SBQQ__StartDate__c}) )
+  )
+  +
+  ( DAY({!$Record.SBQQ__EndDate__c}) - DAY({!$Record.SBQQ__StartDate__c}) + 1 ) / (365/12)
+) / 12</expression>
+        <scale>6</scale>
+    </formulas>
+    <formulas>
+        <name>Tcv</name>
+        <dataType>Currency</dataType>
+        <expression>IF(
+    ISBLANK($Record.SBQQ__OriginalQuoteLine__c),
+
+    /* If Original is blank → use Quote Line TCV */
+    (
+            ($Record.SBQQ__QuoteLine__r.ACV_Price__c/
+             $Record.SBQQ__QuoteLine__r.SBQQ__Quantity__c
+            )
+            * {!$Record.SBQQ__ProrateMultiplier__c}
+            * $Record.SBQQ__Quantity__c
+        ),
+
+    IF(
+        $Record.SBQQ__OriginalQuoteLine__c != $Record.SBQQ__QuoteLine__c,
+
+        (
+            ($Record.SBQQ__OriginalQuoteLine__r.ACV_Price__c/
+             $Record.SBQQ__OriginalQuoteLine__r.SBQQ__Quantity__c
+            )
+            * {!$Record.SBQQ__ProrateMultiplier__c}
+            * $Record.SBQQ__Quantity__c
+        ),
+
+        $Record.SBQQ__QuoteLine__r.TCV_Price__c
+    )
+)</expression>
+        <scale>2</scale>
+    </formulas>
+    <interviewLabel>Subscription - Update ACV &amp; TCV from Quoteline {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Subscription - Update ACV &amp; TCV from Quoteline</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Subscription</name>
+        <label>Update Subscription</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>ACV__c</field>
+            <value>
+                <elementReference>Acv</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Total_Contract_Value__c</field>
+            <value>
+                <elementReference>Tcv</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Subscription</targetReference>
+        </connector>
+        <object>SBQQ__Subscription__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

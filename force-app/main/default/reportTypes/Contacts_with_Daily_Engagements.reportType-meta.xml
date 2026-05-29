@@ -4,6 +4,10 @@
     <category>other</category>
     <deployed>true</deployed>
     <description>Report Type for contacts and their engagements per day.</description>
+    <join>
+        <outerJoin>true</outerJoin>
+        <relationship>ContactDailyMetric</relationship>
+    </join>
     <label>Contacts with Daily Engagements</label>
     <sections>
         <columns>
@@ -228,6 +232,11 @@
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
+            <field>ActionCadenceState</field>
+            <table>Contact</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
             <field>CreatedDate</field>
             <table>Contact</table>
         </columns>
@@ -279,6 +288,16 @@
         <columns>
             <checkedByDefault>false</checkedByDefault>
             <field>Jigsaw</field>
+            <table>Contact</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>FirstCallDateTime</field>
+            <table>Contact</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>FirstEmailDateTime</field>
             <table>Contact</table>
         </columns>
         <columns>
@@ -956,9 +975,224 @@
             <field>X6Sense_Job_Function__c</field>
             <table>Contact</table>
         </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Primary_Campaign_Source__c</field>
+            <table>Contact</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Lead_Source_First_touch__c</field>
+            <table>Contact</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Lead_Source_First_touch_drilldown_1__c</field>
+            <table>Contact</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Lead_Source_First_touch_drilldown_2__c</field>
+            <table>Contact</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Lead_Source_Recent_touch__c</field>
+            <table>Contact</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Lead_Source_Recent_touch_drilldown_1__c</field>
+            <table>Contact</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Lead_Source_Recent_touch_drilldown_2__c</field>
+            <table>Contact</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Contact_Role__c</field>
+            <table>Contact</table>
+        </columns>
         <masterLabel>Contacts</masterLabel>
     </sections>
     <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Date</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllEmailsTrackedSentCount</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllEmailsHardBouncedCount</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllEmailsSoftBouncedCount</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllEmailsBouncedCount</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllEmailsOutOfOfficeCount</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllCallsMeaningfulConnect</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllCallsNotInterested</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllCallsUnqualified</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllCallsLeftVoicemail</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllCallsCallBackLater</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllCallsUncategorized</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllTotalCallsCount</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>UniqueEmailsOpenedCount</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>UniqueEmailsRepliedCount</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>UniqueEmailsLinkClickedCount</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>DailyCutOffTimeStamp</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllEmailsUntrackedSentCount</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllEmailsSentCount</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllEmailsDeliveredCount</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>LinkClickTrackableSends</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>OpenTrackableSends</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ReplyTrackableSends</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>SoftBounceTrackableSends</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>HardBounceTrackableSends</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>OutOfOfficeTrackableSends</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>TrackableSendReplyRate</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>TrackableSendOpenRate</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>TrackableSendLinkClickRate</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>TrackableSendOutOfOfficeRate</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>TrackableSendSoftBounceRate</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>TrackableSendHardBounceRate</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>AllEmailsDeliveredRate</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>InboundEngagementsCount</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>OutboundEngagementsCount</field>
+            <table>Contact.ContactDailyMetric</table>
+        </columns>
         <masterLabel>Contact Daily Metrics</masterLabel>
     </sections>
 </ReportType>

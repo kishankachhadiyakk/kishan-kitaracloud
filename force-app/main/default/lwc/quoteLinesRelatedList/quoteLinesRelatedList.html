@@ -1,0 +1,114 @@
+<template>
+    <lightning-card>
+        <template if:true={groupedData}>
+            <div class="kanban-board">
+                <template for:each={groupedData} for:item="group">
+                    <div key={group.location} class="kanban-column">
+                        <!-- Location Header with Link -->
+                        <div class="column-header">
+                            <a href={group.locationUrl} class="location-link" target="_blank">
+                                <h2 class="location-title">{group.location}</h2>
+                            </a>
+                            <span class="item-count">{group.count}</span>
+                        </div>
+                        <div class="progress-bar"></div>
+
+                        <!-- Single Card with All Products -->
+                        <div class="cards-container">
+                            <div class="quote-card">
+                                <div class="products-list">
+                                    <template for:each={group.rows} for:item="line">
+                                        <div key={line.Id} class="product-item">
+                                            <span class="product-bullet">•</span>
+                                            <p class="product-link" data-id={line.Id} onclick={handleProductClick}>
+                                                {line.SBQQ__Product__r.Name}
+                                            </p>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <template if:false={groupedData}>
+            <div class="slds-p-around_medium slds-text-align_center">
+                <p>No Quote Lines found.</p>
+            </div>
+        </template>
+
+        <!-- Modal -->
+        <template if:true={isModalOpen}>
+            <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open custom-modal">
+                <div class="slds-modal__container custom-modal-container">
+
+                    <!-- Modal Header -->
+                    <header class="slds-modal__header custom-modal-header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="Close" onclick={closeModal}>
+                            <lightning-icon icon-name="utility:close" alternative-text="close" size="small"></lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 class="slds-text-heading_medium">{selectedLine.SBQQ__Product__r.Name}</h2>
+                    </header>
+
+                    <!-- Modal Body -->
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <div class="two-column-grid">
+                            <!-- Left Section -->
+                            <div class="modal-section">
+                                <p><strong>Quote:</strong> <a href={selectedLine.quoteUrl} class="record-link" target="_blank">{selectedLine.SBQQ__Quote__r.Name}</a></p>
+                                <p><strong>Account:</strong> <a href={selectedLine.accountUrl} class="record-link" target="_blank">{selectedLine.SBQQ__Quote__r.SBQQ__Account__r.Name}</a></p>
+                                <p><strong>Location:</strong> <a href={selectedLine.locationUrl} class="record-link" target="_blank">{selectedLine.Locations__r.Name}</a></p>
+                                <p><strong>Effective Subscription Term:</strong> {selectedLine.SBQQ__EffectiveSubscriptionTerm__c}</p>
+                                <p><strong>Start Date:</strong> {selectedLine.SBQQ__StartDate__c}</p>
+                                <p><strong>End Date:</strong> {selectedLine.SBQQ__EndDate__c}</p>
+                                <p><strong>Duration New:</strong> {selectedLine.Duration_New__c}</p>
+                                <p><strong>Duration:</strong> {selectedLine.Duration__c}</p>
+                                <p><strong>AP Density:</strong> {selectedLine.AP_Density__c}</p>
+                                <p><strong>Building Name:</strong> {selectedLine.Building_Name__c}</p>
+                            </div>
+
+                            <!-- Right Section -->
+                            <div class="modal-section">
+                                <p><strong>Sqft per Floor:</strong> {selectedLine.Sqft_per_floor__c}</p>
+                                <p><strong>Number of Floors:</strong> {selectedLine.Number_of_Floors__c}</p>
+                                <p><strong>No of Closets per Floor:</strong> {selectedLine.No_of_Closets_per_Floor__c}</p>
+                                <p><strong>ACV (Price):</strong> {selectedLine.ACV_Price__c}</p>
+                                <p><strong>TCV (Price):</strong> {selectedLine.TCV_Price__c}</p>
+                                <p><strong>NSB Model:</strong> {selectedLine.NSB_Model__c}</p>
+                                <p><strong>Service Type:</strong> {selectedLine.Service_Type__c}</p>
+                                <p><strong>Building Type:</strong> {selectedLine.Building_Type__c}</p>
+                                <p><strong>SQFT AP for Building:</strong> {selectedLine.SQFT_AP_for_Building__c}</p>
+                                <p><strong>Additional Discount:</strong> {selectedLine.SBQQ__AdditionalDiscount__c}</p>
+                                <p><strong>Quantity:</strong> {selectedLine.SBQQ__Quantity__c}</p>
+                            </div>
+
+                            <div class="modal-section">
+                                <p><strong>Wireless AP Tunnels:</strong> {selectedLine.Wireless_AP_Tunnels__c}</p>
+                                <p><strong>Wired Ports:</strong> {selectedLine.Wired_Ports__c}</p>
+                                <p><strong>AP Indoor Count:</strong> {selectedLine.AP_Indoor_Count__c}</p>
+                                <p><strong>AP Indoor6E Count:</strong> {selectedLine.AP_Indoor6E_Count__c}</p>
+                                <p><strong>AP Outdoor Count:</strong> {selectedLine.AP_Outdoor_Count__c}</p>
+                                <p><strong>Headend Count:</strong> {selectedLine.Headend_Count__c}</p>
+                                <p><strong>Sensor Count:</strong> {selectedLine.Sensor_Count__c}</p>
+                                <p><strong>AS NSW 200:</strong> {selectedLine.AS_NSW_200__c}</p>
+                                <p><strong>AS NSW 250:</strong> {selectedLine.AS_NSW_250__c}</p>
+                                <p><strong>AS NSW 1000:</strong> {selectedLine.AS_NSW_1000__c}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Footer -->
+                    <footer class="slds-modal__footer">
+                        <lightning-button variant="neutral" label="Close" onclick={closeModal}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+    </lightning-card>
+</template>

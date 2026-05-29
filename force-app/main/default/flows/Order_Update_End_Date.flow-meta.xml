@@ -1,5 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>FlowExceptionLog</name>
+        <label>FlowExceptionLog</label>
+        <locationX>440</locationX>
+        <locationY>539</locationY>
+        <actionName>FlowExceptionLog</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>FlowAPIName</name>
+            <value>
+                <stringValue>Order_Update_End_Date</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>FlowFaultMessage</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>LogEntryMessage</name>
+            <value>
+                <stringValue>Order_Update_End_Date</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>RecordID</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>FlowExceptionLog</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
     <apiVersion>62.0</apiVersion>
     <description>Update Order End Date with the latest end dates among Order Products.
 It runs only once after Order creation, as end dates are not editable once the Order is activated.</description>
@@ -29,8 +64,8 @@ It runs only once after Order creation, as end dates are not editable once the O
         <description>Get Order Product that has the latest End Date</description>
         <name>Get_Order_Products</name>
         <label>Get Order Products</label>
-        <locationX>314</locationX>
-        <locationY>276</locationY>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Update_End_Date</targetReference>
@@ -53,8 +88,11 @@ It runs only once after Order creation, as end dates are not editable once the O
         <description>Update Order End Date with the latest End Date in Order Products</description>
         <name>Update_End_Date</name>
         <label>Update End Date</label>
-        <locationX>314</locationX>
-        <locationY>384</locationY>
+        <locationX>176</locationX>
+        <locationY>431</locationY>
+        <faultConnector>
+            <targetReference>FlowExceptionLog</targetReference>
+        </faultConnector>
         <inputAssignments>
             <field>EndDate</field>
             <value>
@@ -63,37 +101,22 @@ It runs only once after Order creation, as end dates are not editable once the O
         </inputAssignments>
         <inputReference>$Record</inputReference>
     </recordUpdates>
-    <recordUpdates>
-        <name>Update_Quote_Lookup</name>
-        <label>Update Quote Lookup</label>
-        <locationX>50</locationX>
-        <locationY>276</locationY>
-        <inputAssignments>
-            <field>SBQQ__Quote__c</field>
-            <value>
-                <elementReference>$Record.Opportunity.SBQQ__PrimaryQuote__r.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputReference>$Record</inputReference>
-    </recordUpdates>
     <start>
-        <locationX>56</locationX>
+        <locationX>50</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Update_Quote_Lookup</targetReference>
+            <targetReference>Get_Order_Products</targetReference>
         </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>EndDate</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
         <object>Order</object>
-        <recordTriggerType>Create</recordTriggerType>
-        <scheduledPaths>
-            <name>Run_after_2_minute</name>
-            <connector>
-                <targetReference>Get_Order_Products</targetReference>
-            </connector>
-            <label>Run after 2 minute</label>
-            <offsetNumber>2</offsetNumber>
-            <offsetUnit>Minutes</offsetUnit>
-            <timeSource>RecordTriggerEvent</timeSource>
-        </scheduledPaths>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>

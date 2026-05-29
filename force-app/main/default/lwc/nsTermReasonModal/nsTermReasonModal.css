@@ -1,0 +1,9 @@
+.slds-text-color_error {
+    color: #c23934;
+    font-weight: 600;
+}
+
+.slds-modal__container {
+    width: 44rem;
+    max-width: 90vw;
+}

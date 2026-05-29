@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RemoteSiteSetting xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>This site used for Order Shipping Country is KSA</description>
+    <disableProtocolSecurity>false</disableProtocolSecurity>
+    <isActive>true</isActive>
+    <url>https://cleo.dev-group-42.dev-migration-us-west-1.g.nile-global.cloud</url>
+</RemoteSiteSetting>

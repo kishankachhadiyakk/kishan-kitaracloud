@@ -128,7 +128,7 @@ public class OpportunityTerritoryAssignmentBatchTest {
             Opportunity opportunityObj = new Opportunity(
 	        AccountId = accountObj.Id,
 	        Name = 'Test Opportunity - Default Territory',
-	        StageName = 'Discover',
+	        StageName = 'Qualifying',
 	        Probability = 10,
 	        CloseDate =  Date.valueOf('2024-04-30'),
 	        Type = 'New Business',

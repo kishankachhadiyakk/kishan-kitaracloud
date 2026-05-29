@@ -1,0 +1,7 @@
+<apex:page standardController="sbaa__Approval__c"
+           extensions="sbaa.ApprovalExtController"
+           action="{!onApprove}"
+           showHeader="false"
+           sidebar="false">
+    Approved
+</apex:page>

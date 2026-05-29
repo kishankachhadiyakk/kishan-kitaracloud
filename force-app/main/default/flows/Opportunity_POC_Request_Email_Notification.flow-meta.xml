@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Opportunity_POC_Request_Email_Notification</name>
+        <label>Opportunity : POC Request Email Notification</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>FlowExceptionLog</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>FlowAPIName</name>
+            <value>
+                <stringValue>Opportunity : POC Request Email Notification</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>FlowFaultMessage</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>LogEntryMessage</name>
+            <value>
+                <stringValue>Error in Flow - Opportunity : POC Request Email Notification</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>RecordID</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>FlowExceptionLog</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <actionCalls>
+        <name>Send_POC_Request_Emails</name>
+        <label>Send POC Request Emails</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>OpportunityPOCRequestEmailInvoker</actionName>
+        <actionType>apex</actionType>
+        <faultConnector>
+            <targetReference>Opportunity_POC_Request_Email_Notification</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>oppIds</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>OpportunityPOCRequestEmailInvoker</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>64.0</apiVersion>
+    <description>This Flow Used to Send Email to owner with 1 Minute delay Using Apex</description>
+    <environments>Default</environments>
+    <interviewLabel>Opportunity : POC Request Email Notification {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Opportunity : POC Request Email Notification</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>POC</stringValue>
+            </value>
+        </filters>
+        <object>Opportunity</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <scheduledPaths>
+            <name>X1_minute_delay</name>
+            <connector>
+                <targetReference>Send_POC_Request_Emails</targetReference>
+            </connector>
+            <label>1 minute delay</label>
+            <offsetNumber>1</offsetNumber>
+            <offsetUnit>Minutes</offsetUnit>
+            <recordField>CreatedDate</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

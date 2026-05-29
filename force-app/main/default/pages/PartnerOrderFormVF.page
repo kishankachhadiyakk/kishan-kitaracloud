@@ -1,0 +1,676 @@
+<apex:page standardController="SBQQ__Quote__c"
+           extensions="NileCustomerOrderFormController"
+           renderAs="pdf"
+           applyBodyTag="false"
+           standardStylesheets="false"
+           showHeader="false"
+           sidebar="false">
+    <head>
+        <style>
+            /* ---- Draft watermark ---- */
+            <apex:outputText rendered="{!showDraftBackground}">
+                @page {
+                background-image: url("{!URLFOR($Resource.draftImage)}");
+                background-repeat: repeat;
+                background-position: center center;
+                background-size: auto;
+                }
+            </apex:outputText>
+            
+            @page {
+            size: letter;
+            margin: 0.75in 0.75in 1in 0.75in;
+            
+            @top-left   { content: element(pdfHeaderLeft);   }
+            @top-center { content: element(pdfHeaderCenter); }
+            @top-right  { content: element(pdfHeaderRight);  }
+            @bottom-left { content: element(pdfFooterCenter); }
+            }
+            
+            body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 8pt;
+            color: #000;
+            line-height: 1.3;
+            }
+            
+            /* ---- Running header ---- */
+            .pdf-header-left   { position: running(pdfHeaderLeft);   }
+            .pdf-header-center { position: running(pdfHeaderCenter); }
+            .pdf-header-right  { position: running(pdfHeaderRight);  }
+            
+            /* ---- Running footer ---- */
+            .pdf-footer-center { position: running(pdfFooterCenter); }
+            
+            /* ---- Section title: bold + underline ---- */
+            .section-title {
+            text-decoration: underline;
+            font-weight: bold;
+            margin: 10px 0 4px 0;
+            font-size: 11pt;
+            }
+            
+            /* ---- Thin gray divider between sections ---- */
+            .section-divider {
+            border: none;
+            border-top: 0.5px solid #000;
+            margin: 6px 0 6px 0;
+            }
+            
+            /* ---- Header info table ---- */
+            .info-table {
+            width: 70%;
+            margin: 0 auto 2px auto;
+            border-collapse: collapse;
+            font-size: 8pt;
+            }
+            .info-table td {
+            border: none;
+            vertical-align: top;
+            padding: 1px 4px;
+            font-weight: normal;
+            }
+            
+            /* ---- Contact block ---- */
+            .contact-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 8pt;
+            }
+            .contact-table td {
+            border: 0.5px solid #000;
+            vertical-align: top;
+            padding: 4px 6px;
+            }
+            
+            /* ---- Subscription Terms ---- */
+            .terms-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 6px;
+            font-size: 8pt;
+            border: 0.5px solid #000;
+            }
+            .terms-table td {
+            border: none;
+            padding: 3px 5px;
+            vertical-align: top;
+            }
+            .terms-table tr:first-child td {
+            border-top: none;
+            }
+            .terms-table td.lbl {
+            font-weight: normal;
+            background-color: transparent;
+            }
+            
+            /* ---- Summary of Services ---- */
+            .services-wrap {
+            width: 100%;
+            border-collapse: collapse;
+            border: 0.5px solid #000;
+            margin-bottom: 6px;
+            font-size: 8pt;
+            }
+            .services-wrap thead tr th {
+            background-color: #1F5AA6;
+            color: #ffffff;
+            border: 0.5px solid #1F5AA6;
+            padding: 3px 5px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 8pt;
+            }
+            .services-wrap thead tr th.left {
+            text-align: left;
+            }
+            .services-wrap tbody tr td {
+            border-left: none;
+            border-right: none;
+            border-bottom: none;
+            padding: 2px 5px;
+            vertical-align: top;
+            font-size: 8pt;
+            }
+            .services-wrap tbody tr:first-child td {
+            border-top: none;
+            }
+            .services-wrap td.num  { text-align: right;  }
+            .services-wrap td.ctr  { text-align: center; }
+            
+            .services-wrap tr.totals-row td {
+            border-top: none;
+            padding: 2px 5px;
+            font-weight: bold;
+            font-size: 8pt;
+            }
+            .services-wrap tr.totals-row td.lbl {
+            text-align: left;
+            }
+            .services-wrap tr.totals-row td.val {
+            text-align: right;
+            }
+            
+            /* ---- Location Details ---- */
+            .location-wrap {
+            width: 100%;
+            border-collapse: collapse;
+            border: 0.5px solid #000;
+            margin-bottom: 6px;
+            font-size: 8pt;
+            table-layout: fixed;
+            }
+            .location-wrap thead tr th {
+            background-color: #1F5AA6;
+            color: #ffffff;
+            border: 0.5px solid #1F5AA6;
+            padding: 3px 5px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 8pt;
+            }
+            .location-wrap thead tr th.left {
+            text-align: left;
+            }
+            .location-wrap tbody tr td {
+            border-left: none;
+            border-right: none;
+            border-bottom: none;
+            padding: 2px 5px;
+            vertical-align: top;
+            font-size: 8pt;
+            text-align: center;
+            }
+            .location-wrap tbody tr:first-child td {
+            border-top: none;
+            }
+            
+            /* ---- T numbered list ---- */
+            .tc-list {
+            list-style-type: decimal;
+            list-style-position: outside;
+            padding-left: 18px;
+            margin: 4px 0;
+            }
+            .tc-list li {
+            margin-bottom: 4px;
+            line-height: 1.3;
+            font-size: 8pt;
+            }
+            
+            /* ---- Signature block ---- */
+            .sig-header {
+            font-weight: bold;
+            font-size: 8pt;
+            margin: 8px 0 6px 6px;
+            }
+            .sig-cols {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 8pt;
+            margin-top: 4px;
+            }
+            .sig-cols td {
+            border: none;
+            vertical-align: top;
+            padding: 0;
+            width: 50%;
+            }
+            .sig-inner {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 8pt;
+            padding: 0 6px;
+            }
+            .sig-inner td {
+            border: none;
+            padding: 1px 4px;
+            vertical-align: top;
+            }
+            .sig-inner td.row-label {
+            width: 22%;
+            white-space: nowrap;
+            }
+            .sig-inner td.row-line {
+            width: 78%;
+            border-bottom: none;
+            height: auto;
+            }
+            .sig-inner td.row-val {
+            width: 78%;
+            }
+            
+            a {
+            color: #e6007e;
+            text-decoration: underline;
+            }
+            
+            .footer-address {
+            text-align: center;
+            font-size: 7.5pt;
+            color: #666;
+            }
+            
+            p.closing {
+            font-size: 8pt;
+            margin: 8px 0 4px 0;
+            }
+        </style>
+    </head>
+    <body>
+        
+        <!-- ===================== RUNNING HEADER ===================== -->
+        <div class="pdf-header-left">
+            <img src="{!logoUrl}" height="38" width="77"
+                 style="margin-top:16px;" />
+        </div>
+        
+        <div class="pdf-header-center"
+             style="font-size:13pt; font-weight:bold; color:#1F5AA6;
+                    margin-top:18px; text-align:center;">
+            Customer Order Form
+        </div>
+        
+        <div class="pdf-header-right"></div>
+        
+        <!-- ===================== RUNNING FOOTER ===================== -->
+        <div class="pdf-footer-center" style="text-align:center; font-size:7.5pt; color:#666; margin-top:0.45in;">
+            
+            <!-- Line 1 -->
+            <div style="margin-right:1.5in;">
+                3590 N First St, Suite 300, San Jose, CA 95134, United States America
+            </div>
+            
+            <!-- Line 2 -->
+            <div style="margin-right:1.5in; padding-bottom:10px">
+                <a href="https://www.nilesecure.com">www.nilesecure.com</a>
+            </div>
+            
+            <!-- Gradient Image -->
+            <img src="{!URLFOR($Resource.Nile_OF_Footer)}"
+                 style="display:block; width:9.5in; margin:0; padding:0; margin-left:-0.75in;" />
+        </div>
+        
+        <!-- ===================== HEADER INFO TABLE ===================== -->
+        <table class="info-table">
+            <colgroup>
+                <col style="width:24%;" />
+                <col style="width:26%;" />
+                <col style="width:18%;" />
+                <col style="width:32%;" />
+            </colgroup>
+            <tr>
+                <td>Quote number</td>
+                <td>{!quote.Name}</td>
+                <td>By Name</td>
+                <td>{!quote.SBQQ__SalesRep__r.Name}</td>
+            </tr>
+            <tr>
+                <td>Order Form Date</td>
+                <td>{!todayFormatted}</td>
+                <td>Email</td>
+                <td>{!quote.SBQQ__SalesRep__r.Email}</td>
+            </tr>
+            <tr>
+                <td>Valid Through</td>
+                <td>
+                    <apex:outputText value="{0,date,M/d/yyyy}">
+                        <apex:param value="{!quote.SBQQ__ExpirationDate__c}" />
+                    </apex:outputText>
+                </td>
+                <td>Phone</td>
+                <td>{!quote.SBQQ__SalesRep__r.Phone}</td>
+            </tr>
+        </table>
+        
+        <!-- ===================== CONTACT INFORMATION ===================== -->
+        <hr class="section-divider" />
+        <div class="section-title">Contact Information</div>
+        <div style="border:0.5px solid #000; font-size:8pt; margin-bottom:8px; margin:0 5px;">
+            <table style="width:100%; border-collapse:collapse; font-size:8pt;">
+                <tr>
+                    <!-- LEFT: Bill-to side -->
+                    <td style="width:60.66%; border-right:0.5px solid #000; vertical-align:top; padding:6px 8px;">
+                        <strong>Bill-to:</strong><br/>
+                        {!quote.SBQQ__BillingName__c}<br/>
+                        {!quote.Billing_Address_PdF__c}
+                        <br/><br/>
+                        <table style="width:100%; border-collapse:collapse; font-size:8pt;">
+                            <tr>
+                                <td style="width:50%; vertical-align:top; padding-right:8px;">
+                                    <strong>Billing contact:</strong><br/>
+                                    {!quote.SBQQ__PrimaryContact__r.Name}<br/>
+                                    {!quote.SBQQ__PrimaryContact__r.Email}<br/>
+                                    {!quote.SBQQ__PrimaryContact__r.Phone}
+                                </td>
+                                <td style="width:50%; vertical-align:top;">
+                                    <strong>End User Contact:</strong><br/>
+                                    {!quote.Main_Contact__r.Name}<br/>
+                                    {!quote.Main_Contact__r.Email}<br/>
+                                    {!quote.Main_Contact__r.Phone}
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                    <!-- RIGHT: Ship-to side -->
+                    <td style="width:39.34%; vertical-align:top; padding:6px 8px;">
+                        <strong>Ship-to:</strong><br/>
+                        {!quote.SBQQ__ShippingName__c}<br/>
+                        {!quote.Shipping_Address_PdF__c}
+                        <br/><br/>
+                        <strong>Main Contact:</strong><br/>
+                        {!quote.Main_Contact__r.Name}<br/>
+                        {!quote.Main_Contact__r.Email}<br/>
+                        {!quote.Main_Contact__r.Phone}
+                    </td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- ===================== SUBSCRIPTION TERMS ===================== -->
+        <hr class="section-divider" />
+        <div class="section-title">Subscription Terms</div>
+        <div style="border:0.5px solid #000; font-size:8pt; margin-bottom:8px; margin:0 5px;">
+            <table style="width:100%; border-collapse:collapse; font-size:8pt;">
+                <tr>
+                    <!-- Column 1: Payment info -->
+                    <td style="width:30.33%; border-right:0.5px solid #000; vertical-align:top; padding:4px 8px;">
+                        <table style="width:100%; border-collapse:collapse; font-size:8pt;">
+                            <tr>
+                                <td style="white-space:nowrap; padding:0px 4px 1px 0; vertical-align:top;">Payment Method</td>
+                                <td style="padding:1px 0; vertical-align:top;">{!quote.Payment_Methods__c}</td>
+                            </tr>
+                            <tr>
+                                <td style="white-space:nowrap; padding:0px 4px 1px 0; vertical-align:top;">Payment Terms</td>
+                                <td style="padding:1px 0; vertical-align:top;">{!quote.SBQQ__PaymentTerms__c} Days</td>
+                            </tr>
+                            <tr>
+                                <td style="white-space:nowrap; padding:0px 4px 1px 0; vertical-align:top;">PO number</td>
+                                <td style="padding:1px 0; vertical-align:top;">{!quote.PO_Number__c}</td>
+                            </tr>
+                        </table>
+                    </td>
+                    <!-- Column 2: Currency/Billing info -->
+                    <td style="width:30.33%; border-right:0.5px solid #000; vertical-align:top; padding:4px 8px;">
+                        <table style="width:100%; border-collapse:collapse; font-size:8pt;">
+                            <tr>
+                                <td style="white-space:nowrap; padding:0px 4px 1px 0; vertical-align:top;">Currency</td>
+                                <td style="padding:1px 0; vertical-align:top;">USD</td>
+                            </tr>
+                            <tr>
+                                <td style="white-space:nowrap; padding:0px 4px 1px 0; vertical-align:top;">Billing Frequency</td>
+                                <td style="padding:1px 0; vertical-align:top;">{!quote.SBQQ__BillingFrequency__c}</td>
+                            </tr>
+                            <tr>
+                                <td style="white-space:nowrap; padding:0px 4px 1px 0; vertical-align:top;">Renewal Term</td>
+                                <td style="padding:1px 0; vertical-align:top;">{!quote.SBQQ__RenewalTerm__c}</td>
+                            </tr>
+                        </table>
+                    </td>
+                    <!-- Column 3: Term dates -->
+                    <td style="width:39.34%; vertical-align:top; padding:4px 8px;">
+                        <table style="width:100%; border-collapse:collapse; font-size:8pt; table-layout:fixed;">
+                            <colgroup>
+                                <col style="width:45%;" />
+                                <col style="width:55%;" />
+                            </colgroup>
+                            <tr>
+                                <td style="white-space:nowrap; padding:0px 4px 1px 0; vertical-align:top;">Term Start-date</td>
+                                <td style="padding:1px 0; vertical-align:top;">
+                                    <apex:outputText value="{0,date,M/d/yyyy}">
+                                        <apex:param value="{!quote.SBQQ__StartDate__c}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="white-space:nowrap; padding:0px 4px 1px 0; vertical-align:top;">Term End-date</td>
+                                <td style="padding:1px 0; vertical-align:top;">
+                                    <apex:outputText value="{0,date,M/d/yyyy}">
+                                        <apex:param value="{!quote.SBQQ__EndDate__c}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="white-space:nowrap; padding:0px 4px 1px 0; vertical-align:top;">Term (months)</td>
+                                <td style="padding:1px 0; vertical-align:top;">{!quote.SBQQ__SubscriptionTerm__c}</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- ===================== SUMMARY OF SERVICES ===================== -->
+        <hr class="section-divider" />
+        <div class="section-title">Summary of Services</div>
+        <div style="border:0.5px solid #000; font-size:8pt; margin-bottom:8px; margin:0 5px;">
+            <table class="services-wrap">
+                <colgroup>
+                    <col style="width:29%;" />
+                    <col style="width:6%;"  />
+                    <col style="width:11%;" />
+                    <col style="width:9%;"  />
+                    <col style="width:9%;"  />
+                    <col style="width:17%;" />
+                    <col style="width:19%;" />
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th class="left">Description</th>
+                        <th>Qty</th>
+                        <th>Duration</th>
+                        <th>Start-date</th>
+                        <th>End-date</th>
+                        <th>Recurrent</th>
+                        <th>Total Fees</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <apex:repeat value="{!childQuoteLines}" var="line">
+                        <tr>
+                            <td>{!line.Description__c}</td>
+                            <td class="ctr">{!line.Quantity__c}</td>
+                            <td class="ctr">{!line.Duration__c}</td>
+                            <td class="ctr">
+                                <apex:outputText value="{0,date,M/d/yyyy}">
+                                    <apex:param value="{!line.Start_Date__c}" />
+                                </apex:outputText>
+                            </td>
+                            <td class="ctr">
+                                <apex:outputText value="{0,date,M/d/yyyy}">
+                                    <apex:param value="{!line.End_Date__c}" />
+                                </apex:outputText>
+                            </td>
+                            <td class="num">{!line.Recurrence__c}</td>
+                            <td class="num">{!line.Net_Fees_2_Decimal_Places__c}</td>
+                        </tr>
+                    </apex:repeat>
+                    
+                    <tr class="totals-row">
+                        <td colspan="6" class="lbl" style="text-align:right; padding-right:8px;">Recurring</td>
+                        <td class="val">
+                            <apex:outputText value="{0, number, ###,##0.00}">
+                                <apex:param value="{!quote.Total_Recurring__c}" />
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                    <tr class="totals-row">
+                        <td colspan="6" class="lbl" style="text-align:right; padding-right:8px;">Total One-time</td>
+                        <td class="val">
+                            <apex:outputText value="{0, number, ###,##0.00}">
+                                <apex:param value="{!quote.Total_One_Time__c}" />
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                    <tr class="totals-row">
+                        <td colspan="6" class="lbl" style="text-align:right; padding-right:8px;">Total Contract</td>
+                        <td class="val">
+                            $&#160;<apex:outputText value="{0, number, ###,##0.00}">
+                            <apex:param value="{!quote.Total_Contract__c}" />
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                    <tr class="totals-row">
+                        <td colspan="6" class="lbl" style="text-align:right; padding-right:8px; font-weight:normal;">Estimated Standard Shipping and Handling</td>
+                        <td class="val" style="font-weight:normal;">
+                            <apex:outputText value="{0, number, ###,##0.00}">
+                                <apex:param value="{!quote.Shipping_Cost__c}" />
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                    <tr class="totals-row">
+                        <td colspan="6" class="lbl" style="text-align:right; padding-right:8px;">Total Fees</td>
+                        <td class="val">
+                            $&#160;<apex:outputText value="{0, number, ###,##0.00}">
+                            <apex:param value="{!quote.Total_Payments__c}" />
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- ===================== LOCATION DETAILS ===================== -->
+        <hr class="section-divider" />
+        <div class="section-title">Location Details</div>
+        <div style="border:0.5px solid #000; font-size:8pt; margin-bottom:8px; margin:0 5px;">
+            <table class="location-wrap">
+                <colgroup>
+                    <col style="width:20%;" />
+                    <col style="width:28%;" />
+                    <col style="width:8%;"  />
+                    <col style="width:10%;" />
+                    <col style="width:17%;" />
+                    <col style="width:17%;" />
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th class="left">Ship-to Address</th>
+                        <th class="left">Description</th>
+                        <th>Qty</th>
+                        <th>Sq Ft</th>
+                        <th>Start-date</th>
+                        <th>End-date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <apex:repeat value="{!locationChildLines}" var="loc">
+                        <tr>
+                            <td style="text-align:left; white-space:normal !important; word-wrap:break-word; word-break:break-word; overflow-wrap:break-word; max-width:0;"><strong>{!loc.Location_Address__c}</strong></td>
+                            <td style="text-align:left;">{!loc.Description__c}</td>
+                            <td>{!loc.Quantity__c}</td>
+                            <td>
+                                <apex:outputText rendered="{!AND(NOT(ISNULL(loc.Sq_ft_per_Floor__c)), loc.Sq_ft_per_Floor__c != 0)}"
+                                                 value="{0, number, ###,###}">
+                                    <apex:param value="{!loc.Sq_ft_per_Floor__c}" />
+                                </apex:outputText>
+                            </td>
+                            <td>
+                                <apex:outputText rendered="{!NOT(ISNULL(loc.Start_Date__c))}"
+                                                 value="{0,date,M/d/yyyy}">
+                                    <apex:param value="{!loc.Start_Date__c}" />
+                                </apex:outputText>
+                            </td>
+                            <td>
+                                <apex:outputText rendered="{!NOT(ISNULL(loc.End_Date__c))}"
+                                                 value="{0,date,M/d/yyyy}">
+                                    <apex:param value="{!loc.End_Date__c}" />
+                                </apex:outputText>
+                            </td>
+                        </tr>
+                    </apex:repeat>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- ===================== TERMS &amp; CONDITIONS ===================== -->
+        <hr class="section-divider" />
+        <div class="section-title">Terms &amp; Conditions</div>
+        <ol class="tc-list">
+            <li>Order does not include any implementation service such as Physical site survey for wired and wireless,
+                any cabling services for ethernet or fiber connections, installation and rack and stack of Nile
+                equipment, service activation, Integration and Migration Services that are non-Nile responsibilities.</li>
+            <li>The Services fees do not include customs, any applicable logistics costs, or any applicable taxes.
+                Expedited shipping is available at an additional cost.</li>
+            <li>The proposed Nile Access Service in this Order Form is based on Nile&#8217;s best understanding and
+                estimate of the customer&#8217;s environment and requirements for coverage, capacity, and performance
+                at each building. If the final implementation of the Nile Access Service differs from the initial
+                design due to changes in the customer&#8217;s environment, requirements, or uncovered specific design
+                elements necessary for the customer site, the revised Nile Access Service will be incorporated into
+                this Order Form.</li>
+            <li>PAYMENT TERMS. Customer will be invoiced in advance in accordance with the Billing Frequency
+                and Payment Terms set forth above for the amount(s) outlined above (&#8220;Fees&#8221;). Fees shown
+                above do not include any Taxes that may apply. Any such Taxes are the responsibility of the Customer. Except as otherwise expressly stated in the Agreement, all Fees paid to Nile are hereunder
+                nonrefundable and all subscriptions purchased herein are non-cancellable.</li>
+            <li>SUBSCRIPTION TERMS. This Order Form is entered into as of the date last signed below (the
+                &#8220;Effective Date&#8221;) between Nile, Inc. with offices at 3590 N First St, Suite 300,
+                San Jose, CA 95134, USA (&#8216;Nile&#8217;), and the Customer listed above
+                (&#8220;Customer&#8221;). This Customer Order Form incorporates and is subject to
+                the terms set forth in the Nile Customer Agreement. To the extent that the terms of the
+                Agreement conflict with the terms and conditions of this Customer Order Form, the terms
+                and conditions of this Customer Order Form shall control.</li>
+            <li>Customer will include a link to the Nile Master Service Agreement i.e.&#160;
+                <a href="https://nilesecure.com/termsandconditions" target="_blank">
+                    https://nilesecure.com/termsandconditions
+                </a>
+                in Customer&#8217;s proposal to the End-user.
+            </li>
+        </ol>
+        
+        <p class="closing">
+            The parties&#8217; authorized signatories have duly executed this Order Form as the Order Form Effective Date:
+        </p>
+        
+        <!-- ===================== SIGNATURE BLOCK ===================== -->
+        <div class="sig-header">Nile Global, Inc.</div>
+        
+        <table class="sig-cols">
+            <tr>
+                <!-- Left: Nile signatory -->
+                <td>
+                    <table class="sig-inner">
+                        <tr>
+                            <td class="row-label">By</td>
+                            <td class="row-val"></td>
+                        </tr>
+                        <tr>
+                            <td class="row-label">Name</td>
+                            <td class="row-val"><strong>Frank Wiacek</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="row-label">Title</td>
+                            <td class="row-val">CRO</td>
+                        </tr>
+                        <tr>
+                            <td class="row-label">Date</td>
+                            <td class="row-val"></td>
+                        </tr>
+                    </table>
+                </td>
+                <!-- Right: Customer signatory -->
+                <td>
+                    <table class="sig-inner">
+                        <tr>
+                            <td class="row-label">By</td>
+                            <td class="row-val"></td>
+                        </tr>
+                        <tr>
+                            <td class="row-label">Name</td>
+                            <td class="row-val">
+                                <strong>{!quote.Signer__r.Name}</strong>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="row-label">Title</td>
+                            <td class="row-val"></td>
+                        </tr>
+                        <tr>
+                            <td class="row-label">Date</td>
+                            <td class="row-val"></td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </body>
+</apex:page>

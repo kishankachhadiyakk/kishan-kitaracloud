@@ -1,0 +1,41 @@
+<template>
+    <template if:true={showComponent}>
+        <lightning-card>
+            <div class="slds-p-left_medium">
+                <template if:true={hasReasons}>
+                    <div class="slds-text-heading_small slds-m-bottom_small">
+                        This quote requires approval for the following reasons:
+                    </div>
+
+                    <template for:each={approvalReasons} for:item="item">
+                        <div
+                            key={item.id}
+                            class="slds-m-bottom_x-small slds-text-color_error slds-grid">
+                            
+                            <lightning-icon
+                                icon-name="utility:warning"
+                                size="x-small"
+                                class="slds-m-right_x-small slds-text-color_error">
+                            </lightning-icon>
+
+                            <span>{item.reason}</span>
+                        </div>
+                    </template>
+                </template>
+
+                <template if:false={hasReasons}>
+                    <div class="slds-text-color_weak">
+                        <lightning-icon
+                            icon-name="utility:info"
+                            size="x-small"
+                            class="slds-m-right_x-small">
+                        </lightning-icon>
+                        <span>
+                            This quote is marked as requiring approval. Please review quote and line item details.
+                        </span>
+                    </div>
+                </template>
+            </div>
+        </lightning-card>
+    </template>
+</template>

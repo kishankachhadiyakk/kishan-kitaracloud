@@ -1,0 +1,78 @@
+<template>
+
+    <!-- Modal Header -->
+    <div class="slds-modal__header slds-text-align_center">
+        <h2 class="slds-text-heading_medium">
+            Upload Quote
+        </h2>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="slds-modal__content slds-p-around_medium slds-text-align_center">
+
+        <lightning-file-upload 
+            label="Upload CSV"
+            name="csvFile"
+            accept=".csv"
+            onuploadfinished={handleUploadFinished}
+            multiple="false">
+        </lightning-file-upload>
+
+        <!-- Spinner -->
+    <lightning-spinner
+        if:true={isUploading}
+        alternative-text="Processing"
+        size="medium">
+    </lightning-spinner>
+
+        <!-- ✅ Duplicate Quote Warning with Opportunity Link -->
+        <template if:true={showDuplicateWarning}>
+            <div class="slds-m-top_medium slds-p-around_small slds-border_top slds-border_bottom" 
+                 style="background-color: #FEF1E3; border-left: 4px solid #E3A22B; text-align: left;">
+                <div class="slds-grid slds-grid_align-center slds-m-bottom_x-small">
+                    <lightning-icon 
+                        icon-name="warning:warning" 
+                        size="small" 
+                        alternative-text="Warning">
+                    </lightning-icon>
+                    <strong class="slds-m-left_x-small" style="color: #E3A22B;">Quote Already Exists</strong>
+                </div>
+                <p class="slds-m-left_large" style="color: #333; margin: 0;">
+                    This Quote is already linked with the Opportunity: 
+                    <a href={opportunityLink} target="_blank" class="slds-m-left_x-small" style="color: #01B6F5; font-weight: bold;">
+                        {opportunityName}
+                    </a>
+                </p>
+            </div>
+        </template>
+
+        <!-- ✅ Error Message -->
+        <template if:true={errorMessage}>
+            <div class="slds-m-top_medium slds-p-around_small slds-border_top slds-border_bottom" 
+                 style="background-color: #FEF1E3; border-left: 4px solid #EA4243; text-align: left;">
+                <div class="slds-grid slds-grid_align-center slds-m-bottom_x-small">
+                    <lightning-icon 
+                        icon-name="error:error" 
+                        size="small" 
+                        alternative-text="Error">
+                    </lightning-icon>
+                    <strong class="slds-m-left_x-small" style="color: #EA4243;">Error</strong>
+                </div>
+<div class="slds-m-left_large" style="color: #333; margin: 0;">
+            <lightning-formatted-rich-text value={errorMessage}></lightning-formatted-rich-text>
+        </div>
+                </div>
+        </template>
+
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="slds-modal__footer slds-grid slds-grid_align-center">
+        <lightning-button
+            variant="brand"
+            label="Upload"
+            onclick={handleUpload}
+            disabled={isButtonDisabled}>
+        </lightning-button>
+    </div>
+</template>

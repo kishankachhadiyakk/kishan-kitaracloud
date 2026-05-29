@@ -45,7 +45,7 @@
             </value>
         </inputParameters>
         <nameSegment>emailSimple</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <apiVersion>59.0</apiVersion>
     <assignments>
@@ -78,7 +78,7 @@
             <assignToReference>RecipientList</assignToReference>
             <operator>Add</operator>
             <value>
-                <stringValue>rick@nilesecure.com</stringValue>
+                <stringValue>dhrumit@nilesecure.com</stringValue>
             </value>
         </assignmentItems>
         <connector>
@@ -142,14 +142,14 @@
             <field>StageName</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue>Discover</stringValue>
+                <stringValue>Qualifying</stringValue>
             </value>
         </filters>
         <filters>
             <field>StageName</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue>Qualify</stringValue>
+                <stringValue>Discovery</stringValue>
             </value>
         </filters>
         <object>Opportunity</object>
@@ -160,7 +160,7 @@
         </schedule>
         <triggerType>Scheduled</triggerType>
     </start>
-    <status>Active</status>
+    <status>Obsolete</status>
     <textTemplates>
         <name>emailBody</name>
         <isViewedAsPlainText>false</isViewedAsPlainText>

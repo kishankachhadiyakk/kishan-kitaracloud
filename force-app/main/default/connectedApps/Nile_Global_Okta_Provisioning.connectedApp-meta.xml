@@ -5,7 +5,7 @@
     <label>Nile Global Okta Provisioning</label>
     <oauthConfig>
         <callbackUrl>https://system-admin.okta.com/admin/app/generic/oauth20redirect</callbackUrl>
-        <consumerKey>3MVG9IIStAp1zxryLrg98Fo.nWFrt4sQkFnwKYC8rl7m9B5D.9_kLP_lJlCkF4TkgDCCHTRbacAV1fbX4fE4W</consumerKey>
+        <consumerKey>3MVG96Vhuar0sPRohJdGNhFa4GyXSZp0vJNlUtsOon7z3Cjt7qyFTOXPxp.WmF7p9K34QxiL6yovR_9Co4LkW</consumerKey>
         <isAdminApproved>true</isAdminApproved>
         <isClientCredentialEnabled>false</isClientCredentialEnabled>
         <isCodeCredentialEnabled>false</isCodeCredentialEnabled>

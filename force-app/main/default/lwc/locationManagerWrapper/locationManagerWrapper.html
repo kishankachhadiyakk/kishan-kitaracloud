@@ -1,0 +1,11 @@
+<template>
+    <template if:true={showModal}>
+        <c-location-manager 
+            record-id={recordId}
+            account-id={accountId}
+            mode={mode}
+            oncancel={handleCancel}
+            onsave={handleSave}>
+        </c-location-manager>
+    </template>
+</template>

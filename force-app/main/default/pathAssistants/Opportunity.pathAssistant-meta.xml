@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Opportunity</entityName>
+    <fieldName>StageName</fieldName>
+    <masterLabel>Opportunity</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>What_are_the_pains_you_prioritized__c</fieldNames>
+        <fieldNames>What_is_the_key_success_criteria_to_win__c</fieldNames>
+        <fieldNames>Disco_review_deck_was_sent_to_customer__c</fieldNames>
+        <fieldNames>Which_sales_play_is_associated_with_the__c</fieldNames>
+        <info>&lt;p&gt;&lt;span style=&quot;font-size: 13px;&quot;&gt;Discovery is the most important phase of our sales process. Effective Discovery absolutely wins deals. Your discovery will also set up your proof of value stage and be some of the copy in your proposal.  Leave it on the field - ask all the questions - put a plan together with your SA and be sure to prioritize the top 3 issues/ pains and provide the business impacting metrics.&lt;/span&gt;&lt;/p&gt;</info>
+        <picklistValueName>Discovery</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>POV_plan_is_uploaded_to_SFDC__c</fieldNames>
+        <fieldNames>POV_deck_has_been_delivered_to_customer__c</fieldNames>
+        <fieldNames>I_know_these__c</fieldNames>
+        <fieldNames>I_have_the_following_to_buidl_a_quote__c</fieldNames>
+        <info>&lt;p&gt;Upload your AE/ SA Proof of Value Plan that must address the following&lt;/p&gt;&lt;p&gt;Pains&lt;/p&gt;&lt;p&gt;Outcomes&lt;/p&gt;&lt;p&gt;Metrics&lt;/p&gt;&lt;p&gt;Desired Future State&lt;/p&gt;&lt;p&gt;Relavant Proof Points (case studies/ Analyst reviews)&lt;/p&gt;&lt;p&gt;Technical POV&lt;/p&gt;&lt;p&gt;Business POV&lt;/p&gt;&lt;p&gt;Risk Mitigation&lt;/p&gt;</info>
+        <picklistValueName>Proof of Value</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>I_have_presented_the_proposal_deck__c</fieldNames>
+        <fieldNames>I_have_included_the_PO_Date_Term_Start__c</fieldNames>
+        <fieldNames>Have_you__c</fieldNames>
+        <info>&lt;p&gt;&lt;span style=&quot;font-size: 13px;&quot;&gt;Follow the standard proposal template and used what you learned from the research you did on the customer, your discovery process and proof of value. Be sure wo work with your partner to deliver them all of this content to drop into their template.  Make sure the pricing is competitive and can win and consider whether / not you need to leave any room for negotiating with the procurement team in the contracting/ finalizing stage. Spend time building the Gantt Chart and make it relevant to the project planning phase for the customer - be sure you check on lead times for shipping and include those estimates in your Gantt.  &lt;/span&gt;&lt;/p&gt;</info>
+        <picklistValueName>Proposing</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Issues_Outcomes_deck_presented__c</fieldNames>
+        <fieldNames>Does_the_customer_know_what_we_do__c</fieldNames>
+        <fieldNames>Is_this_a_qualified_Account_for_Nile_wi__c</fieldNames>
+        <fieldNames>Which_of_the_following_did_you_learn__c</fieldNames>
+        <info>&lt;p&gt;Two out of these four should be known before the Qualify Meeting ends: Budget, Timeframe, Pain, Outcome&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;font-size: 13px;&quot;&gt;Goals of the qualyifying meeting:&lt;/strong&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Client has a good understanding of what we do and the AE has gone through the pitch deck.&lt;/li&gt;&lt;li&gt;Does this Account fit our ICP and are they a legitimate account who can use our service?&lt;/li&gt;&lt;li&gt;Set up the next meeting for a full discovery.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href=&quot;https://nilesecure.com/why-nile&quot; target=&quot;_blank&quot;&gt;Website&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;&quot; target=&quot;_blank&quot;&gt;TEST DECK LINK&lt;/a&gt;&lt;/p&gt;</info>
+        <picklistValueName>Qualifying</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>Contract</recordTypeName>
+</PathAssistant>

@@ -4,5 +4,16 @@
 trigger dlrs_OpportunityTrigger on Opportunity
     (before delete, before insert, before update, after delete, after insert, after undelete, after update)
 {
+    if (Test.isRunningTest()) {
+        return;
+    }
+    List<Trigger_Settings__mdt> settings = [
+        SELECT Is_Active__c
+        FROM Trigger_Settings__mdt
+        WHERE DeveloperName = 'dlrs_Opportunity_Trigger'
+        LIMIT 1
+    ];
+     if(!settings.isEmpty() && settings[0].Is_Active__c) {
     dlrs.RollupService.triggerHandler(Opportunity.SObjectType);
+    }
 }

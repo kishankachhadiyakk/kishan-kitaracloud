@@ -4,7 +4,16 @@
     <actionOnUpdate>Allow</actionOnUpdate>
     <alertText>Use one of these records?Lead Name, Email, Phone, Company Duplicate Rule</alertText>
     <description>Lead Name, Email, Phone, Company Duplicate Rule</description>
-    <duplicateRuleFilter xsi:nil="true"/>
+    <duplicateRuleFilter>
+        <booleanFilter xsi:nil="true"/>
+        <duplicateRuleFilterItems>
+            <field>Allbound_ID__c</field>
+            <operation>equals</operation>
+            <value></value>
+            <sortOrder>1</sortOrder>
+            <table>Lead</table>
+        </duplicateRuleFilterItems>
+    </duplicateRuleFilter>
     <duplicateRuleMatchRules>
         <matchRuleSObjectType>Lead</matchRuleSObjectType>
         <matchingRule>Lead_Name_Email_Phone_Company_Matching_Rule</matchingRule>
@@ -12,6 +21,7 @@
     </duplicateRuleMatchRules>
     <isActive>true</isActive>
     <masterLabel>Lead Name,Email,Phone,Company Duplicate Rule</masterLabel>
+    <operationsOnInsert>Alert</operationsOnInsert>
     <operationsOnInsert>Report</operationsOnInsert>
     <operationsOnUpdate>Alert</operationsOnUpdate>
     <operationsOnUpdate>Report</operationsOnUpdate>

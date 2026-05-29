@@ -1,0 +1,134 @@
+<template>
+    <lightning-card title="Product Summary by Location" icon-name="standard:product_item">
+        <div class="slds-p-around_medium">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+            
+            <template if:true={error}>
+                <div class="slds-text-color_error">
+                    An error occurred while loading the data: {error.message}
+                </div>
+            </template>
+            
+            <template if:false={isLoading}>
+                <template for:each={locationSummaries} for:item="location">
+                    <div key={location.location} class="slds-m-bottom_large">
+                        <div class="slds-text-heading_medium slds-m-bottom_small">
+                            Location: {location.locationname}
+                        </div>
+                        
+                        <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                            <thead>
+                                <tr class="slds-text-title_caps">
+                                    <th scope="col">Product</th>
+                                    <th scope="col" class="slds-text-align_center">Quantity</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                <template if:true={location.hasEssentialModelA}>
+                                <tr>
+                                    <td>{location.productNameESSA}</td>
+                                    <td class="slds-text-align_center">{location.essentialModelA}</td>
+                                </tr>
+                            </template>
+
+                            <template if:true={location.hasEssentialModelB}>
+                                <tr>
+                                    <td>{location.productNameESSB}</td>
+                                    <td class="slds-text-align_center">{location.essentialModelB}</td>
+                                </tr>
+                            </template>
+                            <template if:true={location.hasEssentialModelC}>
+                                <tr>
+                                    <td>{location.productNameESSC}</td>
+                                    <td class="slds-text-align_center">{location.essentialModelC}</td>
+                                </tr>
+                            </template>
+                            <template if:true={location.hasADVB}>
+                                <tr>
+                                    <td>{location.productNameADVB}</td>
+                                    <td class="slds-text-align_center">{location.ADVModelB}</td>
+                                </tr>
+                            </template>
+                            <template if:true={location.hasADVC}>
+                                <tr>
+                                    <td>{location.productNameADVC}</td>
+                                    <td class="slds-text-align_center">{location.ADVModelC}</td>
+                                </tr>
+                            </template>
+
+                            <template if:true={location.hasNWA1000}>
+                                <tr>
+                                    <td>{location.productNameNWA1000}</td>
+                                    <td class="slds-text-align_center">{location.nwa1000}</td>
+                                </tr>
+                            </template>
+
+                            <template if:true={location.hasNWA1050}>
+                                <tr>
+                                    <td>{location.productNameNWA1050}</td>
+                                    <td class="slds-text-align_center">{location.nwa1050}</td>
+                                </tr>
+                            </template>
+
+                            <template if:true={location.hasNWA1100}>
+                                <tr>
+                                    <td>{location.productNameNWA1100}</td>
+                                    <td class="slds-text-align_center">{location.nwa1100}</td>
+                                </tr>
+                            </template>
+
+                            <template if:true={location.hasNSW200}>
+                                <tr>
+                                    <td>{location.productNameNSW200}</td>
+                                    <td class="slds-text-align_center">{location.nsw200}</td>
+                                </tr>
+                            </template>
+
+                            <template if:true={location.hasNSW250}>
+                                <tr>
+                                    <td>{location.productNameNSW250}</td>
+                                    <td class="slds-text-align_center">{location.nsw250}</td>
+                                </tr>
+                            </template>
+
+                            <template if:true={location.hasNSW1000}>
+                                <tr>
+                                    <td>{location.productNameNSW1000}</td>
+                                    <td class="slds-text-align_center">{location.nsw1000}</td>
+                                </tr>
+                            </template>
+
+                            <template if:true={location.hasNSE1000}>
+                                <tr>
+                                    <td>{location.productNameNSe1000}</td>
+                                    <td class="slds-text-align_center">{location.nse1000}</td>
+                                </tr>
+                            </template>
+
+                                <tr class="slds-is-selected">
+                                    <td><strong>Available Wired Ports</strong></td>
+                                    <td class="slds-text-align_center"><strong>{location.availableWiredPorts}</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+                
+                <template if:true={locationSummaries.length}>
+                    <div class="slds-text-body_small slds-text-color_weak slds-m-top_small">
+                        Available Wired Ports = (NSW250 × 16 + NSW200 × 48 + NSW1000 × 48) - (NWA1000 + NWA1050 + NWA1100)
+                    </div>
+                </template>
+                
+                <template if:false={locationSummaries.length}>
+                    <div class="slds-text-align_center slds-m-top_large">
+                        No product data available for this opportunity.
+                    </div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

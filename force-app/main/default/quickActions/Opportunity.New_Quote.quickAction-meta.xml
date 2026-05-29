@@ -2,6 +2,14 @@
 <QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
     <description>This action is used to create a quote for an opportunity.</description>
     <fieldOverrides>
+        <field>Auto_Renew__c</field>
+        <formula>TRUE</formula>
+    </fieldOverrides>
+    <fieldOverrides>
+        <field>CAM__c</field>
+        <formula>Opportunity.CAM__c</formula>
+    </fieldOverrides>
+    <fieldOverrides>
         <field>Generate_Locations_Summary__c</field>
         <formula>TRUE</formula>
     </fieldOverrides>
@@ -10,12 +18,32 @@
         <formula>TRUE</formula>
     </fieldOverrides>
     <fieldOverrides>
+        <field>Greenfield_Brownfield_Both_Imp__c</field>
+        <formula>TEXT(Opportunity.Greenfield_Brownfield_Both_Imp__c)</formula>
+    </fieldOverrides>
+    <fieldOverrides>
+        <field>Has_Partner_priced__c</field>
+        <formula>Opportunity.Has_Partner_priced__c</formula>
+    </fieldOverrides>
+    <fieldOverrides>
         <field>Opportunity_Owner__c</field>
         <formula>Opportunity.Owner.Id</formula>
     </fieldOverrides>
     <fieldOverrides>
+        <field>Partner_Billing_Contact__c</field>
+        <formula>Opportunity.Partner_Account__r.Accounts_Payable__c</formula>
+    </fieldOverrides>
+    <fieldOverrides>
+        <field>Partner_Signatory__c</field>
+        <formula>Opportunity.Partner_Account__r.Signatory__c</formula>
+    </fieldOverrides>
+    <fieldOverrides>
         <field>Payment_Methods__c</field>
         <literalValue>ACH</literalValue>
+    </fieldOverrides>
+    <fieldOverrides>
+        <field>Reviewed_BOM__c</field>
+        <formula>Opportunity.Reviewed_BOM__c</formula>
     </fieldOverrides>
     <fieldOverrides>
         <field>SBQQ__Account__c</field>
@@ -31,11 +59,11 @@
     </fieldOverrides>
     <fieldOverrides>
         <field>SBQQ__BillingFrequency__c</field>
-        <literalValue>Annual - 1 year</literalValue>
+        <literalValue>annually</literalValue>
     </fieldOverrides>
     <fieldOverrides>
         <field>SBQQ__BillingName__c</field>
-        <formula>Opportunity.Account.Name</formula>
+        <formula>IF(NOT(ISBLANK(Opportunity.Partner_Account__r.Name)), Opportunity.Partner_Account__r.Name, Opportunity.Account.Name)</formula>
     </fieldOverrides>
     <fieldOverrides>
         <field>SBQQ__BillingPostalCode__c</field>
@@ -60,6 +88,10 @@
     <fieldOverrides>
         <field>SBQQ__Primary__c</field>
         <formula>TRUE</formula>
+    </fieldOverrides>
+    <fieldOverrides>
+        <field>SBQQ__RenewalTerm__c</field>
+        <formula>12</formula>
     </fieldOverrides>
     <fieldOverrides>
         <field>SBQQ__ShippingCity__c</field>
@@ -88,6 +120,14 @@
     <fieldOverrides>
         <field>SBQQ__SubscriptionTerm__c</field>
         <formula>60</formula>
+    </fieldOverrides>
+    <fieldOverrides>
+        <field>Total_of_Floors_For_All_Buildings__c</field>
+        <formula>Opportunity.Total_of_Floors_For_All_Buildings__c</formula>
+    </fieldOverrides>
+    <fieldOverrides>
+        <field>What_is_being_replaced__c</field>
+        <formula>Opportunity.What_is_being_replaced__c</formula>
     </fieldOverrides>
     <optionsCreateFeedItem>true</optionsCreateFeedItem>
     <quickActionLayout>

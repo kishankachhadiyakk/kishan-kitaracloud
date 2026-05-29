@@ -1,0 +1,64 @@
+<template>
+    <template if:true={isModalOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- Modal Header -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" 
+                            title="Close" onclick={handleCancel}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 class="slds-modal__title slds-hyphenate">Opportunity Closed Won</h2>
+                </header>
+
+                <!-- Modal Body -->
+                <div class="slds-modal__content slds-p-around_medium">
+                    <template if:true={isLoading}>
+                        <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+                    </template>
+                    
+                    <template if:false={isLoading}>
+                        <p class="slds-m-bottom_small">
+                            Please select the applicable options:
+                        </p>
+                        
+                        <div class="slds-form-element">
+                            <template for:each={checkboxOptions} for:item="option">
+                                <div key={option.value} class="slds-form-element__control slds-m-bottom_small">
+                                    <div class="slds-checkbox">
+                                        <input type="checkbox" 
+                                               id={option.value} 
+                                               value={option.value}
+                                               checked={option.checked}
+                                               onchange={handleCheckboxChange} />
+                                        <label class="slds-checkbox__label" for={option.value}>
+                                            <span class="slds-checkbox_faux"></span>
+                                            <span class="slds-form-element__label">{option.label}</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Modal Footer -->
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={handleCancel} disabled={isSaving}>
+                        Skip
+                    </button>
+                    <button class="slds-button slds-button_brand" onclick={handleSave} disabled={isSaving}>
+                        <template if:true={isSaving}>
+                            Saving...
+                        </template>
+                        <template if:false={isSaving}>
+                            Save
+                        </template>
+                    </button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

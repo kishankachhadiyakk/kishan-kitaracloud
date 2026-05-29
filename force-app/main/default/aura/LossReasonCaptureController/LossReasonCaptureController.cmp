@@ -1,0 +1,64 @@
+<aura:component controller="LossReasonCaptureController" implements="flexipage:availableForAllPageTypes,force:hasRecordId,lightning:isUrlAddressable">
+<!-- Workspace API for console navigation -->
+<lightning:workspaceAPI aura:id="workspace" />
+<!-- Attributes -->
+<aura:attribute name="isLoading" type="Boolean" default="false" />
+<aura:attribute name="recordError" type="String" description="Error message bound to force:recordData"/>
+<aura:attribute name="openModal" type="Boolean" default="false" />
+<aura:attribute name="opportunityRecord" type="Object" />
+<aura:attribute name="isFieldsChecked" type="Boolean" default="false" />
+<aura:attribute name="isClosedLostStage" type="Boolean" default="false" />
+<aura:attribute name="lossReasonDetails" type="String" description="Loss reason details entered by user" />
+<aura:attribute name="fieldNameList" access="private" type="String[]" default="['Id', 'StageName', 'Loss_Reason_More_Details__c','Loss_Reason__c']" />
+
+<!-- Styles -->
+<ltng:require styles="/resource/SLDS/assets/styles/salesforce-lightning-design-system.min.css"/>
+
+<!-- Record data service -->   
+<force:recordData aura:id="recordLoader"
+                  fields="{!v.fieldNameList}"
+                  recordId="{!v.recordId}"
+                  targetRecord="{!v.opportunityRecord}"
+                  targetError="{!v.recordError}"
+                  recordUpdated="{!c.recordUpdated}"
+                  mode="VIEW"/>
+
+<!-- Init handler -->
+<aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+<!-- Modal for Loss Reason Details -->
+<aura:if isTrue="{!v.openModal}">
+    <div class="demo-only" style="height: 640px;">
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- Modal Header -->
+                <header class="slds-modal__header">
+                    <lightning:buttonIcon iconName="utility:close" class="slds-modal__close" size="large" variant="bare" alternativeText="Close" onclick="{!c.closeModal}"/>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Please provide loss reason details</h2>
+                </header>
+                
+                <!-- Modal Body -->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                      <aura:if isTrue="{!v.isLoading}">
+        <div class="spinner-overlay">
+            <lightning:spinner alternativeText="Processing..." size="medium" />
+        </div>
+    </aura:if>
+                    <lightning:textarea name="lossReasonDetails" 
+                                      label="Loss Reason More Details" 
+                                      value="{!v.lossReasonDetails}"
+                                      required="true"
+                                      maxlength="32768" />
+                </div>
+                
+                <!-- Modal Footer -->
+                <footer class="slds-modal__footer">
+                    <lightning:button variant="neutral" label="Cancel" title="Cancel" onclick="{!c.closeModal}" />
+                    <lightning:button variant="brand" label="Save" title="Save" onclick="{!c.saveLossReason}" />
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </div>
+</aura:if>
+</aura:component>

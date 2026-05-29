@@ -1,0 +1,46 @@
+/* Add this to your component's CSS file */
+.cell-highlight-red {
+    background-color: #ffcccb !important; /* Light red background */
+}
+.processing-banner {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background-color: #f3f2f2;
+    color: #080707;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    border-bottom: 2px solid #0070d2;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.floating-toast {
+    position: fixed;
+    top: 175px; /* distance from top of page */
+    left: 50%; /* center horizontally */
+    transform: translateX(-50%); /* adjust to truly center */
+    background-color: #f3f2f2;
+    color: #f0571a;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 9999;
+    font-weight: 600;
+    min-width: 250px;
+    justify-content: center;
+}
+ 
+.spin-icon {
+    animation: spin 1.5s linear infinite;
+}
+ 
+/* spinning icon animation */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

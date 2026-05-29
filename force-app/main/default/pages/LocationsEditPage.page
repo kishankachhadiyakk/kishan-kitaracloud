@@ -1,0 +1,22 @@
+<apex:page standardController="Locations__c" lightningStylesheets="true">
+    <apex:slds />
+    <apex:includeLightning />
+    
+    <div id="lightning-container" style="height: 100%;"></div>
+    
+    <script>
+        $Lightning.use("c:LocationManagerApp", function() {
+            $Lightning.createComponent("c:locationManagerWrapper", 
+                {
+                    "mode": "edit",
+                    "recordId": "{!Locations__c.Id}"
+                }, 
+                "lightning-container",
+                function(cmp) {
+                    console.log('Component created for record ID: {!Locations__c.Id}');
+                    cmp.openModal("edit", null, "{!Locations__c.Id}");
+                }
+            );
+        });
+    </script>
+</apex:page>

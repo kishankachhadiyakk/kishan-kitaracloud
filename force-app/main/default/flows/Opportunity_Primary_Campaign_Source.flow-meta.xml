@@ -1,9 +1,85 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Copy_1_of_FlowExceptionLog</name>
+        <label>FlowExceptionLog</label>
+        <locationX>704</locationX>
+        <locationY>431</locationY>
+        <actionName>FlowExceptionLog</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>FlowAPIName</name>
+            <value>
+                <stringValue>Opportunity_Primary_Campaign_Source</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>FlowFaultMessage</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>LogEntryMessage</name>
+            <value>
+                <stringValue>Error in primary campaign Update</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>RecordID</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>FlowExceptionLog</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <actionCalls>
+        <name>Copy_2_of_FlowExceptionLog</name>
+        <label>FlowExceptionLog</label>
+        <locationX>440</locationX>
+        <locationY>539</locationY>
+        <actionName>FlowExceptionLog</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>FlowAPIName</name>
+            <value>
+                <stringValue>Opportunity_Primary_Campaign_Source</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>FlowFaultMessage</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>LogEntryMessage</name>
+            <value>
+                <stringValue>Error in primary campaign Contact Update</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>RecordID</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>FlowExceptionLog</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
     <apiVersion>55.0</apiVersion>
+    <description>Updates the Opportunity and Contact Campaign source upon lead conversion.</description>
     <environments>Default</environments>
+    <formulas>
+        <name>CloseDate</name>
+        <dataType>Date</dataType>
+        <expression>{!$Record.ConvertedDate} + 90</expression>
+    </formulas>
     <interviewLabel>Opportunity: Primary Campaign Source {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>Opportunity: Primary Campaign Source</label>
+    <label>Update Primary Campaign Source - Contact/Opportunity</label>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -24,10 +100,40 @@
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordUpdates>
-        <name>opportunity_primary_campaign_update</name>
-        <label>opportunity primary campaign update</label>
+        <name>Contact_Primary_Campaign_Update</name>
+        <label>Contact Primary Campaign Update</label>
+        <locationX>176</locationX>
+        <locationY>431</locationY>
+        <faultConnector>
+            <targetReference>Copy_2_of_FlowExceptionLog</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.ConvertedContactId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Primary_Campaign_Source__c</field>
+            <value>
+                <elementReference>$Record.CampaignID__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Contact</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Opportunity_Primary_Campaign_Update</name>
+        <label>Opportunity Primary Campaign Update</label>
         <locationX>176</locationX>
         <locationY>323</locationY>
+        <connector>
+            <targetReference>Contact_Primary_Campaign_Update</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Copy_1_of_FlowExceptionLog</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -48,7 +154,7 @@
         <locationX>50</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>opportunity_primary_campaign_update</targetReference>
+            <targetReference>Opportunity_Primary_Campaign_Update</targetReference>
         </connector>
         <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
         <filterLogic>and</filterLogic>

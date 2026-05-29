@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Payment_Terms__c</fullName>
+    <defaultValue>&apos;Net 30&apos;</defaultValue>
     <inlineHelpText>Payment Terms Should be Approved</inlineHelpText>
     <label>Payment Terms</label>
     <required>false</required>

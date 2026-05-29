@@ -1,11 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Exception</name>
+        <label>Exception</label>
+        <locationX>314</locationX>
+        <locationY>539</locationY>
+        <actionName>FlowExceptionLog</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>FlowAPIName</name>
+            <value>
+                <stringValue>SBQQ_Quote_Update_Quote_status_based_on_Approval_Status</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>FlowFaultMessage</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>LogEntryMessage</name>
+            <value>
+                <stringValue>Error in Quote Update</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>RecordID</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>FlowExceptionLog</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
     <apiVersion>62.0</apiVersion>
     <decisions>
         <name>Check_for_Approval_Status</name>
         <label>Check for Approval Status</label>
-        <locationX>578</locationX>
-        <locationY>287</locationY>
+        <locationX>1106</locationX>
+        <locationY>323</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>Is_Pending</name>
@@ -71,7 +106,7 @@
     <description>This flow ensures that the Quote Status is always aligned with the latest Approval Status, keeping it up-to-date in real-time without manual intervention.</description>
     <environments>Default</environments>
     <interviewLabel>SBQQ-Quote: {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>SBQQ-Quote: Update Quote Status Based On Approval Status</label>
+    <label>SBQQ-Quote: Update Quote status based on Approval Status</label>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -94,8 +129,12 @@
     <recordUpdates>
         <name>Update_Quote_Status_Approved</name>
         <label>Update Quote Status = Approved</label>
-        <locationX>842</locationX>
-        <locationY>395</locationY>
+        <locationX>1634</locationX>
+        <locationY>431</locationY>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception</targetReference>
+        </faultConnector>
         <inputAssignments>
             <field>SBQQ__Status__c</field>
             <value>
@@ -107,8 +146,12 @@
     <recordUpdates>
         <name>Update_Quote_Status_Recalled</name>
         <label>Update Quote Status = Recalled</label>
-        <locationX>314</locationX>
-        <locationY>395</locationY>
+        <locationX>578</locationX>
+        <locationY>431</locationY>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception</targetReference>
+        </faultConnector>
         <inputAssignments>
             <field>Generate_Services_Summary__c</field>
             <value>
@@ -126,8 +169,12 @@
     <recordUpdates>
         <name>Update_Quote_Status_Rejected</name>
         <label>Update Quote Status = Rejected</label>
-        <locationX>578</locationX>
-        <locationY>395</locationY>
+        <locationX>1106</locationX>
+        <locationY>431</locationY>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception</targetReference>
+        </faultConnector>
         <inputAssignments>
             <field>Generate_Services_Summary__c</field>
             <value>
@@ -146,7 +193,10 @@
         <name>Updated_Quote_Status_In_Review</name>
         <label>Updated Quote Status  = In Review</label>
         <locationX>50</locationX>
-        <locationY>395</locationY>
+        <locationY>431</locationY>
+        <faultConnector>
+            <targetReference>Exception</targetReference>
+        </faultConnector>
         <inputAssignments>
             <field>SBQQ__Status__c</field>
             <value>
@@ -156,7 +206,7 @@
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <start>
-        <locationX>452</locationX>
+        <locationX>980</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Check_for_Approval_Status</targetReference>
@@ -171,7 +221,7 @@
         </filters>
         <object>SBQQ__Quote__c</object>
         <recordTriggerType>Update</recordTriggerType>
-        <triggerType>RecordBeforeSave</triggerType>
+        <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>
 </Flow>

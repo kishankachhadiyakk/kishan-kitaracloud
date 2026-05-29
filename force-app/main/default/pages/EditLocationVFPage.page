@@ -1,0 +1,32 @@
+<apex:page controller="CPQQuoteEditLocationController">
+    <apex:form >
+        <!-- Show messages -->
+        <apex:pageMessages />
+
+        <apex:pageBlock title="Edit Location">
+            <apex:pageBlockSection columns="2">
+
+                <!-- Example fields from Location__c -->
+                <apex:inputField value="{!location.Name}" />
+                <apex:inputField value="{!location.Floor__c}" />
+                
+
+            </apex:pageBlockSection>
+
+            <apex:pageBlockButtons >
+                <apex:commandButton value="Save" action="{!saveLocation}" rerender="messages" oncomplete="closeQLEPopup();" />
+                <apex:commandButton value="Cancel" onclick="closeQLEPopup(); return false;" />
+            </apex:pageBlockButtons>
+        </apex:pageBlock>
+    </apex:form>
+
+    <script>
+        function closeQLEPopup() {
+            if (window.top && window.top.CPQApp && window.top.CPQApp.CustomAction) {
+                window.top.CPQApp.CustomAction.close();
+            } else {
+                window.close(); // fallback
+            }
+        }
+    </script>
+</apex:page>

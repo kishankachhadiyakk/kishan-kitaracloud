@@ -39,6 +39,18 @@
                 <behavior>Edit</behavior>
                 <field>Company_First_Letter__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>CAM__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Type__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Industries__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
@@ -143,14 +155,18 @@
         <customButtons>Update_Assignment</customButtons>
         <excludeButtons>New</excludeButtons>
         <fields>OPPORTUNITY.NAME</fields>
-        <fields>ACCOUNT.NAME</fields>
-        <fields>OPPORTUNITY.CLOSE_DATE</fields>
-        <fields>OPPORTUNITY.STAGE_NAME</fields>
         <fields>CORE.USERS.FULL_NAME</fields>
+        <fields>OPPORTUNITY.STAGE_NAME</fields>
         <fields>AE_2__c</fields>
         <fields>SA__c</fields>
-        <fields>ADR__c</fields>
+        <fields>Billing_Address__StateCode__s</fields>
+        <fields>ACCOUNT.NAME</fields>
+        <fields>Account_Owner__c</fields>
+        <fields>Account_Territory__c</fields>
+        <fields>Account_State__c</fields>
         <relatedList>Opportunity.Territory_Assignment__c</relatedList>
+        <sortField>OPPORTUNITY.STAGE_NAME</sortField>
+        <sortOrder>Asc</sortOrder>
     </relatedLists>
     <relatedLists>
         <fields>TASK.SUBJECT</fields>

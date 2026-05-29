@@ -1,0 +1,591 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <assignments>
+        <description>Assign Business &amp; Professional Services to industry field</description>
+        <name>Industry_Business_Professional_Services</name>
+        <label>Industry = Business &amp; Professional Services</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>IndustryVAR</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Business &amp; Professional Services</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Accounts</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assign Business &amp; Professional Services to industry field</description>
+        <name>Industry_Education</name>
+        <label>Industry = Education</label>
+        <locationX>314</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>IndustryVAR</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Education</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Accounts</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assign Energy, Utilities, Oil &amp; Gas to industry field</description>
+        <name>Industry_Energy_Utilities_Oil_Gas</name>
+        <label>Industry = Energy, Utilities, Oil &amp; Gas</label>
+        <locationX>578</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>IndustryVAR</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Energy, Utilities, Oil &amp; Gas</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Accounts</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assign Government to industry field</description>
+        <name>Industry_Financial_Services</name>
+        <label>Industry = Financial Services</label>
+        <locationX>842</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>IndustryVAR</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Finance &amp; Insurance</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Accounts</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assign Government to industry field</description>
+        <name>Industry_Government</name>
+        <label>Industry = Government</label>
+        <locationX>1106</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>IndustryVAR</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Government</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Accounts</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assign Healthcare, Pharma, Biotech to industry field</description>
+        <name>Industry_Healthcare_Pharma_Biotech</name>
+        <label>Industry = Healthcare, Pharma, Biotech</label>
+        <locationX>1370</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>IndustryVAR</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Healthcare, Pharma, Biotech</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Accounts</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assign Hospitality &amp; Real Estate to industry field</description>
+        <name>Industry_Hospitality_Real_Estate</name>
+        <label>Industry = Hospitality &amp; Real Estate</label>
+        <locationX>1634</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>IndustryVAR</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Hospitality &amp; Real Estate</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Accounts</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assign Logistics &amp; Transportation to industry field</description>
+        <name>Industry_Logistics_Transportation</name>
+        <label>Industry = Logistics &amp; Transportation</label>
+        <locationX>1898</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>IndustryVAR</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Logistics &amp; Transportation</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Accounts</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assign Manufacturing to industry field</description>
+        <name>Industry_Manufacturing</name>
+        <label>Industry = Manufacturing</label>
+        <locationX>2162</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>IndustryVAR</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Manufacturing</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Accounts</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assign Media &amp; Entertainment to industry field</description>
+        <name>Industry_Media_Entertainment</name>
+        <label>Industry = Media &amp; Entertainment</label>
+        <locationX>2690</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>IndustryVAR</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Media &amp; Entertainment</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Accounts</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assign MSP / Telecom to industry field</description>
+        <name>Industry_MSP_Telecom</name>
+        <label>Industry = MSP / Telecom</label>
+        <locationX>2426</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>IndustryVAR</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>MSP / Telecom</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Accounts</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assign Others to industry field</description>
+        <name>Industry_Others</name>
+        <label>Industry = Others</label>
+        <locationX>2954</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>IndustryVAR</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Others</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Accounts</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assign Retail &amp; Wholesale to industry field</description>
+        <name>Industry_Retail_Wholesale</name>
+        <label>Industry = Retail &amp; Wholesale</label>
+        <locationX>3218</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>IndustryVAR</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Retail &amp; Wholesale</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Accounts</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assign Technology to industry field</description>
+        <name>Industry_Technology</name>
+        <label>Industry = Technology</label>
+        <locationX>3482</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>IndustryVAR</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Technology</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Accounts</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Industry_Selection_Decision</name>
+        <label>Industry Selection Decision</label>
+        <locationX>1898</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Update_Accounts</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Business_Professional_Services</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Primary_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Associations &amp; Non Profits</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Primary_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Business Services</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Industry_Business_Professional_Services</targetReference>
+            </connector>
+            <label>Business &amp; Professional Services</label>
+        </rules>
+        <rules>
+            <name>Education</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Primary_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Education</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Industry_Education</targetReference>
+            </connector>
+            <label>Education</label>
+        </rules>
+        <rules>
+            <name>Energy_Utilities_Oil_Gas</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Primary_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Energy &amp; Utilities</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Industry_Energy_Utilities_Oil_Gas</targetReference>
+            </connector>
+            <label>Energy, Utilities, Oil &amp; Gas</label>
+        </rules>
+        <rules>
+            <name>Finance_Insurance</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Primary_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Financial Services</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Industry_Financial_Services</targetReference>
+            </connector>
+            <label>Finance &amp; Insurance</label>
+        </rules>
+        <rules>
+            <name>Government</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Primary_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Government</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Industry_Government</targetReference>
+            </connector>
+            <label>Government</label>
+        </rules>
+        <rules>
+            <name>Healthcare_Pharma_Biotech</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Primary_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Biotech &amp; Pharmaceuticals</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Primary_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Healthcare &amp; Medical</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Industry_Healthcare_Pharma_Biotech</targetReference>
+            </connector>
+            <label>Healthcare, Pharma, Biotech</label>
+        </rules>
+        <rules>
+            <name>Hospitality_Real_Estate</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Primary_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Hospitality, Travel, and Recreation</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Primary_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Real Estate, Rentals, and Leasing</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Industry_Hospitality_Real_Estate</targetReference>
+            </connector>
+            <label>Hospitality &amp; Real Estate</label>
+        </rules>
+        <rules>
+            <name>Logistics_Transportation</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Primary_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Transportation &amp; Logistics</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Industry_Logistics_Transportation</targetReference>
+            </connector>
+            <label>Logistics &amp; Transportation</label>
+        </rules>
+        <rules>
+            <name>Manufacturing</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Primary_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Aerospace &amp; Defense</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Primary_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Automotive</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Primary_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Consumer Goods and Services</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Primary_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Industrial Manufacturing</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Industry_Manufacturing</targetReference>
+            </connector>
+            <label>Manufacturing</label>
+        </rules>
+        <rules>
+            <name>MSP_Telecom</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Primary_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Telecommunications</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Industry_MSP_Telecom</targetReference>
+            </connector>
+            <label>MSP / Telecom</label>
+        </rules>
+        <rules>
+            <name>Media_Entertainment</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Primary_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Media &amp; Entertainment</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Industry_Media_Entertainment</targetReference>
+            </connector>
+            <label>Media &amp; Entertainment</label>
+        </rules>
+        <rules>
+            <name>Others</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Primary_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Agriculture</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Primary_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Construction &amp; Engineering</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Primary_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>Industry_Others</targetReference>
+            </connector>
+            <label>Others</label>
+        </rules>
+        <rules>
+            <name>Retail_Wholesale</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Primary_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Wholesale &amp; Distribution</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Industry_Retail_Wholesale</targetReference>
+            </connector>
+            <label>Retail &amp; Wholesale</label>
+        </rules>
+        <rules>
+            <name>Technology</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Primary_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Hardware &amp; Semiconductors</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Primary_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Information Technology</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Primary_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Internet</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Primary_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Software</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Industry_Technology</targetReference>
+            </connector>
+            <label>Technology</label>
+        </rules>
+    </decisions>
+    <description>Update industry field on account based on the value from primary industry 1 field</description>
+    <environments>Default</environments>
+    <interviewLabel>Account - Update Industry {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Account - Update Industry</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Accounts</name>
+        <label>Update Accounts</label>
+        <locationX>1898</locationX>
+        <locationY>623</locationY>
+        <inputAssignments>
+            <field>Industry</field>
+            <value>
+                <elementReference>IndustryVAR</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>1772</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Industry_Selection_Decision</targetReference>
+        </connector>
+        <filterFormula>ISNEW() || (ISCHANGED({!$Record.Primary_Industry_1__c}) &amp;&amp; ISBLANK(TEXT( {!$Record.Manually_Adjusted_Industrty__c} )))</filterFormula>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>IndustryVAR</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

@@ -7,6 +7,65 @@
                     <name>actionNames</name>
                     <valueList>
                         <valueListItems>
+                            <value>SBQQ__Quote__c.Order_Form_Customer</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>SBQQ__Quote__c.Order_Form_Partner</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>SBQQ__Quote__c.Contract_eSignature</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>SBQQ__Quote__c.Contract_ESign_New</value>
+                            <visibilityRule>
+                                <criteria>
+                                    <leftValue>{!$User.FirstName}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Kishan</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>SBQQ__Quote__c.Contract_eSignature_Partner</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>SBQQ__Quote__c.Submit_for_Approval_Custom</value>
+                            <visibilityRule>
+                                <booleanFilter>1 AND 2 AND 3</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!Record.SBQQ__LineItemCount__c}</leftValue>
+                                    <operator>GT</operator>
+                                    <rightValue>0</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.ApprovalStatus__c}</leftValue>
+                                    <operator>NE</operator>
+                                    <rightValue>Pending</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.ApprovalStatus__c}</leftValue>
+                                    <operator>NE</operator>
+                                    <rightValue>Approved</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Clone</value>
+                            <visibilityRule>
+                                <booleanFilter>1 OR 2</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!$User.FirstName}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Kishan</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.FirstName}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Dhrumit</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
                             <value>Edit</value>
                             <visibilityRule>
                                 <criteria>
@@ -43,6 +102,29 @@
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
+                            <value>CustomButton.SBQQ__Quote__c.View_BOM</value>
+                            <visibilityRule>
+                                <criteria>
+                                    <leftValue>{!Record.SBQQ__LineItemCount__c}</leftValue>
+                                    <operator>GT</operator>
+                                    <rightValue>0</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>SBQQ__Quote__c.View_Lines</value>
+                            <visibilityRule>
+                                <criteria>
+                                    <leftValue>{!$User.FirstName}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Kishan</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>SBQQ__Quote__c.Propose_Quote_LWC</value>
+                        </valueListItems>
+                        <valueListItems>
                             <value>CustomButton.SBQQ__Quote__c.Preview_Approval</value>
                             <visibilityRule>
                                 <booleanFilter>(1 AND 3 AND 2) OR 4</booleanFilter>
@@ -69,38 +151,9 @@
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
-                            <value>CustomButton.SBQQ__Quote__c.Submit_for_Approval</value>
+                            <value>SBQQ__Quote__c.Generate_Partner_Order_Form_Custom</value>
                             <visibilityRule>
-                                <booleanFilter>(1 AND 3 AND 2) OR 4</booleanFilter>
-                                <criteria>
-                                    <leftValue>{!Record.SBQQ__LineItemCount__c}</leftValue>
-                                    <operator>GT</operator>
-                                    <rightValue>0</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.ApprovalStatus__c}</leftValue>
-                                    <operator>NE</operator>
-                                    <rightValue>Pending</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.ApprovalStatus__c}</leftValue>
-                                    <operator>NE</operator>
-                                    <rightValue>Approved</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!$User.Profile.Name}</leftValue>
-                                    <operator>NE</operator>
-                                    <rightValue>Outside Sales</rightValue>
-                                </criteria>
-                            </visibilityRule>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>SBQQ__Quote__c.Submit_for_Approval_New</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>CustomButton.SBQQ__Quote__c.Generate_Customer_Order_Form</value>
-                            <visibilityRule>
-                                <booleanFilter>1 AND 2 AND 3</booleanFilter>
+                                <booleanFilter>1 AND 2</booleanFilter>
                                 <criteria>
                                     <leftValue>{!Record.ApprovalStatus__c}</leftValue>
                                     <operator>EQUAL</operator>
@@ -111,17 +164,12 @@
                                     <operator>NE</operator>
                                     <rightValue>Accepted</rightValue>
                                 </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Generate_Services_Summary__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>true</rightValue>
-                                </criteria>
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
-                            <value>CustomButton.SBQQ__Quote__c.Generate_Partner_Order_Form</value>
+                            <value>SBQQ__Quote__c.Generate_Customer_Order_Form_Custom</value>
                             <visibilityRule>
-                                <booleanFilter>1 AND 2 AND 3</booleanFilter>
+                                <booleanFilter>1 AND 2</booleanFilter>
                                 <criteria>
                                     <leftValue>{!Record.ApprovalStatus__c}</leftValue>
                                     <operator>EQUAL</operator>
@@ -131,11 +179,6 @@
                                     <leftValue>{!Record.SBQQ__Status__c}</leftValue>
                                     <operator>NE</operator>
                                     <rightValue>Accepted</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Generate_Services_Summary__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>true</rightValue>
                                 </criteria>
                             </visibilityRule>
                         </valueListItems>
@@ -187,10 +230,31 @@
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
-                            <value>Clone</value>
+                            <value>CustomButton.SBQQ__Quote__c.SBQQ__CloneWithRelated</value>
                         </valueListItems>
                         <valueListItems>
-                            <value>CustomButton.SBQQ__Quote__c.SBQQ__CloneWithRelated</value>
+                            <value>CustomButton.SBQQ__Quote__c.Generatea0uV9000001rNPJIA2</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>CustomButton.SBQQ__Quote__c.Trial_Agreement_Customer_Signature</value>
+                            <visibilityRule>
+                                <booleanFilter>1 OR 2 OR 3</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!$User.Username}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>dhrumit@nilesecure.com.uat</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.Username}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>joanna@nilesecure.com.uat</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.Username}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>kishan.kachhadiya@kitaracloud.com.uat</rightValue>
+                                </criteria>
+                            </visibilityRule>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -221,29 +285,6 @@
         <mode>Replace</mode>
         <name>header</name>
         <type>Region</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>relatedListComponentOverride</name>
-                    <value>NONE</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>rowsToDisplay</name>
-                    <value>10</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>showActionBar</name>
-                    <value>true</value>
-                </componentInstanceProperties>
-                <componentName>force:relatedListContainer</componentName>
-                <identifier>force_relatedListContainer</identifier>
-            </componentInstance>
-        </itemInstances>
-        <mode>Replace</mode>
-        <name>relatedTabContent</name>
-        <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
         <itemInstances>
@@ -278,22 +319,8 @@
         </itemInstances>
         <itemInstances>
             <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.SBQQ__PrimaryContact__c</fieldItem>
-                <identifier>RecordSBQQ_PrimaryContact_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.ShippingType__c</fieldItem>
-                <identifier>RecordShippingType__cField</identifier>
+                <fieldItem>Record.SBQQ__Opportunity2__r.Technical_Pricing_Approval_Date__c</fieldItem>
+                <identifier>RecordSBQQ_Opportunity2_rTechnical_Pricing_Approval_Date_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -302,8 +329,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Shipping_Cost__c</fieldItem>
-                <identifier>RecordShipping_Cost__cField</identifier>
+                <fieldItem>Record.NWA1000__c</fieldItem>
+                <identifier>RecordNWA1000__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -312,8 +339,288 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Total_Payments__c</fieldItem>
-                <identifier>RecordTotal_Payments__cField</identifier>
+                <fieldItem>Record.NWA1100__c</fieldItem>
+                <identifier>RecordNWA1100__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.NWA1050__c</fieldItem>
+                <identifier>RecordNWA1050__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.NSW250__c</fieldItem>
+                <identifier>RecordNSW250__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.NSW200__c</fieldItem>
+                <identifier>RecordNSW200__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.NSW1500__c</fieldItem>
+                <identifier>RecordNSW1500__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.NSW1000__c</fieldItem>
+                <identifier>RecordNSW1000__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.NASVC_ESS_A__c</fieldItem>
+                <identifier>RecordNASVC_ESS_A__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.NASVC_ESS_B__c</fieldItem>
+                <identifier>RecordNASVC_ESS_B__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.NASVC_ESS_C__c</fieldItem>
+                <identifier>RecordNASVC_ESS_C__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.NASVC_ADV_C__c</fieldItem>
+                <identifier>RecordNASVC_ADV_C__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.NASVC_ADV_B__c</fieldItem>
+                <identifier>RecordNASVC_ADV_B__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.NSE1000__c</fieldItem>
+                <identifier>RecordNSE1000__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.NHE1000__c</fieldItem>
+                <identifier>RecordNHE1000__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Is_Admin_or_Outside_Sales__c</fieldItem>
+                <identifier>RecordIs_Admin_or_Outside_Sales__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Total_Available_Wired_Ports__c</fieldItem>
+                <identifier>RecordTotal_Available_Wired_Ports__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Services_Tier__c</fieldItem>
+                <identifier>RecordServices_Tier__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Before_Insert_Fire__c</fieldItem>
+                <identifier>RecordBefore_Insert_Fire__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.CAM__c</fieldItem>
+                <identifier>RecordCAM__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Override_Location__c</fieldItem>
+                <identifier>RecordOverride_Location__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Order_Form_Status__c</fieldItem>
+                <identifier>RecordOrder_Form_Status__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Signed_Date__c</fieldItem>
+                <identifier>RecordSigned_Date_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Rejected_Date__c</fieldItem>
+                <identifier>RecordRejected_Date_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Total_Number_of_AP_s__c</fieldItem>
+                <identifier>Recordof_AP_s__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Total_Number_of_Switches__c</fieldItem>
+                <identifier>Recordof_Switches__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Co_Term__c</fieldItem>
+                <identifier>RecordCo_Term__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.NHE2000__c</fieldItem>
+                <identifier>RecordNHE2000__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Estimation_Number__c</fieldItem>
+                <identifier>RecordEstimation_Number__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.NWA1200__c</fieldItem>
+                <identifier>RecordNWA1200__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.NWA1250__c</fieldItem>
+                <identifier>RecordNWA1250__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-3cfc489b-7d28-47a5-8cfc-f97d29ad0fb6</name>
@@ -364,10 +671,10 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>readonly</value>
+                    <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.SBQQ__Notes__c</fieldItem>
-                <identifier>RecordSBQQ_Notes_cField</identifier>
+                <fieldItem>Record.Last_Document_Generate_Date__c</fieldItem>
+                <identifier>RecordLast_Document_Generate_Date_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-81273516-231b-485d-a7b9-8a329df30d9d</name>
@@ -404,68 +711,6 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Opportunity_Description__c</fieldItem>
-                <identifier>RecordOpportunity_Description_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Requested_Pricing_Discount_Justification__c</fieldItem>
-                <identifier>RecordRequested_Pricing_Discount_Justification_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-767edc95-2f11-4e9b-9f62-45376439f6d7</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Strategy_to_Execute__c</fieldItem>
-                <identifier>RecordStrategy_to_Execute_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-e8e4a0ab-a1c0-4f55-a03a-79dbf4e38253</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-767edc95-2f11-4e9b-9f62-45376439f6d7</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column25</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-e8e4a0ab-a1c0-4f55-a03a-79dbf4e38253</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column28</identifier>
-            </componentInstance>
-        </itemInstances>
-        <name>Facet-b4dec87d-9001-4268-adfd-3466090fbeaa</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
                 <fieldItem>Record.Nile_Quote_Number__c</fieldItem>
                 <identifier>RecordQuote_Number_cField</identifier>
             </fieldInstance>
@@ -492,22 +737,8 @@
         </itemInstances>
         <itemInstances>
             <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.SBQQ__PrimaryContact__c</fieldItem>
-                <identifier>RecordSBQQ_PrimaryContact_cField2</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.ShippingType__c</fieldItem>
-                <identifier>RecordShippingType_cField</identifier>
+                <fieldItem>Record.SBQQ__Opportunity2__r.Technical_Pricing_Approval_Date__c</fieldItem>
+                <identifier>RecordSBQQ_Opportunity2_rTechnical_Pricing_Approval_Date_cField2</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-445083f9-a364-4233-b616-599e99913710</name>
@@ -554,16 +785,6 @@
                 <identifier>RecordApprovalStatus_cField2</identifier>
             </fieldInstance>
         </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.SBQQ__Notes__c</fieldItem>
-                <identifier>RecordSBQQ_Notes_cField2</identifier>
-            </fieldInstance>
-        </itemInstances>
         <name>Facet-2fb5016a-5dc7-4691-83ef-30d86b790efc</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -589,6 +810,142 @@
             </componentInstance>
         </itemInstances>
         <name>Facet-2d97ef56-d069-48af-a781-e9410c63ff1b</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.SBQQ__Opportunity2__r.StageName</fieldItem>
+                <identifier>RecordSBQQ_Opportunity2_rStageNameField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Opportunity_Description__c</fieldItem>
+                <identifier>RecordOpportunity_Description_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-0604aa76-0c19-4c5d-bc57-2fc41cf002bf</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Strategy_to_Execute__c</fieldItem>
+                <identifier>RecordStrategy_to_Execute_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Requested_Pricing_Discount_Justification__c</fieldItem>
+                <identifier>RecordRequested_Pricing_Discount_Justification_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-67e4560f-2215-4ea6-9ae5-fcd5f88e0aac</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-0604aa76-0c19-4c5d-bc57-2fc41cf002bf</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column25</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-67e4560f-2215-4ea6-9ae5-fcd5f88e0aac</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column28</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-8d327990-c179-4e9c-8282-c23e5b56e17e</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.SBQQ__Opportunity2__r.StageName</fieldItem>
+                <identifier>RecordSBQQ_Opportunity2_rStageNameField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Opportunity_Description__c</fieldItem>
+                <identifier>RecordOpportunity_Description_cField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-ad1861fd-6f9c-488a-baf3-6f1287c64db3</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Strategy_to_Execute__c</fieldItem>
+                <identifier>RecordStrategy_to_Execute_cField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Requested_Pricing_Discount_Justification__c</fieldItem>
+                <identifier>RecordRequested_Pricing_Discount_Justification_cField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-a95a2a54-47b6-4bee-95bd-b1df822247de</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-ad1861fd-6f9c-488a-baf3-6f1287c64db3</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column29</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-a95a2a54-47b6-4bee-95bd-b1df822247de</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column30</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-d791a983-8cec-4114-8ba6-645e0a4978f7</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -632,6 +989,26 @@
                 <identifier>RecordSBQQ_ExpirationDate_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Payment_Methods__c</fieldItem>
+                <identifier>RecordPayment_Methods_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Co_Term__c</fieldItem>
+                <identifier>RecordCo_Term_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-18e544ee-30ad-41e3-859a-33f6015b04ad</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -652,26 +1029,6 @@
                     <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.SBQQ__DeliveryMethod__c</fieldItem>
-                <identifier>RecordSBQQ_DeliveryMethod_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Payment_Methods__c</fieldItem>
-                <identifier>RecordPayment_Methods_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
                 <fieldItem>Record.SBQQ__BillingFrequency__c</fieldItem>
                 <identifier>RecordSBQQ_BillingFrequency_cField</identifier>
             </fieldInstance>
@@ -684,6 +1041,46 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.SBQQ__RenewalTerm__c</fieldItem>
                 <identifier>RecordSBQQ_RenewalTerm_cField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Payment_Term_Reason__c</fieldItem>
+                <identifier>RecordPayment_Term_Reason__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Billing_Frequency_Reason__c</fieldItem>
+                <identifier>RecordBilling_Frequency_Reason__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Renewal_Term_Reason__c</fieldItem>
+                <identifier>RecordNS_Term_Reason__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Subscription_Term_Reason_Non_Standard__c</fieldItem>
+                <identifier>RecordSubscription_Term_Reason_Non_Standard__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-3c01a145-6ff4-4410-8a0d-e0a924a9cac1</name>
@@ -774,16 +1171,6 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.SBQQ__DeliveryMethod__c</fieldItem>
-                <identifier>RecordSBQQ_DeliveryMethod_cField2</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
                 <fieldItem>Record.Payment_Methods__c</fieldItem>
                 <identifier>RecordPayment_Methods_cField2</identifier>
             </fieldInstance>
@@ -806,6 +1193,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.SBQQ__RenewalTerm__c</fieldItem>
                 <identifier>RecordSBQQ_RenewalTerm_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!$User.Profile.Name}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>System Administrator</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-51d77946-8e8c-4490-b41c-c8005db86198</name>
@@ -852,8 +1246,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Generate_Services_Summary__c</fieldItem>
-                <identifier>RecordGenerate_Services_Summary_cField</identifier>
+                <fieldItem>Record.PO_Number__c</fieldItem>
+                <identifier>RecordPO_Number_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-e9313343-de54-424e-941a-b2569861642c</name>
@@ -866,28 +1260,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Signer__c</fieldItem>
-                <identifier>RecordSigner_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Main_Contact__c</fieldItem>
-                <identifier>RecordMain_Contact__cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.PO_Number__c</fieldItem>
-                <identifier>RecordPO_Number_cField</identifier>
+                <fieldItem>Record.Generate_Services_Summary__c</fieldItem>
+                <identifier>RecordGenerate_Services_Summary_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-5caae45d-e136-4edb-bec7-61c8e3f8c00c</name>
@@ -924,13 +1298,217 @@
                     <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Gross_Margin__c</fieldItem>
-                <identifier>RecordGross_Margin_cField2</identifier>
+                <fieldItem>Record.Generate_Locations_Summary__c</fieldItem>
+                <identifier>RecordGenerate_Locations_Summary_cField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Generate_Services_Summary__c</fieldItem>
+                <identifier>RecordGenerate_Services_Summary_cField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.PO_Number__c</fieldItem>
+                <identifier>RecordPO_Number_cField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-b2d3bf5b-4b98-4e2d-b172-f6613c97cea1</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Signer__c</fieldItem>
+                <identifier>RecordSigner_cField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.SBQQ__PrimaryContact__c</fieldItem>
+                <identifier>RecordSBQQ_PrimaryContact_cField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Main_Contact__c</fieldItem>
+                <identifier>RecordMain_Contact_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-39bb5992-ed6e-45d3-821c-dc378876b14a</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-b2d3bf5b-4b98-4e2d-b172-f6613c97cea1</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column31</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-39bb5992-ed6e-45d3-821c-dc378876b14a</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column32</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-52cd4ee6-f663-4b5e-becf-ad1bce732924</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.SBQQ__Opportunity2__r.Partner_Account__c</fieldItem>
+                <identifier>RecordSBQQ_Opportunity2_rPartner_Account_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.SBQQ__Opportunity2__r.Partner_Address__c</fieldItem>
+                <identifier>RecordSBQQ_Opportunity2_rPartner_Address_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.SBQQ__Opportunity2__r.Channel_Manager__c</fieldItem>
+                <identifier>RecordSBQQ_Opportunity2_rChannel_Manager_cField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-c9227859-0d2e-4f89-af21-549657371962</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Partner_Contact__c</fieldItem>
+                <identifier>RecordPartner_Contact_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Partner_Signatory__c</fieldItem>
+                <identifier>RecordPartner_Signatory__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Partner_Billing_Contact__c</fieldItem>
+                <identifier>RecordPartner_Billing_Contact__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-5e15a5a9-a324-4c2e-9ee3-33d10f43dc80</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-c9227859-0d2e-4f89-af21-549657371962</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-5e15a5a9-a324-4c2e-9ee3-33d10f43dc80</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column10</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-932e30fb-b822-41ce-9425-56611630ad7c</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <name>Facet-9a7ad0b5-e701-4840-a746-c8387afa2d3f</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <name>Facet-705d778f-2b64-425c-a124-543097188c5f</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-9a7ad0b5-e701-4840-a746-c8387afa2d3f</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column33</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-705d778f-2b64-425c-a124-543097188c5f</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column34</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-7d33457c-3362-4215-8132-272adf8d7a14</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.SBQQ__PriceBook__c</fieldItem>
+                <identifier>RecordSBQQ_PriceBook_cField</identifier>
                 <visibilityRule>
                     <criteria>
                         <leftValue>{!$User.Profile.Name}</leftValue>
-                        <operator>NE</operator>
-                        <rightValue>Outside Sales</rightValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>System Administrator</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -941,8 +1519,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Total_Contract__c</fieldItem>
-                <identifier>RecordTotal_Contract_cField2</identifier>
+                <fieldItem>Record.Total_Recurring__c</fieldItem>
+                <identifier>RecordTotal_Recurring_cField2</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -961,8 +1539,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Total_Recurring__c</fieldItem>
-                <identifier>RecordTotal_Recurring_cField2</identifier>
+                <fieldItem>Record.Total_Contract__c</fieldItem>
+                <identifier>RecordTotal_Contract_cField2</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-6e170f1c-b976-45df-bd29-0a9ada07c81f</name>
@@ -973,10 +1551,10 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>readonly</value>
+                    <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.SBQQ__PriceBook__c</fieldItem>
-                <identifier>RecordSBQQ_PriceBook_cField</identifier>
+                <fieldItem>Record.Shipping_Cost__c</fieldItem>
+                <identifier>RecordShipping_Cost_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -995,8 +1573,25 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Shipping_Cost__c</fieldItem>
-                <identifier>RecordShipping_Cost_cField</identifier>
+                <fieldItem>Record.Total_ACV__c</fieldItem>
+                <identifier>RecordTotal_ACV__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.First_Payment__c</fieldItem>
+                <identifier>RecordFirst_Payment_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.SBQQ__BillingFrequency__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Upfront</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-160d60e3-5f7e-4cf5-a3b5-160da4256901</name>
@@ -1033,13 +1628,13 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Gross_Margin__c</fieldItem>
-                <identifier>RecordGross_Margin_cField</identifier>
+                <fieldItem>Record.SBQQ__PriceBook__c</fieldItem>
+                <identifier>RecordSBQQ_PriceBook_cField2</identifier>
                 <visibilityRule>
                     <criteria>
                         <leftValue>{!$User.Profile.Name}</leftValue>
-                        <operator>NE</operator>
-                        <rightValue>Outside Sales</rightValue>
+                        <operator>CONTAINS</operator>
+                        <rightValue>System Administrator</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -1050,8 +1645,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Total_Contract__c</fieldItem>
-                <identifier>RecordTotal_Contract_cField</identifier>
+                <fieldItem>Record.Total_Recurring__c</fieldItem>
+                <identifier>RecordTotal_Recurring_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1070,8 +1665,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Total_Recurring__c</fieldItem>
-                <identifier>RecordTotal_Recurring_cField</identifier>
+                <fieldItem>Record.Total_Contract__c</fieldItem>
+                <identifier>RecordTotal_Contract_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-284e1899-2418-4b1c-a02d-2004fd785731</name>
@@ -1084,8 +1679,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.SBQQ__PriceBook__c</fieldItem>
-                <identifier>RecordSBQQ_PriceBook_cField2</identifier>
+                <fieldItem>Record.Shipping_Cost__c</fieldItem>
+                <identifier>RecordShipping_Cost_cField2</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1104,8 +1699,15 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Shipping_Cost__c</fieldItem>
-                <identifier>RecordShipping_Cost_cField2</identifier>
+                <fieldItem>Record.First_Payment__c</fieldItem>
+                <identifier>RecordFirst_Payment_cField2</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.SBQQ__BillingFrequency__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Upfront</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-a9f8e249-d5ad-4a33-80b8-34a263b2b0a4</name>
@@ -1133,6 +1735,68 @@
             </componentInstance>
         </itemInstances>
         <name>Facet-691e898b-e737-43d6-8598-2edac5203815</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Total_Number_of_AP_s__c</fieldItem>
+                <identifier>RecordTotal_Number_of_AP_s_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Total_Number_of_Sensors__c</fieldItem>
+                <identifier>RecordTotal_Number_of_Sensors_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-ba2a9421-3142-4d47-a950-8909224d744c</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Total_Number_of_Switches__c</fieldItem>
+                <identifier>RecordTotal_Number_of_Switches_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-04c241aa-88c6-4173-924e-056416cda645</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-ba2a9421-3142-4d47-a950-8909224d744c</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column35</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-04c241aa-88c6-4173-924e-056416cda645</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column36</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-d1bb86a7-c5a6-47a6-b242-b6e7fd3d814a</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -1442,62 +2106,6 @@
     <flexiPageRegions>
         <itemInstances>
             <fieldInstance>
-                <fieldItem>Record.SBQQ__Opportunity2__r.Partner_Account__c</fieldItem>
-                <identifier>RecordSBQQ_Opportunity2_rPartner_Account_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldItem>Record.SBQQ__Opportunity2__r.Partner_Address__c</fieldItem>
-                <identifier>RecordSBQQ_Opportunity2_rPartner_Address_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-c9227859-0d2e-4f89-af21-549657371962</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldItem>Record.SBQQ__Opportunity2__r.Partner_Contact__c</fieldItem>
-                <identifier>RecordSBQQ_Opportunity2_rPartner_Contact_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldItem>Record.SBQQ__Opportunity2__r.Partner_Signatory__c</fieldItem>
-                <identifier>RecordSBQQ_Opportunity2_rPartner_Signatory_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-5e15a5a9-a324-4c2e-9ee3-33d10f43dc80</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-c9227859-0d2e-4f89-af21-549657371962</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-5e15a5a9-a324-4c2e-9ee3-33d10f43dc80</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column10</identifier>
-            </componentInstance>
-        </itemInstances>
-        <name>Facet-932e30fb-b822-41ce-9425-56611630ad7c</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
                     <value>readonly</value>
@@ -1717,24 +2325,6 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-b4dec87d-9001-4268-adfd-3466090fbeaa</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>horizontalAlignment</name>
-                    <value>false</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>label</name>
-                    <value>Opportunity Information</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:fieldSection</componentName>
-                <identifier>flexipage_fieldSection13</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>columns</name>
                     <value>Facet-2d97ef56-d069-48af-a781-e9410c63ff1b</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -1758,6 +2348,68 @@
                         <leftValue>{!Record.ApprovalStatus__c}</leftValue>
                         <operator>NE</operator>
                         <rightValue>Approved</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-8d327990-c179-4e9c-8282-c23e5b56e17e</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Deal Information</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection13</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.ApprovalStatus__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Approved</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.ApprovalStatus__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Pending</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-d791a983-8cec-4114-8ba6-645e0a4978f7</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Deal Information</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection15</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.ApprovalStatus__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Approved</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.ApprovalStatus__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Pending</rightValue>
                     </criteria>
                 </visibilityRule>
             </componentInstance>
@@ -1840,6 +2492,111 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection6</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.SBQQ__Status__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Accepted</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.SBQQ__Status__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Presented</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentName>quoteFieldSection</componentName>
+                <identifier>c_quoteFieldSection</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentName>quotePartnerFieldSection</componentName>
+                <identifier>c_quotePartnerFieldSection2</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-52cd4ee6-f663-4b5e-becf-ad1bce732924</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Order Form Info</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection16</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.SBQQ__Status__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Accepted</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.SBQQ__Status__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Presented</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-932e30fb-b822-41ce-9425-56611630ad7c</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Partner Information</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.SBQQ__Status__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Accepted</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.SBQQ__Status__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Presented</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-7d33457c-3362-4215-8132-272adf8d7a14</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Section</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection17</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -1908,6 +2665,24 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
+                    <value>Facet-d1bb86a7-c5a6-47a6-b242-b6e7fd3d814a</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Nile Access Service &amp; BOM</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection18</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
                     <value>Facet-339c476e-c36c-4e2e-9097-e6d4f20bcd1e</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -1964,24 +2739,6 @@
                         <rightValue>Approved</rightValue>
                     </criteria>
                 </visibilityRule>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>columns</name>
-                    <value>Facet-932e30fb-b822-41ce-9425-56611630ad7c</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>horizontalAlignment</name>
-                    <value>false</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>label</name>
-                    <value>Partner Information</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:fieldSection</componentName>
-                <identifier>flexipage_fieldSection</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -2064,12 +2821,6 @@
                 <identifier>flexipage_fieldSection8</identifier>
             </componentInstance>
         </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentName>force:recordDetailPanelMobile</componentName>
-                <identifier>force_recordDetailPanelMobile</identifier>
-            </componentInstance>
-        </itemInstances>
         <mode>Replace</mode>
         <name>detailTabContent</name>
         <type>Facet</type>
@@ -2078,17 +2829,479 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
-                    <name>body</name>
-                    <value>relatedTabContent</value>
+                    <name>actionNames</name>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
-                    <name>title</name>
-                    <value>Standard.Tab.relatedLists</value>
+                    <name>adminFilters</name>
                 </componentInstanceProperties>
-                <componentName>flexipage:tab</componentName>
-                <identifier>relatedListsTab</identifier>
+                <componentInstanceProperties>
+                    <name>maxRecordsToDisplay</name>
+                    <value>15</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>SBQQ__Quote__c.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>SBQQ__LineItems__r</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListDisplayType</name>
+                    <value>ADVGRID</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListFieldAliases</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>NAME</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>SBQQ__Number__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>SBQQ__Product__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>SBQQ__ListPrice__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Quantity_ReadOnly__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>SBQQ__CustomerTotal__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>SBQQ__NetTotal__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>ACV_Price__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>TCV_Price__c</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListLabel</name>
+                    <value>Quote Lines</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldAlias</name>
+                    <value>SBQQ__Number__c</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldOrder</name>
+                    <value>Ascending</value>
+                </componentInstanceProperties>
+                <componentName>lst:dynamicRelatedList</componentName>
+                <identifier>lst_dynamicRelatedList</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!$User.Profile.Name}</leftValue>
+                        <operator>CONTAINS</operator>
+                        <rightValue>System Administrator</rightValue>
+                    </criteria>
+                </visibilityRule>
             </componentInstance>
         </itemInstances>
+        <name>Facet-vppjq7sgorn</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>actionNames</name>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>adminFilters</name>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>maxRecordsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>SBQQ__Quote__c.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>Approvals__r</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListDisplayType</name>
+                    <value>ADVGRID</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListFieldAliases</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>NAME</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>sbaa__Rule__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>sbaa__Approver__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>sbaa__ApprovedBy__c</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListLabel</name>
+                    <value>Approvals</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldAlias</name>
+                    <value>__DEFAULT__</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldOrder</name>
+                    <value>Default</value>
+                </componentInstanceProperties>
+                <componentName>lst:dynamicRelatedList</componentName>
+                <identifier>lst_dynamicRelatedList3</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-634231d3-51a3-48e1-8b9d-7c5109aa4f0d</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>SBQQ__Quote__c.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>AttachedContentDocuments</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListComponentOverride</name>
+                    <value>NONE</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>rowsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>force:relatedListSingleContainer</componentName>
+                <identifier>force_relatedListSingleContainer</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-6ddfee89-06cc-4a2d-9666-be5ed87dd37f</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Total_of_Floors_For_All_Buildings__c</fieldItem>
+                <identifier>RecordTotal_of_Floors_For_All_Buildings_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Greenfield_Brownfield_Both_Imp__c</fieldItem>
+                <identifier>RecordGreenfield_Brownfield_Both_Imp_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Reviewed_BOM__c</fieldItem>
+                <identifier>RecordReviewed_BOM_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Who_is_doing_the_integration__c</fieldItem>
+                <identifier>RecordWho_is_doing_the_integration_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Which_Partners__c</fieldItem>
+                <identifier>RecordWhich_Partners_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Who_is_leading_the_Project_Management__c</fieldItem>
+                <identifier>RecordWho_is_leading_the_Project_Management_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Who_is_doing_the__c</fieldItem>
+                <identifier>RecordWho_is_doing_the_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Who_is_lined_up_to_do_the_cabling__c</fieldItem>
+                <identifier>RecordWho_is_lined_up_to_do_the_cabling_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Who_is_doing_the_migration__c</fieldItem>
+                <identifier>RecordWho_is_doing_the_migration_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Who_is_doing_the_survery__c</fieldItem>
+                <identifier>RecordWho_is_doing_the_survery_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Which_surveys_have_been_completed__c</fieldItem>
+                <identifier>RecordWhich_surveys_have_been_completed_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Was_lab_testing_doen__c</fieldItem>
+                <identifier>RecordWas_lab_testing_doen_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-8611b595-ec94-4bf0-847a-734c23bd3dc1</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Has_Partner_priced__c</fieldItem>
+                <identifier>RecordHas_Partner_priced_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Where_has_the_info_gathered_presales__c</fieldItem>
+                <identifier>RecordWhere_has_the_info_gathered_presales_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Term_Start_Date_Aligns_with_Deployment__c</fieldItem>
+                <identifier>RecordTerm_Start_Date_Aligns_with_Deployment_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Is_the_site_under_construction__c</fieldItem>
+                <identifier>RecordIs_the_site_under_construction_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Racks_Electrical_Cooling_in_Place__c</fieldItem>
+                <identifier>RecordRacks_Electrical_Cooling_in_Place_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.What_is_being_replaced__c</fieldItem>
+                <identifier>RecordWhat_is_being_replaced_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.What_possible_deviations_exist__c</fieldItem>
+                <identifier>RecordWhat_possible_deviations_exist_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Any_integrations_needed__c</fieldItem>
+                <identifier>RecordAny_integrations_needed_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Feature_Flagged_Cappabilities__c</fieldItem>
+                <identifier>RecordFeature_Flagged_Cappabilities_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Validated_Add_On_Services_Quoted__c</fieldItem>
+                <identifier>RecordValidated_Add_On_Services_Quoted_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Any_possible_technical_risks__c</fieldItem>
+                <identifier>RecordAny_possible_technical_risks_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Store_Log_all_Data__c</fieldItem>
+                <identifier>RecordStore_Log_all_Data_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-e05ee519-976f-4f63-8722-ee9cb612b094</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-8611b595-ec94-4bf0-847a-734c23bd3dc1</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column37</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-e05ee519-976f-4f63-8722-ee9cb612b094</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column38</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-58d0bcad-f257-43f4-ba73-4a88610399b2</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-58d0bcad-f257-43f4-ba73-4a88610399b2</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Section</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection19</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-cfc47d80-531a-4189-a9f2-74cd8d64a7e6</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
@@ -2101,10 +3314,80 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>title</name>
-                    <value>Standard.Tab.detail</value>
+                    <value>Quote Details</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
                 <identifier>detailTab</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-vppjq7sgorn</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Quote Line Items</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab2</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!$User.Profile.Name}</leftValue>
+                        <operator>CONTAINS</operator>
+                        <rightValue>System Administrator</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-634231d3-51a3-48e1-8b9d-7c5109aa4f0d</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Approvals</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab3</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!$User.Username}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>jvela@nilesecure.com.uat</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-6ddfee89-06cc-4a2d-9666-be5ed87dd37f</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Files</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab4</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-cfc47d80-531a-4189-a9f2-74cd8d64a7e6</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Technical</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab</identifier>
             </componentInstance>
         </itemInstances>
         <mode>Replace</mode>
@@ -2112,6 +3395,70 @@
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>decorate</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>richTextValue</name>
+                    <value>&lt;p&gt;&lt;strong style=&quot;color: rgb(228, 53, 53); font-family: &amp;quot;Atlassian Sans&amp;quot;, ui-sans-serif, -apple-system, BlinkMacSystemFont, &amp;quot;Segoe UI&amp;quot;, Ubuntu, &amp;quot;Helvetica Neue&amp;quot;, sans-serif; font-size: 14px; background-color: rgba(5, 21, 36, 0.004);&quot;&gt;Term other than 60, 48 or 36 months is non-standard (NS) term and requires approval. Please do not share pricing and engage with the Deal desk to discuss further, or submit the Quote for approval before sharing any pricing/terms. Thank you.&lt;/strong&gt;&lt;/p&gt;</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:richText</componentName>
+                <identifier>flexipage_richText2</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 AND 2 AND 3 AND 4</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.SBQQ__SubscriptionTerm__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>36</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.SBQQ__SubscriptionTerm__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>60</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.ApprovalStatus__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Approved</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.SBQQ__SubscriptionTerm__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>48</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>decorate</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>richTextValue</name>
+                    <value>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(228, 53, 53);&quot;&gt;Technical Approval has already been approved for the related Opportunity.&lt;/strong&gt;&lt;/p&gt;</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:richText</componentName>
+                <identifier>flexipage_richText3</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.SBQQ__Opportunity2__r.ApprovalStatus__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Approved</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.IsAdminUser__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
@@ -2146,6 +3493,19 @@
         </itemInstances>
         <itemInstances>
             <componentInstance>
+                <componentName>quoteApprovalReasons</componentName>
+                <identifier>c_quoteApprovalReasons</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.IsAdminUser__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
                 <componentInstanceProperties>
                     <name>tabs</name>
                     <value>maintabs</value>
@@ -2167,6 +3527,151 @@
                 </componentInstanceProperties>
                 <componentName>runtime_sales_activities:activityPanel</componentName>
                 <identifier>runtime_sales_activities_activityPanel</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>SBQQ__Quote__c.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>SBQQ__Orders__r</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListComponentOverride</name>
+                    <value>NONE</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>rowsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>force:relatedListSingleContainer</componentName>
+                <identifier>force_relatedListSingleContainer4</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!$User.FirstName}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Kishan</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>SBQQ__Quote__c.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>Approvals__r</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListComponentOverride</name>
+                    <value>NONE</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>rowsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>force:relatedListSingleContainer</componentName>
+                <identifier>force_relatedListSingleContainer2</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!$User.Username}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>jvela@nilesecure.com.uat</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>actionNames</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>MassChangeOwner</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>New</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>maxRecordsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>SBQQ__Quote__c.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>Child_Quote_Lines__r</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListDisplayType</name>
+                    <value>ADVGRID</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListFieldAliases</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>NAME</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Start_Date__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>End_Date__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Duration__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Recurrence__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Quantity__c</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListLabel</name>
+                    <value>Child Quote Lines</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldAlias</name>
+                    <value>__DEFAULT__</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldOrder</name>
+                    <value>Default</value>
+                </componentInstanceProperties>
+                <componentName>lst:dynamicRelatedList</componentName>
+                <identifier>lst_dynamicRelatedList2</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!$User.FirstName}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Kishan</rightValue>
+                    </criteria>
+                </visibilityRule>
             </componentInstance>
         </itemInstances>
         <mode>Replace</mode>
@@ -2200,21 +3705,111 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
-                    <name>hideHeader</name>
-                    <value>false</value>
-                </componentInstanceProperties>
-                <componentName>force:relatedListQuickLinksContainer</componentName>
-                <identifier>force_relatedListQuickLinksContainer</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
                     <name>tabs</name>
                     <value>sidebartabs</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:tabset</componentName>
                 <identifier>flexipage_tabset2</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>actionNames</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>MassChangeOwner</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>New</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>maxRecordsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>SBQQ__Quote__c.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>Location_Child_Quote_Lines__r</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListDisplayType</name>
+                    <value>ADVGRID</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListFieldAliases</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>NAME</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Quantity__c</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListLabel</name>
+                    <value>Location Child Quote Lines</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldAlias</name>
+                    <value>__DEFAULT__</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldOrder</name>
+                    <value>Default</value>
+                </componentInstanceProperties>
+                <componentName>lst:dynamicRelatedList</componentName>
+                <identifier>lst_dynamicRelatedList4</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!$User.FirstName}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Kishan</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>SBQQ__Quote__c.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>ProcessSteps</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListComponentOverride</name>
+                    <value>NONE</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>rowsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>force:relatedListSingleContainer</componentName>
+                <identifier>force_relatedListSingleContainer3</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!$User.Username}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>jvela@nilesecure.com.uat</rightValue>
+                    </criteria>
+                </visibilityRule>
             </componentInstance>
         </itemInstances>
         <mode>Replace</mode>

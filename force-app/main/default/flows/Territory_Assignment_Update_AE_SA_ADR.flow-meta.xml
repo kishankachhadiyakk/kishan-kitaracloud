@@ -2,8 +2,8 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
         <description>Apex Class: UpdateAssignmentInvocable</description>
-        <name>Update_AE_SA_ADR_Assignment</name>
-        <label>Update AE, SA, ADR Assignment</label>
+        <name>Update_SA_ADR_Assignment</name>
+        <label>Update SA, ADR Assignment</label>
         <locationX>1040</locationX>
         <locationY>1382</locationY>
         <actionName>UpdateAssignmentInvocable</actionName>
@@ -49,21 +49,14 @@
             </value>
         </inputParameters>
         <nameSegment>UpdateAssignmentInvocable</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <apiVersion>60.0</apiVersion>
     <assignments>
-        <name>ADR_AE_and_SA_Assignment_To_TA</name>
-        <label>ADR, AE and SA Assignment To TA</label>
+        <name>AE_and_SA_Assignment_To_TA</name>
+        <label>AE and SA Assignment To TA</label>
         <locationX>1304</locationX>
         <locationY>1166</locationY>
-        <assignmentItems>
-            <assignToReference>Get_Territory_Assignment.ADR__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>ADR_Lookup.recordId</elementReference>
-            </value>
-        </assignmentItems>
         <assignmentItems>
             <assignToReference>Get_Territory_Assignment.AE__c</assignToReference>
             <operator>Assign</operator>
@@ -82,14 +75,6 @@
             <targetReference>Want_to_update_all_selected_records</targetReference>
         </connector>
     </assignments>
-    <choices>
-        <name>ADR</name>
-        <choiceText>ADR</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>ADR</stringValue>
-        </value>
-    </choices>
     <choices>
         <name>AE</name>
         <choiceText>AE</choiceText>
@@ -151,15 +136,8 @@
             <label>Yes</label>
         </rules>
         <rules>
-            <name>Update_ADR_or_AE_or_SA</name>
+            <name>Update_AE_or_SA</name>
             <conditionLogic>or</conditionLogic>
-            <conditions>
-                <leftValueReference>Which_Sales_Assignments_would_you_like_to_change</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <elementReference>ADR</elementReference>
-                </rightValue>
-            </conditions>
             <conditions>
                 <leftValueReference>Which_Sales_Assignments_would_you_like_to_change</leftValueReference>
                 <operator>EqualTo</operator>
@@ -177,7 +155,7 @@
             <connector>
                 <targetReference>Confirm_Update_Screen</targetReference>
             </connector>
-            <label>Update ADR or AE or SA</label>
+            <label>Update AE or SA</label>
         </rules>
     </decisions>
     <decisions>
@@ -345,15 +323,15 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Update_AE_SA_ADR_Assignment</targetReference>
+                <targetReference>Update_SA_ADR_Assignment</targetReference>
             </connector>
             <label>Yes</label>
         </rules>
     </decisions>
-    <description>Removed SA_2__c reference from data collected from the Opportunity.</description>
+    <description>This flow will take one or many lead, account or opportunity records and allow the user to update the AE, SA or Territory Assignment values on those selected records</description>
     <environments>Default</environments>
     <interviewLabel>Territory Assignment - Update AE, SA, ADR {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>Territory Assignment - Update AE, SA, ADR</label>
+    <label>Territory Assignment - Update AE &amp; SA</label>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -667,7 +645,7 @@
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
         <connector>
-            <targetReference>ADR_or_AE_or_SA_Screen</targetReference>
+            <targetReference>AE_or_SA_Screen</targetReference>
         </connector>
         <fields>
             <name>Account_Record</name>
@@ -729,7 +707,7 @@
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
         <connector>
-            <targetReference>ADR_or_AE_or_SA_Screen</targetReference>
+            <targetReference>AE_or_SA_Screen</targetReference>
         </connector>
         <fields>
             <name>Copy_1_of_Account_Record</name>
@@ -783,8 +761,8 @@
         <showHeader>true</showHeader>
     </screens>
     <screens>
-        <name>ADR_or_AE_or_SA_Screen</name>
-        <label>ADR or AE or SA Screen</label>
+        <name>AE_or_SA_Screen</name>
+        <label>AE or SA Screen</label>
         <locationX>1304</locationX>
         <locationY>842</locationY>
         <allowBack>true</allowBack>
@@ -795,7 +773,6 @@
         </connector>
         <fields>
             <name>Which_Sales_Assignments_would_you_like_to_change</name>
-            <choiceReferences>ADR</choiceReferences>
             <choiceReferences>AE</choiceReferences>
             <choiceReferences>SA</choiceReferences>
             <dataType>String</dataType>
@@ -857,7 +834,7 @@
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
         <connector>
-            <targetReference>ADR_AE_and_SA_Assignment_To_TA</targetReference>
+            <targetReference>AE_and_SA_Assignment_To_TA</targetReference>
         </connector>
         <fields>
             <name>Are_you_sure_you_want_to_update_all_selected_ObjectName</name>
@@ -965,54 +942,6 @@
                 </conditions>
             </visibilityRule>
         </fields>
-        <fields>
-            <name>ADR_Lookup</name>
-            <extensionName>flowruntime:lookup</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>fieldApiName</name>
-                <value>
-                    <stringValue>ADR__c</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>label</name>
-                <value>
-                    <stringValue>ADR Current Assignment</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>objectApiName</name>
-                <value>
-                    <stringValue>Territory_Assignment__c</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>recordId</name>
-                <value>
-                    <elementReference>Get_Territory_Assignment.ADR__c</elementReference>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>required</name>
-                <value>
-                    <booleanValue>true</booleanValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-            <visibilityRule>
-                <conditionLogic>and</conditionLogic>
-                <conditions>
-                    <leftValueReference>Which_Sales_Assignments_would_you_like_to_change</leftValueReference>
-                    <operator>EqualTo</operator>
-                    <rightValue>
-                        <elementReference>ADR</elementReference>
-                    </rightValue>
-                </conditions>
-            </visibilityRule>
-        </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
@@ -1041,7 +970,7 @@
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
         <connector>
-            <targetReference>ADR_or_AE_or_SA_Screen</targetReference>
+            <targetReference>AE_or_SA_Screen</targetReference>
         </connector>
         <fields>
             <name>Lead_Table</name>
@@ -1103,7 +1032,7 @@
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
         <connector>
-            <targetReference>ADR_or_AE_or_SA_Screen</targetReference>
+            <targetReference>AE_or_SA_Screen</targetReference>
         </connector>
         <fields>
             <name>Lead_Table_1</name>
@@ -1165,7 +1094,7 @@
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
         <connector>
-            <targetReference>ADR_or_AE_or_SA_Screen</targetReference>
+            <targetReference>AE_or_SA_Screen</targetReference>
         </connector>
         <fields>
             <name>Opportunity_Table</name>
@@ -1227,7 +1156,7 @@
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
         <connector>
-            <targetReference>ADR_or_AE_or_SA_Screen</targetReference>
+            <targetReference>AE_or_SA_Screen</targetReference>
         </connector>
         <fields>
             <name>Copy_1_of_Opportunity_Table</name>
@@ -1347,13 +1276,6 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>Account</objectType>
-    </variables>
-    <variables>
-        <name>varADRId</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
     </variables>
     <variables>
         <name>varAEId</name>

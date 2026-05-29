@@ -1,0 +1,109 @@
+<template>
+    <lightning-card>
+        <div class="slds-text-heading_medium slds-align_absolute-center">
+            Generate Order Form
+        </div>
+        <hr class="slds-m-around_small">
+
+        <div class="slds-p-around_medium">
+
+            <!-- Format Selection Screen -->
+            <template if:true={showFormatSelection}>
+                <div class="slds-text-heading_small slds-text-align_center">
+                    Please select the document format:
+                </div>
+                <div class="slds-align_absolute-center slds-p-vertical_large">
+                    <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-center slds-wrap">
+
+                        <!-- PDF Card -->
+                        <div class="slds-col slds-m-around_small">
+                            <div class={pdfCardClass} onclick={selectPdfFormat}>
+                                <div class="slds-text-align_center slds-p-around_large format-card">
+                                    <lightning-icon icon-name="doctype:pdf" size="large"
+                                        class="slds-m-bottom_small">
+                                    </lightning-icon>
+                                    <div class="slds-text-heading_medium slds-m-top_small">PDF</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Word Card -->
+                        <div class="slds-col slds-m-around_small">
+                            <div class={wordCardClass} onclick={selectWordFormat}>
+                                <div class="slds-text-align_center slds-p-around_large format-card">
+                                    <lightning-icon icon-name="doctype:word" size="large"
+                                        class="slds-m-bottom_small">
+                                    </lightning-icon>
+                                    <div class="slds-text-heading_medium slds-m-top_small">Word</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </template>
+
+            <!-- PDF Buttons Screen -->
+            <template if:true={showPdfButtons}>
+                <template if:false={isProcessing}>
+                    <div class="slds-align_absolute-center">
+                        <lightning-button
+                            label="Download PDF &amp; Attach to Record"
+                            variant="brand"
+                            icon-name="utility:download"
+                            onclick={handleAttachanddownload}
+                            class="slds-m-right_x-small">
+                        </lightning-button>
+                        <lightning-button label="Cancel" onclick={handleCancel} disabled={isProcessing}>
+                        </lightning-button>
+                    </div>
+                </template>
+            </template>
+
+            <!-- Word Buttons Screen -->
+            <template if:true={showWordButtons}>
+                <template if:false={isProcessing}>
+                    <lightning-spinner if:true={isLoading} size="medium"></lightning-spinner>
+                    <div class="slds-align_absolute-center">
+                        <lightning-button
+                            label="Download Word"
+                            icon-name="utility:download"
+                            variant="brand"
+                            onclick={generateWordBoth}
+                            class="slds-m-right_x-small">
+                        </lightning-button>
+                        <lightning-button label="Cancel" onclick={handleCancel} disabled={isProcessing}>
+                        </lightning-button>
+                    </div>
+                </template>
+            </template>
+
+            <!-- Processing State -->
+            <template if:true={isProcessing}>
+                <div class="slds-align_absolute-center slds-m-vertical_large">
+                    <lightning-spinner alternative-text="Processing..." size="medium">
+                    </lightning-spinner>
+                    <p class="slds-text-align_center slds-m-top_medium">
+                        {processingMessage}
+                    </p>
+                </div>
+            </template>
+
+            <!-- Success Message -->
+            <template if:true={showSuccess}>
+                <div class="slds-m-top_medium">
+                    <div class="slds-notify slds-notify_alert slds-alert_success" role="alert">
+                        <span class="slds-assistive-text">success</span>
+                        <span class="slds-icon_container slds-icon-utility-success slds-m-right_x-small">
+                            <lightning-icon icon-name="utility:success" size="x-small"
+                                variant="inverse">
+                            </lightning-icon>
+                        </span>
+                        <h2>{successMessage}</h2>
+                    </div>
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

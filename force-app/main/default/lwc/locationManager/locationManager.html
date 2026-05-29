@@ -1,0 +1,226 @@
+<template>
+    <div >
+        <div class="slds-fade-in-open">
+            <!-- <div class="slds-modal__container"> -->
+            <header class="slds-modal__header">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={handleCancel}>
+                    <lightning-icon icon-name="utility:close" alternative-text="close" size="small"></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <h2 class="slds-text-heading_medium slds-hyphenate">{modalTitle}</h2>
+            </header>
+
+            <div class="slds-modal__content slds-p-around_medium">
+                <div class="slds-spinner_container" if:true={isLoading}>
+                    <div role="status" class="slds-spinner slds-spinner_medium">
+                        <span class="slds-assistive-text">Loading</span>
+                        <div class="slds-spinner__dot-a"></div>
+                        <div class="slds-spinner__dot-b"></div>
+                    </div>
+                </div>
+
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div
+                        class="slds-form-element__legend slds-text-heading_small slds-m-bottom_medium slds-col slds-size_1-of-1">
+                        Information
+                    </div>
+                </div>
+
+                <lightning-record-edit-form object-api-name="Locations__c" onsuccess={handleSuccess}
+                    onerror={handleError} record-id={recordId}>
+
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Name" data-id="Name" onchange={handleInputChange}
+                                required></lightning-input-field>
+                        </div>
+
+
+                        <!-- <div class="slds-col slds-size_1-of-2">
+                            <div class="slds-form-element">
+                                <div> <label class="slds-form-element__label" for="accountName">Account</label></div>
+                                <div class="slds-form-element__control">
+                                    <lightning-formatted-text value={accountName}></lightning-formatted-text>
+                                </div>
+                            </div>
+                        </div> -->
+                        <div class="slds-col slds-size_1-of-2">
+                            <!-- <div class="slds-form-element">
+                                <label class="slds-form-element__label" for="accountName">Account</label>
+                                <div class="slds-form-element__control">
+                                    <div class="slds-input" style="padding-top: 6px; background-color: #f3f2f2;">
+                                        <a href={accountLink} target="_blank">{accountName}</a>
+                                    </div>
+                                </div>
+                            </div> -->
+                            <template if:true={isAccountSelVisible}>
+                                <lightning-input-field field-name="Account__c" data-id="Account__c" onchange={handleInputChange}
+                                    required></lightning-input-field>
+                            </template>
+                            
+                            <template if:false={isAccountSelVisible}>
+                                <div class="slds-form-element">
+                                    <div class="slds-grid slds-gutters slds-align_absolute-center">
+                                        <div class="slds-col slds-size_4-of-12" style="padding-left: 0.5%;">
+                                            <abbr class="slds-required">*</abbr>
+                                            <label class="slds-form-element__label" for="accountName">Account</label>
+                                            <lightning-helptext content={fieldMetadata.Account__c}></lightning-helptext>
+                                        </div>
+                                        <div class="slds-col slds-size_8-of-12"
+                                            style="padding-left: 0px; padding-right: 0.5%;">
+                                            <input type="text" id="accountName" class="slds-input" value={accountName} readonly
+                        style="background-color: #f3f2f2; cursor: default; padding-left: 3%;" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+
+
+
+
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Building_Type__c" data-id="Building_Type__c"
+                                onchange={handleInputChange} required></lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Number_of_Closets_per_floor__c"
+                                data-id="Number_of_Closets_per_floor__c" onchange={handleInputChange} required>
+                            </lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Sq_ft_per_Floor__c" data-id="Sq_ft_per_Floor__c"
+                                onchange={handleInputChange} required></lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Wired_ports_per_floor__c"
+                                data-id="Wired_ports_per_floor__c" onchange={handleInputChange}></lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Number_of_Floors__c" data-id="Number_of_Floors__c"
+                                onchange={handleInputChange} required></lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <div class="slds-grid slds-gutters slds-align_absolute-center">
+                                <div class="slds-col slds-size_4-of-12" style="padding-left: 0.5%;">
+                                    <abbr class="slds-required">*</abbr>
+                                    <label class="slds-form-element__label" for="Country">Country</label>
+                                </div>
+                                <div class="slds-col slds-size_8-of-12" style="padding-left: 0px; padding-right: 0.5%;">
+                                    <lightning-combobox data-id="Country" label="Country" value={locationData.Country__c}
+                                        placeholder="Select Country" options={countryOption} variant="label-hidden"
+                                        onchange={handleChangeCountry} required></lightning-combobox>
+                                </div>
+                            </div>
+                        </div>
+                        
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <div class="slds-grid slds-gutters slds-align_absolute-center">
+                                <div class="slds-col slds-size_4-of-12" style="padding-left: 0.5%;">
+                                    <abbr class="slds-required">*</abbr>
+                                    <label class="slds-form-element__label" for="Floor">Floor #</label>
+                                    <lightning-helptext content={floorHelpText}></lightning-helptext>
+                                </div>
+                                <div class="slds-col slds-size_8-of-12" style="padding-left: 0px; padding-right: 0.5%;">
+                                    <lightning-input type="text" label="Floor #" value={locationData.Floor__c}
+                                        data-id="Floor__c" onchange={handleInputChange} onblur={handleOnMouseLeaveFloor} 
+                                        variant="label-hidden"
+                                        required></lightning-input>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <template if:true={isVisibleAddressFields}>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-address data-id="addresslookup" address-label="Address"
+                                    address-lookup-label="Search Address" street-label="Street" city-label="City"
+                                    country-label="Country" province-label="State" postal-code-label="PostalCode"
+                                    show-address-lookup="true" street={locationData.addressStreet}
+                                    city={locationData.addressCity} country={locationData.addressCountry}
+                                    province={locationData.addressState} postal-code={locationData.addressZip}
+                                    province-options={usStateValuesList}
+                                    onchange={handleAddressChange} readonly={isAddressFieldsReadOnly} required>
+                                </lightning-input-address>
+                            </div>
+                        </template>
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Additional_information__c"
+                                data-id="Additional_information__c" onchange={handleInputChange}>
+                            </lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Number_of_Users_per_Floor__c"
+                                data-id="Number_of_Users_per_Floor__c" onchange={handleInputChange}>
+                            </lightning-input-field>
+                        </div>
+                    </div>
+                </lightning-record-edit-form>
+
+            </div>
+
+            <footer class="slds-modal__footer">
+                <template if:true={showValidationonEdit}>
+                    <div class="custom-toast slds-notify slds-notify_toast slds-theme_error">
+                        <span class="slds-assistive-text">error</span>
+                        <div class="slds-notify__content">
+                            <h2 class="slds-text-heading_small">{message}</h2>
+                        </div>
+                        <button class="slds-button slds-button_icon slds-button_icon-inverse"
+                    title="Close" onclick={closeToast}>
+                <lightning-icon icon-name="utility:close"
+                                alternative-text="Close" size="small">
+                </lightning-icon>
+                <span class="slds-assistive-text">Close</span>
+            </button>
+                    </div>
+                </template>
+                <template if:true={hasValidationErrors}>
+                    <div class="slds-m-bottom_medium">
+                        <template if:true={validationErrors.floorNumbers}>
+                            <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                                <span class="slds-assistive-text">Error</span>
+                                <span>{duplicateErrorMessage}</span>
+                                <template if:true={validationErrors.floorNumbers.recordId}>
+                                    <b><button class="slds-button slds-button_base slds-m-top_x-small"
+                                            onclick={navigateToDuplicateRecord} label="View Matching Record" style="background-color:beige; color:black;">
+                                        View Matching Record
+                                    </button></b>
+                                </template>
+                            </div>
+                        </template>
+
+                        <template if:true={validationErrors.editRestriction}>
+                            <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                                <span class="slds-assistive-text">Error</span>
+                                <h2>{editRestrictionMessage}</h2>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+                <button class="slds-button slds-button_neutral" onclick={handleCancel}>Cancel</button>
+                <template if:true={isCreateMode}>
+                    <!-- <button class="slds-button slds-button_brand" onclick={handleSaveAndNew} disabled={hasValidationErrors}>
+                        Save & New
+                    </button> -->
+                </template>
+                <button class="slds-button slds-button_brand" onclick={handleSave} disabled={hasValidationErrors}>
+                    Save
+                </button>
+            </footer>
+        </div>
+        <!-- </div> -->
+    </div>
+    <!-- <div class="slds-backdrop slds-backdrop_open"></div>  -->
+</template>

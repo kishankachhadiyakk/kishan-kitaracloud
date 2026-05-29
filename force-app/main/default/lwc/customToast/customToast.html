@@ -1,0 +1,22 @@
+<template>
+    <template if:true={isVisible}>
+        <div class="slds-notify_container slds-is-relative" style="position: fixed; top: 20px; right: 20px; z-index: 10000;">
+            <div class="slds-notify slds-notify_toast slds-theme_info" role="status">
+                <span class="slds-assistive-text">info</span>
+                <span class="slds-icon_container slds-icon-utility-info slds-m-right_small slds-no-flex slds-align-top">
+                    <lightning-icon icon-name="utility:info" alternative-text="Info" size="small" variant="inverse"></lightning-icon>
+                </span>
+                <div class="slds-notify__content">
+                    <h2 class="slds-text-heading_small">{title}</h2>
+                    <div class="slds-text-body_regular">{message}</div>
+                </div>
+                <div class="slds-notify__close">
+                    <button class="slds-button slds-button_icon slds-button_icon-inverse" title="Close" onclick={handleClose}>
+                        <lightning-icon icon-name="utility:close" alternative-text="Close" size="small" variant="inverse"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

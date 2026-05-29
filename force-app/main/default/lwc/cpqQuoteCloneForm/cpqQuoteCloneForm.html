@@ -1,0 +1,54 @@
+<!-- LWC HTML template for quote cloning -->
+<template>
+    <lightning-card title="Clone Quote" icon-name="standard:quotes">
+        <div class="slds-p-around_medium">
+            <!-- Loading spinner -->
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </template>
+            
+            <!-- Error message if any -->
+            <template if:true={error}>
+                <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                    <span class="slds-assistive-text">Error</span>
+                    <h2>{error}</h2>
+                </div>
+            </template>
+            
+            <!-- Quote form -->
+            <template if:true={quoteData}>
+                <lightning-record-edit-form
+                    object-api-name="SBQQ__Quote__c"
+                    record-type-id={recordTypeId}
+                    onsubmit={handleSubmit}
+                >
+                    <!-- Display fields from the specified field set -->
+                    <template for:each={fieldSetMembers} for:item="field">
+                        <div key={field.apiName} class="slds-form-element slds-m-bottom_small">
+                            <lightning-input-field 
+                                field-name={field.apiName}
+                                value={field.value}
+                                required={field.required}
+                            ></lightning-input-field>
+                        </div>
+                    </template>
+                    
+                    <!-- Buttons -->
+                    <div class="slds-m-top_medium">
+                        <lightning-button 
+                            variant="neutral" 
+                            label="Cancel" 
+                            onclick={handleCancel} 
+                            class="slds-m-right_small">
+                        </lightning-button>
+                        <lightning-button 
+                            variant="brand" 
+                            label="Save" 
+                            type="submit">
+                        </lightning-button>
+                    </div>
+                </lightning-record-edit-form>
+            </template>
+        </div>
+    </lightning-card>
+</template>

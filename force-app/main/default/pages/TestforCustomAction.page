@@ -1,0 +1,5 @@
+<apex:page controller="QuoteCustomActionCtrl" showHeader="false" sidebar="false">
+    <apex:outputPanel >
+        <h3>Updating Quote... please wait.</h3>
+    </apex:outputPanel>
+</apex:page>

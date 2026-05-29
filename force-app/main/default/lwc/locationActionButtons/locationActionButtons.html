@@ -1,0 +1,22 @@
+<template>
+    <!-- Action Buttons -->
+    <div class="slds-m-bottom_medium">
+        <lightning-button 
+            variant="brand" 
+            label={newButtonLabel}
+            title="Create New Location"
+            onclick={handleNewLocation}
+            class="slds-m-right_x-small">
+        </lightning-button>
+    </div>
+
+    <!-- Location Manager Modal -->
+    <template if:true={isModalOpen}>
+        <c-location-manager-wrapper
+            record-id={selectedRecordId}
+            account-id={accountId}
+            oncancel={handleModalCancel}
+            onsave={handleModalSave}>
+        </c-location-manager-wrapper>
+    </template>
+</template>

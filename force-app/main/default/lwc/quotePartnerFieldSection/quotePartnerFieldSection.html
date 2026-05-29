@@ -1,0 +1,219 @@
+<template>
+    <template if:true={loading}>
+        <div class="slds-spinner_container slds-is-fixed">
+            <div role="status" class="slds-spinner slds-spinner_medium">
+                <span class="slds-assistive-text">Loading</span>
+                <div class="slds-spinner__dot-a"></div>
+                <div class="slds-spinner__dot-b"></div>
+            </div>
+        </div>
+    </template>
+
+    <div class="custom-section-header slds-p-vertical_small slds-p-left_small"
+        style="background-color: #f3f3f3; border-radius: 3px;" onclick={toggleSection}>
+        <div class="slds-media slds-media_center">
+            <div class="slds-media__figure">
+                <lightning-icon icon-name={iconName} style="cursor: pointer;" size="x-small" class={arrowClass}
+                    onclick={toggleSection}>
+                </lightning-icon>
+            </div>
+            <div class="slds-media__body">
+                <h3 class="slds-text-heading_x-small">Partner Information</h3>
+            </div>
+        </div>
+    </div>
+
+    <template if:true={openFields}>
+        <lightning-card>
+            <div>
+                <template if:true={recordExist}>
+                    <div class="slds-grid slds-wrap slds-gutters slds-p-horizontal_small slds-p-vertical_x-small">
+
+                        <!-- Left Side - Opportunity Read-Only Fields -->
+                        <div class="slds-col slds-size_1-of-2">
+                            <template if:true={opportunityId}>
+                                <div class="slds-form-element">
+                                    <lightning-record-view-form record-id={opportunityId} object-api-name="Opportunity">
+                                        <div>
+                                            <lightning-output-field class="slds-border_bottom"
+                                                field-name="Partner_Account__c"
+                                                variant="label-inline"></lightning-output-field>
+                                        </div>
+                                        <div>
+                                            <lightning-output-field class="slds-border_bottom"
+                                                field-name="Partner_Address__c"
+                                                variant="label-inline"></lightning-output-field>
+                                        </div>
+                                        <div>
+                                            <lightning-output-field class="slds-border_bottom"
+                                                field-name="Channel_Manager__c"
+                                                variant="label-inline"></lightning-output-field>
+                                        </div>
+                                    </lightning-record-view-form>
+                                </div>
+                            </template>
+                        </div>
+
+                        <!-- Right Side - Partner Fields from Fieldset -->
+                        <div class="slds-col slds-size_1-of-2">
+                            <div class="slds-grid slds-wrap slds-gutters">
+                                <template for:each={fields} for:item="field">
+                                    <div class="slds-col slds-size_1-of-1" key={field.apiName}>
+
+                                        <!-- View Mode - Display field values -->
+                                        <template if:false={editMode}>
+                                            <div
+                                                class="slds-grid slds-border_bottom slds-p-top_x-small slds-align_absolute-center">
+
+                                                <!-- Label (fixed width) -->
+                                                <div class="slds-col slds-size_4-of-12">
+                                                    <label class="slds-form-element__label" for={field.apiName}>
+                                                        <template if:true={field.isRequired}>
+                                                            <abbr class="slds-required" title="required">*</abbr>
+                                                        </template>
+                                                        {field.label}
+                                                    </label>
+                                                </div>
+
+                                                <!-- Value (flexible middle column) -->
+                                                <div class="slds-col slds-size_7-of-12">
+                                                    <a href={field.url} target="_blank" class="slds-text-link">
+                                                        {field.displayValue}
+                                                    </a>
+                                                </div>
+
+                                                <!-- Edit Icon (right side) -->
+                                                <div class="slds-col slds-size_1-of-12 slds-text-align_right">
+                                                    <lightning-button-icon icon-name="utility:edit" variant="bare"
+                                                        alternative-text="Edit" onclick={handleEditClick}>
+                                                    </lightning-button-icon>
+                                                </div>
+
+                                            </div>
+                                        </template>
+
+                                        <!-- Edit Mode - Existing edit functionality -->
+                                        <template if:true={editMode}>
+                                            <template if:true={field.isLookupField}>
+                                                <div class="slds-p-bottom_xx-small slds-form-element"
+                                                    style="display: flex; align-items: center;">
+                                                    <label class="slds-form-element__label slds-p-right_small"
+                                                        style="min-width: 180px;">
+                                                        <template if:true={field.isRequired}>
+                                                            <abbr class="slds-required" title="required">*</abbr>
+                                                        </template>
+                                                        {field.label}
+                                                    </label>
+
+                                                    <div class="slds-form-element__control" style="flex: 1;">
+                                                        <c-custom-lookup-lwc key={field.value} accid={accId}
+                                                            s-object-label={field.refObjectLabel}
+                                                            fieldapi={field.apiName} data-id={field.apiName}
+                                                            icon-name={field.iconName}
+                                                            s-object-api-name={field.referenceObjectName} label=""
+                                                            required={field.isRequired}
+                                                            newrecord={newCreatedlookupRecord}
+                                                            onlookupupdate={handleLookupSelection}
+                                                            default-record-id={field.value}
+                                                            haslookupfilter={field.hasLookupFilter}
+                                                            placeholder="Search..." read-only={field.isReadOnly}>
+                                                        </c-custom-lookup-lwc>
+                                                    </div>
+                                                </div>
+                                                <template if:true={field.completefield}>
+                                                    <div key={field.value}
+                                                        class="slds-has-error slds-form-element__help"
+                                                        style="color:#c42232"><span>Complete this field.</span></div>
+                                                </template>
+                                            </template>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+
+                    <template if:true={editMode}>
+                        <div class="slds-text-align_center">
+                            <lightning-button class="slds-m-right_small" label="Cancel" onclick={handleCancel}>
+                            </lightning-button>
+                            <lightning-button variant="brand" label="Save" onclick={handleSave} disabled={loading}>
+                            </lightning-button>
+                        </div>
+                    </template>
+                </template>
+
+                <template if:false={recordExist}>
+                    <div class="slds-text-align_center slds-p-vertical_large">
+                        <p>No fields to display from the Customer Fields fieldset.</p>
+                    </div>
+                </template>
+            </div>
+        </lightning-card>
+    </template>
+
+    <!-- Contact Modal for Missing Information -->
+    <template if:true={showMissingContactModal}>
+        <c-contact-modal-popup contact-info={missingContactInfo} contact-fields={modalContactFields}
+            onsave={handleContactSave} onclose={handleCloseMissingContactModal}>
+        </c-contact-modal-popup>
+    </template>
+
+    <!-- Create New Contact Modal -->
+    <template if:true={createNewContact}>
+        <div style="width:100% !important">
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+                class="slds-modal slds-fade-in-open slds-modal_large">
+                <div class="slds-modal__container">
+                    <div class="slds-modal__content" id="modal-content-id-2">
+                        <c-createnew-contact onclosechildmodal={handleCloseChildModal}
+                            onchildmodalsaveclick={handleContactsaveclick} returnurl="false">
+                        </c-createnew-contact>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </div>
+    </template>
+
+    <!-- Create New Record Modal -->
+    <template if:true={createRecord}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+            class="slds-modal slds-fade-in-open slds-modal_large">
+            <div class="slds-modal__container">
+                <div class="slds-modal__header">
+                    <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate" tabindex="-1">
+                        New {newRecApiName}
+                    </h1>
+                </div>
+                <div class="slds-modal__content" id="modal-content-id-1">
+                    <lightning-record-edit-form object-api-name={newRecApiName} onsuccess={handleSuccess}>
+                        <lightning-messages></lightning-messages>
+                        <div
+                            class="slds-p-top_small slds-p-right_small slds-p-left_small slds-grid slds-gutters slds-wrap">
+                            <template for:each={newRecordFields} for:item="field">
+                                <div key={field} class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                                    <lightning-input-field field-name={field}></lightning-input-field>
+                                </div>
+                            </template>
+                        </div>
+                        <div class="slds-modal__footer slds-grid slds-grid_align-center">
+                            <div style="display: inline-block;">
+                            <button class="slds-button slds-button_neutral slds-m-right_small"
+                                onclick={handleCreateRecordCancelClick} aria-label="Cancel and close">
+                                Cancel
+                            </button>
+                            </div>
+                            <div style="display: inline-block;">
+                            <lightning-button variant="brand" type="submit" name="Save" label="Save"
+                                onclick={handleSubmitNewRecord}>
+                            </lightning-button>
+                            </div>
+                        </div>
+                    </lightning-record-edit-form>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+</template>

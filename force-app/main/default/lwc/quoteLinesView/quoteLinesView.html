@@ -1,0 +1,466 @@
+<template>
+    <div class="quote-lines-container">
+        <!-- Custom Notifications Container -->
+        <template if:true={notifications.length}>
+            <div class="notifications-container">
+                <template for:each={notifications} for:item="notif">
+                    <div key={notif.id} class={notif.cssClass} data-id={notif.id}>
+                        <div class="notification-content">
+                            <lightning-icon icon-name={notif.icon} size="small" class="notification-icon">
+                            </lightning-icon>
+                            <div class="notification-text">
+                                <div class="notification-title">{notif.title}</div>
+                                <div class="notification-message">{notif.message}</div>
+                            </div>
+                            <lightning-button-icon icon-name="utility:close" alternative-text="Close"
+                                onclick={handleCloseNotification} data-id={notif.id} class="notification-close"
+                                variant="bare">
+                            </lightning-button-icon>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </template>
+        <!-- Header Section -->
+        <div class="header-section">
+            <div class="header-content">
+                <div class="header-left">
+                    <lightning-icon icon-name="custom:custom93" size="medium" class="header-icon"></lightning-icon>
+                    <div class="header-text">
+                        <h1 class="header-title">Quote Lines</h1>
+                        <p class="header-subtitle">{quoteName}</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="custom-checkbox">
+                        <lightning-input type="checkbox" checked={includeZeroQuantity}
+                            onchange={handleIncludeZeroQuantityChange} class="no-label-checkbox">
+                        </lightning-input>
+                        <span class="checkbox-text">Include Zero Quantity</span>
+                    </div>
+                    <lightning-button label="Export Excel" onclick={handleExportExcel} icon-name="utility:download"
+                        variant="brand" class="export-btn">
+                    </lightning-button>
+                    <lightning-button label="Export PDF" onclick={handleExportPdf} icon-name="utility:download"
+                        variant="Destructive" class="export-button-pdf">
+                    </lightning-button>
+                    <template if:true={canSendEmail}>
+                        <lightning-button label="Send Excel Email" onclick={openEmailModal} icon-name="utility:email"
+                            variant="brand" class="send-email-btn">
+                        </lightning-button>
+                    </template>
+                    <template if:true={canSendPDFEmail}>
+                        <lightning-button label="Send PDF Email" onclick={openPdfEmailModal} icon-name="utility:email"
+                            variant="destructive" class="send-pdf-email-btn">
+                        </lightning-button>
+                    </template>
+                    <lightning-button label="Close" onclick={handleClose} icon-name="utility:close"
+                        class="close-button">
+                    </lightning-button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <template if:true={isLoading}>
+            <div class="spinner-container">
+                <lightning-spinner alternative-text="Loading quote lines..." size="large"></lightning-spinner>
+                <p class="spinner-text">Loading your quote lines...</p>
+            </div>
+        </template>
+
+        <!-- Main Content -->
+        <template if:false={isLoading}>
+            <div class="content-wrapper">
+
+                <!-- Table Container -->
+                <div class="table-container">
+                    <table class="modern-table">
+
+                        <thead>
+                            <tr>
+                                <!-- <th class="col-number">#</th> -->
+                                <th class="col-number reset-order" onclick={handleResetOrder}
+                                    title="Click to reset to original order">
+                                    <div class="header-cell">
+                                        #
+                                        <lightning-icon icon-name="utility:refresh" size="xx-small" class="reset-icon">
+                                        </lightning-icon>
+                                    </div>
+                                </th>
+                                <th class="col-product sortable" onclick={handleSort} data-field="productName">
+                                    <div class="header-cell">
+                                        Product Name
+                                        <span class="sort-icon" data-field="productName"></span>
+                                    </div>
+                                </th>
+                                <th class="col-location sortable" onclick={handleSort} data-field="locationName">
+                                    <div class="header-cell">
+                                        Location
+                                        <span class="sort-icon" data-field="locationName"></span>
+                                    </div>
+                                </th>
+                                <th class="col-date sortable" onclick={handleSort} data-field="SBQQ__StartDate__c">
+                                    <div class="header-cell">
+                                        Start Date
+                                        <span class="sort-icon" data-field="SBQQ__StartDate__c"></span>
+                                    </div>
+                                </th>
+                                <th class="col-subterm sortable" onclick={handleSort}
+                                    data-field="SBQQ__EffectiveSubscriptionTerm__c">
+                                    <div class="header-cell">
+                                        Sub Term
+                                        <span class="sort-icon" data-field="SBQQ__EffectiveSubscriptionTerm__c"></span>
+                                    </div>
+                                </th>
+                                <th class="col-date sortable" onclick={handleSort} data-field="SBQQ__EndDate__c">
+                                    <div class="header-cell">
+                                        End Date
+                                        <span class="sort-icon" data-field="SBQQ__EndDate__c"></span>
+                                    </div>
+                                </th>
+                                <th class="col-density sortable" onclick={handleSort} data-field="AP_Density__c">
+                                    <div class="header-cell">
+                                        AP Density
+                                        <span class="sort-icon" data-field="AP_Density__c"></span>
+                                    </div>
+                                </th>
+                                <th class="col-qty sortable" onclick={handleSort} data-field="SBQQ__Quantity__c">
+                                    <div class="header-cell">
+                                        Qty
+                                        <span class="sort-icon" data-field="SBQQ__Quantity__c"></span>
+                                    </div>
+                                </th>
+                                <th class="col-type sortable" onclick={handleSort}
+                                    data-field="SBQQ__SubscriptionType__c">
+                                    <div class="header-cell">
+                                        Type
+                                        <span class="sort-icon" data-field="SBQQ__SubscriptionType__c"></span>
+                                    </div>
+                                </th>
+                                <!-- <th class="col-price sortable" onclick={handleSort} data-field="SBQQ__ListPrice__c">
+                                    <div class="header-cell">
+                                        List Price
+                                        <span class="sort-icon" data-field="SBQQ__ListPrice__c"></span>
+                                    </div>
+                                </th> -->
+                                <th class="col-discount sortable" onclick={handleSort} data-field="SBQQ__Discount__c">
+                                    <div class="header-cell">
+                                        Disc %
+                                        <span class="sort-icon" data-field="SBQQ__Discount__c"></span>
+                                    </div>
+                                </th>
+                                <th class="col-price sortable" onclick={handleSort} data-field="ACV_Price__c">
+                                    <div class="header-cell">
+                                        ACV
+                                        <span class="sort-icon" data-field="ACV_Price__c"></span>
+                                    </div>
+                                </th>
+                                <th class="col-price sortable" onclick={handleSort} data-field="TCV_Price__c">
+                                    <div class="header-cell">
+                                        TCV
+                                        <span class="sort-icon" data-field="TCV_Price__c"></span>
+                                    </div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={quoteLines} for:item="line">
+                                <tr key={line.Id} class={line.rowClass} data-level={line.level}>
+                                    <td class="col-number">
+                                        <div class="row-number-cell">
+                                            <template if:true={line.hasChildren}>
+                                                <lightning-button-icon icon-name={line.expandIcon}
+                                                    alternative-text="Toggle" size="small" variant="bare"
+                                                    onclick={handleToggleExpand} data-id={line.Id}
+                                                    class="expand-button">
+                                                </lightning-button-icon>
+                                            </template>
+                                            <template
+                                                if:true={line.displayNumber}><span class="row-number">{line.displayNumber}</span></template>
+                                        </div>
+                                    </td>
+                                    <td class="col-product">
+                                        <div class={line.productClass}>
+                                            <template if:true={line.isChild}>
+                                                <!-- <lightning-icon icon-name="utility:chevronright" size="xx-small" class="child-icon"></lightning-icon> -->
+                                            </template>
+                                            <span class="product-name">{line.productName}</span>
+                                        </div>
+                                    </td>
+                                    <td class="col-location">
+                                        <template if:true={line.locationName}>
+                                            <div class="location-badge">
+                                                <!-- <lightning-icon icon-name="utility:location" size="xx-small"></lightning-icon> -->
+                                                {line.locationName}
+                                            </div>
+                                        </template>
+                                    </td>
+                                    <td class="col-date">
+                                        <lightning-formatted-date-time value={line.SBQQ__StartDate__c}
+                                            format="MM/DD/YYYY"></lightning-formatted-date-time>
+                                    </td>
+                                    <td class="col-term">
+                                        <template if:true={line.SBQQ__EffectiveSubscriptionTerm__c}>
+                                            <span class="term-badge">{line.SBQQ__EffectiveSubscriptionTerm__c}</span>
+                                        </template>
+                                    </td>
+                                    <td class="col-date">
+                                        <lightning-formatted-date-time value={line.SBQQ__EndDate__c}
+                                            format="MM/DD/YYYY"></lightning-formatted-date-time>
+                                    </td>
+                                    <td class="col-density center-align">
+                                        <lightning-formatted-number value={line.AP_Density__c}
+                                            minimum-fraction-digits="2"></lightning-formatted-number>
+                                    </td>
+                                    <td class="col-qty center-align">
+                                        <span class="qty-badge">{line.SBQQ__Quantity__c}</span>
+                                    </td>
+                                    <td class="col-type">
+                                        <template if:true={line.SBQQ__SubscriptionType__c}>
+                                            <span class={line.typeClass}>{line.SBQQ__SubscriptionType__c}</span>
+                                        </template>
+                                    </td>
+                                    <!-- <td class="col-price">
+                                        <lightning-formatted-number value={line.SBQQ__ListPrice__c}
+                                            format-style="currency" currency-code="USD" minimum-fraction-digits="2">
+                                        </lightning-formatted-number>
+                                    </td> -->
+                                    <td class="col-discount">
+                                        <template if:true={line.hasDiscount}>
+                                            <span class="discount-badge">{line.discountDisplay}%</span>
+                                        </template>
+                                    </td>
+                                    <td class="col-price">
+                                        <span class="price-value">
+                                            <lightning-formatted-number 
+                                                value={line.ACV_Price__c}
+                                                format-style="currency"
+                                                currency-code="USD"
+                                                minimum-fraction-digits="2">
+                                            </lightning-formatted-number>
+                                        </span>
+                                    </td>
+                                    <td class="col-price">
+                                        <span class="price-value-highlight">
+                                            <lightning-formatted-number 
+                                                value={line.TCV_Price__c}
+                                                format-style="currency"
+                                                currency-code="USD"
+                                                minimum-fraction-digits="2">
+                                            </lightning-formatted-number>
+                                        </span>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Footer with Subtotal -->
+                <div class="footer-section">
+                    <div class="footer-content">
+                        <div class="footer-info">
+                            <!-- <lightning-icon icon-name="utility:info" size="x-small"></lightning-icon>
+                            <span>Read-only view • Click the arrow icons to expand/collapse optional products</span> -->
+                        </div>
+                        <div class="footer-total">
+                            <span class="total-label">Subtotal:</span>
+                            <span class="total-value">{formattedSubtotal}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!-- Simple modal for Send Email -->
+        <template if:true={isEmailModalOpen}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open custom-email-modal"
+                aria-labelledby="modal-heading-01" aria-modal="true">
+                <div class="slds-modal__container slds-modal__container_large">
+                    <header class="slds-modal__header slds-modal__header_empty">
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-m-top_medium">Send Quote (Excel
+                            attached)</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <!-- Lookup/select for user -->
+                        <!-- <lightning-combobox name="toUser" label="To address" placeholder="Select recipient user"
+                            options={userOptions} value={toUserId} onchange={handleUserChange}></lightning-combobox> -->
+                        <!-- Replace the combobox section with this custom lookup -->
+
+                        <!-- ✅ NEW To Address section (multi-select, modal-safe) -->
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label">To Address *</label>
+                            <div class="slds-form-element__control">
+                                <!-- Search Input -->
+                                <lightning-input type="search" placeholder="Search Users..." value={userSearchTerm}
+                                    onchange={handleUserSearch} class="slds-m-bottom_small">
+                                </lightning-input>
+
+                                <!-- Inline search results -->
+                                <template if:true={showResults}>
+                                    <div class="result-list">
+                                        <template for:each={filteredUserOptions} for:item="user">
+                                            <div key={user.value} class="result-item" data-id={user.value}
+                                                onclick={handleSelectUser}>
+                                                <lightning-icon icon-name="standard:user" size="x-small"
+                                                    class="slds-m-right_xx-small"></lightning-icon>
+                                                {user.label}
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+
+                                <!-- Selected user pills -->
+                                <template if:true={selectedUsers.length}>
+                                    <div class="slds-m-top_x-small">
+                                        <template for:each={selectedUsers} for:item="user">
+                                            <lightning-pill key={user.Id} label={user.displayLabel} name={user.Id}
+                                                onremove={handleRemoveUser}>
+                                            </lightning-pill>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
+
+                        <div>
+                            <!-- <lightning-textarea label="Email Subject" value={emailSubject} rows="2" disabled></lightning-textarea> -->
+                            <!-- <lightning-textarea label="Email Body" value={emailBody} rows="8" disabled></lightning-textarea> -->
+                            <div class="slds-form-element slds-m-top_medium">
+                                <label class="slds-form-element__label">Email Subject</label>
+                                <div class="slds-form-element__control">
+                                    <input type="text"
+                               class="slds-input"
+                               onchange={handleSubjectChange}
+                               value={emailSubject}
+                                />
+                                </div>
+                            </div>
+
+                            <div class="slds-form-element slds-m-top_medium">
+                                <label class="slds-form-element__label">Email Body</label>
+                                <div class="slds-form-element__control">
+                                    <textarea
+                                        class="slds-textarea email-body-textarea"
+                                        value={emailBody}
+                                        onchange={handleBodyChange}
+                                        rows="9">{emailBody}
+                                    </textarea>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <footer class="slds-modal__footer slds-grid slds-grid_align-end">
+                        <lightning-button variant="neutral" label="Close" onclick={closeEmailModal}></lightning-button>
+                        <lightning-button variant="brand" label="Send" onclick={handleSendEmail}
+                            class="email-body-field" disabled={disableSend}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+        <template if:true={isPdfEmailModalOpen}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open custom-email-modal"
+                aria-labelledby="modal-heading-pdf" aria-modal="true">
+                <div class="slds-modal__container slds-modal__container_large">
+                    <header class="slds-modal__header slds-modal__header_empty">
+                        <h2 id="modal-heading-pdf" class="slds-text-heading_medium slds-m-top_medium">Send Quote (PDF
+                            attached)</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+
+                        <!-- To Address section (multi-select) -->
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label">To Address <span style="color:red">*</span></label>
+                            <div class="slds-form-element__control">
+                                <!-- Search Input -->
+                                <lightning-input type="search" placeholder="Search Users..." value={pdfUserSearchTerm}
+                                    onchange={handlePdfUserSearch} class="slds-m-bottom_small">
+                                </lightning-input>
+
+                                <!-- Inline search results -->
+                                <template if:true={showPdfResults}>
+                                    <div class="result-list">
+                                        <template for:each={filteredPdfUserOptions} for:item="user">
+                                            <div key={user.value} class="result-item" data-id={user.value}
+                                                onclick={handleSelectPdfUser}>
+                                                <lightning-icon icon-name="standard:user" size="x-small"
+                                                    class="slds-m-right_xx-small"></lightning-icon>
+                                                {user.label}
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+
+                                <!-- Selected user pills -->
+                                <template if:true={selectedPdfUsers.length}>
+                                    <div class="slds-m-top_x-small">
+                                        <template for:each={selectedPdfUsers} for:item="user">
+                                            <lightning-pill key={user.Id} label={user.displayLabel} name={user.Id}
+                                                onremove={handleRemovePdfUser}>
+                                            </lightning-pill>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
+                        <!-- Email Subject -->
+                        <div class="slds-form-element slds-m-top_medium">
+                            <label class="slds-form-element__label">Email Subject <span style="color:red">*</span></label>
+                            <div class="slds-form-element__control">
+                                <input type="text"
+                            class="slds-input"
+                            onchange={handlePdfSubjectChange}
+                            value={pdfEmailSubject}
+                        />
+                            </div>
+                        </div>
+
+                        <!-- Email Body -->
+                        <div class="slds-form-element slds-m-top_medium">
+                            <label class="slds-form-element__label">Email Body <span style="color:red">*</span></label>
+                            <div class="slds-form-element__control">
+                                <textarea
+                            class="slds-textarea email-body-textarea"
+                            value={pdfEmailBody}
+                            onchange={handlePdfBodyChange}
+                            rows="9">{pdfEmailBody}
+                        </textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="slds-modal__footer slds-grid slds-grid_align-end">
+                        <lightning-button variant="neutral" label="Close" onclick={closePdfEmailModal}>
+                        </lightning-button>
+                        <lightning-button variant="brand" label="Send PDF" onclick={handleSendPdfEmail}
+                            disabled={disablePdfSend}></lightning-button>
+                        <!-- <template if:true={disablePdfSend}>
+                            <lightning-helptext content="Please complete all required fields before sending"
+                                icon-name="utility:info" class="slds-m-left_xx-small">
+                            </lightning-helptext>
+                        </template> -->
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+
+        <!-- Error State -->
+        <template if:true={error}>
+            <div class="error-container">
+                <lightning-icon icon-name="utility:error" size="large" variant="error"></lightning-icon>
+                <h2 class="error-title">Oops! Something went wrong</h2>
+                <p class="error-message">Unable to load quote lines. Please try again.</p>
+                <lightning-button label="Go Back" onclick={handleClose} variant="brand">
+                </lightning-button>
+            </div>
+        </template>
+    </div>
+</template>

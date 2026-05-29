@@ -1,0 +1,40 @@
+<template>
+    <lightning-card title="Gmail Email Import" icon-name="standard:email">
+        <div class="slds-p-around_medium">
+            <div class="slds-grid slds-gutters slds-m-bottom_medium">
+                <div class="slds-col">
+                    <lightning-input 
+                        type="date" 
+                        label="Start Date" 
+                        name="startDate"
+                        value={startDate}
+                        onchange={handleStartDateChange} 
+                        required></lightning-input>
+                </div>
+                <div class="slds-col">
+                    <lightning-input 
+                        type="date" 
+                        label="End Date" 
+                        name="endDate"
+                        value={endDate}
+                        onchange={handleEndDateChange} 
+                        required></lightning-input>
+                </div>
+            </div>
+            
+            <div class="slds-m-top_medium slds-align_absolute-center">
+                <lightning-button 
+                    label="Import Emails" 
+                    variant="brand" 
+                    onclick={handleImportEmails}
+                    disabled={isLoading}></lightning-button>
+            </div>
+            
+            <template if:true={isLoading}>
+                <div class="slds-m-top_medium slds-align_absolute-center">
+                    <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

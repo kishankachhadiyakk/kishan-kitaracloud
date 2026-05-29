@@ -14,7 +14,7 @@
         <inputParameters>
             <name>emailAddresses</name>
             <value>
-                <stringValue>{!$Record.Owner:User.Email},Partner@nilesecure.com, rick@nilesecure.com</stringValue>
+                <stringValue>{!$Record.Owner:User.Email},Partner@nilesecure.com, dhrumit@nilesecure.com</stringValue>
             </value>
         </inputParameters>
         <inputParameters>
@@ -26,7 +26,7 @@
         <inputParameters>
             <name>senderAddress</name>
             <value>
-                <stringValue>rick@nilesecure.com</stringValue>
+                <stringValue>dhrumit@nilesecure.com</stringValue>
             </value>
         </inputParameters>
         <inputParameters>
@@ -45,7 +45,7 @@
             <name>sendRichBody</name>
         </inputParameters>
         <nameSegment>emailSimple</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <actionCalls>
         <name>Send_Email_for_Manually_Create_Partner_Lead</name>
@@ -73,7 +73,7 @@
         <inputParameters>
             <name>senderAddress</name>
             <value>
-                <stringValue>rick@nilesecure.com</stringValue>
+                <stringValue>dhrumit@nilesecure.com</stringValue>
             </value>
         </inputParameters>
         <inputParameters>
@@ -92,7 +92,7 @@
             <name>sendRichBody</name>
         </inputParameters>
         <nameSegment>emailSimple</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <apiVersion>56.0</apiVersion>
     <decisions>
@@ -146,7 +146,7 @@
             <label>AllBound Partner MQL</label>
         </rules>
     </decisions>
-    <description>Changed entry criteria from checking for status &apos;MQL&apos; to &apos;AQL&apos;</description>
+    <description>Changed all refrences of Rick Magana&apos;s email to Dhrumit Thakkar.</description>
     <environments>Default</environments>
     <formulas>
         <name>NotModified</name>
@@ -257,7 +257,7 @@
         <recordTriggerType>Create</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Active</status>
+    <status>Obsolete</status>
     <textTemplates>
         <name>AllboundPartnerEmailBody</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>

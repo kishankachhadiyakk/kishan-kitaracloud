@@ -9,12 +9,6 @@
         <actionType>emailSimple</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
-            <name>emailBody</name>
-            <value>
-                <elementReference>InternationaReq_template</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
             <name>emailAddresses</name>
             <value>
                 <stringValue>partner@nilesecure.com</stringValue>
@@ -23,7 +17,7 @@
         <inputParameters>
             <name>senderAddress</name>
             <value>
-                <stringValue>rick@nilesecure.com</stringValue>
+                <stringValue>dhrumit@nilesecure.com</stringValue>
             </value>
         </inputParameters>
         <inputParameters>
@@ -32,8 +26,14 @@
                 <stringValue>Lead Disqualified Reason -  International Requirements</stringValue>
             </value>
         </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>InternationaReq_template</elementReference>
+            </value>
+        </inputParameters>
         <nameSegment>emailSimple</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <actionCalls>
         <name>Send_Email_for_Prospective_partner</name>
@@ -44,12 +44,6 @@
         <actionType>emailSimple</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
-            <name>emailBody</name>
-            <value>
-                <elementReference>ProspectivePartner_template</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
             <name>emailAddresses</name>
             <value>
                 <stringValue>partner@nilesecure.com</stringValue>
@@ -58,7 +52,7 @@
         <inputParameters>
             <name>senderAddress</name>
             <value>
-                <stringValue>rick@nilesecure.com</stringValue>
+                <stringValue>dhrumit@nilesecure.com</stringValue>
             </value>
         </inputParameters>
         <inputParameters>
@@ -67,8 +61,14 @@
                 <stringValue>Lead Disqualified Reason -  Prospective partner</stringValue>
             </value>
         </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>ProspectivePartner_template</elementReference>
+            </value>
+        </inputParameters>
         <nameSegment>emailSimple</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <apiVersion>56.0</apiVersion>
     <decisions>
@@ -180,7 +180,7 @@
         <recordTriggerType>Update</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Active</status>
+    <status>Obsolete</status>
     <textTemplates>
         <name>Email24hourfollowup</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>

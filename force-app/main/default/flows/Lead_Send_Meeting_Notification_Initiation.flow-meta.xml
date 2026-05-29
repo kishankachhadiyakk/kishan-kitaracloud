@@ -33,7 +33,7 @@
             </value>
         </inputParameters>
         <nameSegment>emailSimple</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <apiVersion>58.0</apiVersion>
     <description>Removed owner from address list and added Rick. Changed adr-lead-writeup@nilesecure.com to bdr-lead-writeup@nilesecure.com</description>
@@ -116,7 +116,7 @@
         <description>List of users that will recieve the emails.</description>
         <name>EmailList</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
-        <text>bdr-lead-writeup@nilesecure.com, {!Get_Lead_Record.ADR__r.Email},{!Get_Lead_Record.AE__r.Email}, rick@nilesecure.com</text>
+        <text>bdr-lead-writeup@nilesecure.com, {!Get_Lead_Record.ADR__r.Email},{!Get_Lead_Record.AE__r.Email}, dhrumit@nilesecure.com</text>
     </textTemplates>
     <variables>
         <name>recordId</name>

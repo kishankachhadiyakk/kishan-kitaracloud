@@ -1,0 +1,338 @@
+<template>
+       <template if:true={showProcessingMessage}>
+    <div class="floating-toast">
+    <lightning-icon icon-name="utility:sync" alternative-text="Processing" size="small" class="spin-icon"></lightning-icon>
+    <span>{processingMessage}</span>
+    </div>
+    </template>
+    <lightning-card variant="narrow" class="slds-card_boundary">
+        <lightning-tabset>
+            <!-- ACCOUNT TAB -->
+            <lightning-tab label="Account" icon-name="standard:account">
+                <lightning-card title="Account Territory Assignment Check" icon-name="standard:account">
+                <div class="slds-p-around_medium">
+                <div class="slds-p-around_medium slds-border_bottom">
+                    <div class="slds-grid slds-gutters slds-wrap">
+                        <div class="slds-col slds-size_1-of-3 slds-p-bottom_small">
+                            <lightning-combobox
+                                label="Billing Country"
+                                value={billingCountry}
+                                placeholder="Select Country"
+                                onchange={handleBillingCountryChange}
+                                options={countryOptions}
+                                required
+                                class="slds-form-element_stacked">
+                            </lightning-combobox>
+                        </div>
+                        
+                        <div class="slds-col slds-size_1-of-3 slds-p-bottom_small">
+                            <lightning-combobox
+                                label="Account Type"
+                                value={accountType}
+                                placeholder="Select Account Type"
+                                onchange={handleAccountTypeChange}
+                                options={accountTypeOptions}
+                                class="slds-form-element_stacked">
+                            </lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3 slds-p-bottom_small">
+                            <lightning-input 
+                                type="checkbox" 
+                                label="Active Users Only" 
+                                onchange={handleActiveUsersChange}
+                                checked={isActiveUsersOnly}>
+                            </lightning-input>
+                        </div>
+                    </div>
+
+                    <!-- Add these date inputs right after the existing filters -->
+                <div class="slds-grid slds-gutters slds-wrap slds-p-top_small">
+                    <div class="slds-col slds-size_1-of-3 slds-p-bottom_small">
+                        <lightning-input
+                            type="date"
+                            label="Start Date"
+                            value={startDate}
+                            onchange={handleStartDateChange}
+                            class="slds-form-element_stacked">
+                        </lightning-input>
+                    </div>
+                    
+                    <div class="slds-col slds-size_1-of-3 slds-p-bottom_small">
+                        <lightning-input
+                            type="date"
+                            label="End Date"
+                            value={endDate}
+                            onchange={handleEndDateChange}
+                            class="slds-form-element_stacked">
+                        </lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-3 slds-p-bottom_small">
+                            <lightning-record-picker
+                                label="AE"
+                                placeholder="Search Users..."
+                                object-api-name="User"
+                                onchange={handleOnchangeAE}
+                            >
+                            </lightning-record-picker>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3 slds-p-bottom_small">
+                            <lightning-record-picker
+                                label="SA"
+                                placeholder="Search Users..."
+                                object-api-name="User"
+                                onchange={handleOnchangeSA}
+                            >
+                            </lightning-record-picker>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3 slds-p-bottom_small">
+                            <lightning-record-picker
+                                label="ISR"
+                                placeholder="Search Users..."
+                                object-api-name="User"
+                                onchange={handleOnchangeISR}
+                            >
+                            </lightning-record-picker>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3 slds-p-bottom_small">
+                            <lightning-record-picker
+                                label="Owner"
+                                placeholder="Search Users..."
+                                object-api-name="User"
+                                onchange={handleOnchangeOwner}
+                            >
+                            </lightning-record-picker>
+                    </div>
+                </div>
+                <div class="slds-col slds-align-bottom">
+                    <lightning-button
+                        label="Find Mismatched Accounts"
+                        variant="brand"
+                        onclick={handleSearch}
+                        disabled={isLoading}
+                        class="slds-button_stretch">
+                    </lightning-button>
+                </div>
+                </div>
+                
+                <template if:true={isLoading}>
+                    <div class="slds-p-around_medium slds-is-relative">
+                        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                    </div>
+                </template>
+                
+                <template if:true={mismatchCount}>
+                    <div class="slds-p-horizontal_medium slds-p-bottom_small">
+                        <div class="slds-notify slds-notify_alert slds-theme_alert-texture slds-alert_warning" role="alert">
+                            <span class="slds-assistive-text">warning</span>
+                            <span class="slds-icon_container slds-icon-utility-warning slds-m-right_x-small">
+                                <lightning-icon icon-name="utility:warning" alternative-text="Warning" size="small"></lightning-icon>
+                            </span>
+                            <h2>Found {mismatchCount} accounts with mismatched territory assignments</h2>
+                        </div>
+                    </div>
+                </template>
+                
+                <!-- Billing State Summary Table -->
+                <template if:true={stateSummary.length}>
+                    <div class="slds-p-around_small slds-m-left_small slds-m-right_small slds-border_top slds-m-bottom_medium slds-border slds-box slds-theme_shade">
+                        <h2 class="slds-text-heading_medium slds-p-around_small">
+                            Territory Mismatch Summary by State
+                        </h2>
+                        <lightning-datatable
+                            key-field="BillingState"
+                            data={stateSummary}
+                            columns={stateSummaryColumns}
+                            hide-checkbox-column
+                            onrowaction={handleRowAction}
+                            class="slds-table_bordered slds-table_striped">
+                        </lightning-datatable>
+                    </div>
+                </template>
+                
+                <!-- MSP Accounts Table -->
+                <template if:true={mismatchedMSPAccounts.length}>
+                    <div class="slds-p-around_medium slds-m-left_small slds-m-right_small slds-border_top slds-m-bottom_medium slds-border slds-box slds-theme_shade">
+                        <h2 class="slds-text-heading_medium slds-p-around_small">
+                            MSP Accounts with Mismatched Owner</h2>
+                        
+                        <!-- Action Buttons for MSP -->
+                        <div class="slds-p-horizontal_small slds-p-bottom_small">
+                            <div class="slds-button-group" role="group">
+                                <lightning-button variant="brand" label="Update Owner" disabled={isBulkUpdateDisabled}
+                                    onclick={handleBulkUpdateOwner} class="slds-m-right_x-small">
+                                </lightning-button>
+
+                                <!-- <lightning-button variant="brand" label="Update SA" disabled={isBulkUpdateDisabled}
+                                    onclick={handleBulkUpdateSA} class="slds-m-right_x-small">
+                                </lightning-button>
+
+                                <lightning-button variant="brand" label="Update ISR" disabled={isBulkUpdateDisabled}
+                                    onclick={handleBulkUpdateADR}>
+                                </lightning-button> -->
+                            </div>
+
+                            <lightning-button variant="neutral" label="Export to CSV" onclick={exportPRToCSV}
+                                class="slds-m-left_x-small"></lightning-button>
+
+                            <!-- Selection Info -->
+                            <template if:false={isBulkUpdateDisabled}>
+                                <div class="slds-text-body_small slds-text-color_weak slds-p-top_x-small">
+                                    {selectedMSPRows.length} record(s) selected
+                                </div>
+                            </template>
+                        </div>
+
+                        <lightning-datatable
+                            key-field="Id"
+                            data={mismatchedMSPAccounts}
+                            columns={mspColumns}
+                            selected-rows={selectedMSPRowsDisplay} 
+                            onrowselection={handleMSPRowSelection}
+                            class="slds-table_bordered slds-table_striped"
+                            sorted-by={sortByMSP} 
+                            sorted-direction={sortDirectionMSP} 
+                            onsort={doSorting}
+                            data-tabletype="msp">
+                        </lightning-datatable>
+                    </div>
+                </template>
+
+                <!-- Japan Accounts Table -->
+                <template if:true={mismatchedJapanAccounts.length}>
+                    <div class="slds-p-around_medium slds-m-left_small slds-m-right_small slds-border_top slds-m-bottom_medium slds-border slds-box slds-theme_shade">
+                        <h2 class="slds-text-heading_medium slds-p-around_small">
+                            Japan Accounts with Mismatched Owner</h2>
+                        
+                        <!-- Action Buttons for Japan -->
+                        <div class="slds-p-horizontal_small slds-p-bottom_small">
+                            <div class="slds-button-group" role="group">
+                                <lightning-button variant="brand" label="Update Owner" disabled={isBulkUpdateDisabledJapan}
+                                    onclick={handleBulkUpdateJapanOwner} class="slds-m-right_x-small">
+                                </lightning-button>
+
+                                <lightning-button variant="brand" label="Update SA" disabled={isBulkUpdateDisabledJapan}
+                                    onclick={handleBulkUpdateJapanSA} class="slds-m-right_x-small">
+                                </lightning-button>
+                            </div>
+
+                            <lightning-button variant="neutral" label="Export to CSV" onclick={exportJapanToCSV}
+                                class="slds-m-left_x-small"></lightning-button>
+
+                            <!-- Selection Info -->
+                            <template if:false={isBulkUpdateDisabledJapan}>
+                                <div class="slds-text-body_small slds-text-color_weak slds-p-top_x-small">
+                                    {selectedRowsJapan.length} record(s) selected
+                                </div>
+                            </template>
+                        </div>
+
+                        <lightning-datatable
+                            key-field="Id"
+                            data={mismatchedJapanAccounts}
+                            columns={japanColumns}
+                            selected-rows={selectedJapanRowsDisplay} 
+                            onrowselection={handleJapanRowSelection}
+                            class="slds-table_bordered slds-table_striped"
+                            sorted-by={sortByJapan} 
+                            sorted-direction={sortDirectionJapan} 
+                            onsort={doSorting}
+                            data-tabletype="japan">
+                        </lightning-datatable>
+                    </div>
+                </template>
+                
+                <!-- Non-MSP Accounts Table -->
+                <template if:true={mismatchedNonMSPAccounts.length}>
+                    <div class="slds-p-around_medium slds-m-left_small slds-m-right_small slds-border_top slds-m-bottom_medium slds-border slds-box slds-theme_shade">
+                        <h2 class="slds-text-heading_medium slds-p-around_small">
+                            Non-MSP Accounts with Mismatched Territories</h2>
+                        
+                        <!-- Action Buttons for Non-MSP -->
+                        <div class="slds-p-horizontal_small slds-p-bottom_small">
+                            <div class="slds-button-group" role="group">
+                                <!-- <lightning-button variant="brand" label="Update AE" disabled={isBulkUpdateDisabledNonMSP}
+                                    onclick={handleBulkUpdateNonMSPAE} class="slds-m-right_x-small">
+                                </lightning-button> -->
+
+                                <lightning-button variant="brand" label="Update SA" disabled={isBulkUpdateDisabledNonPR}
+                                    onclick={handleBulkUpdateNonMSPSA} class="slds-m-right_x-small">
+                                </lightning-button>
+
+                                <lightning-button variant="brand" label="Update Owner" disabled={isBulkUpdateDisabledNonPR}
+                                    onclick={handleBulkUpdateNonMSPOwner} class="slds-m-right_x-small">
+                                </lightning-button>
+
+                                <lightning-button variant="brand" label="Update ISR" disabled={isBulkUpdateDisabledNonPR}
+                                    onclick={handleBulkUpdateNonMSPISR}>
+                                </lightning-button>
+                            </div>
+
+                            <lightning-button variant="neutral" label="Export to CSV" onclick={exportNonPRToCSV}
+                                class="slds-m-left_x-small"></lightning-button>
+
+                            <!-- Selection Info -->
+                            <template if:false={isBulkUpdateDisabledNonPR}>
+                                <div class="slds-text-body_small slds-text-color_weak slds-p-top_x-small">
+                                    {selectedRowsNonPR.length} record(s) selected
+                                </div>
+                            </template>
+                        </div>
+
+                        <lightning-datatable
+                            key-field="Id"
+                            data={mismatchedNonMSPAccounts}
+                            columns={nonMSPColumns}
+                            selected-rows={selectedNonPRRowsDisplay} 
+                            onrowselection={handleRowSelectionNonPR}
+                            class="slds-table_bordered slds-table_striped"
+                            sorted-by={sortByNonMSP} 
+                            sorted-direction={sortDirectionNonMSP} 
+                            onsort={doSorting}
+                            data-tabletype="nonmsp">
+                        </lightning-datatable>
+                    </div>
+                </template>
+
+                <!-- Confirmation Popup Modal -->
+                <template if:true={showConfirmPopup}>
+                    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                        <div class="slds-modal__container">
+                            <!-- Modal/Popup Header -->
+                            <header class="slds-modal__header">
+                                <h2 class="slds-modal__title">Confirm Update</h2>
+                            </header>
+
+                            <!-- Modal Body -->
+                            <div class="slds-modal__content slds-p-around_medium" style="text-align: center; font-size:large;">
+                                <p><b>{popupMessage}</b></p>
+                            </div>
+
+                            <!-- Footer Buttons -->
+                            <footer class="slds-modal__footer">
+                                <lightning-button variant="neutral" label="Cancel" onclick={handleCancelSA}></lightning-button>
+                                <lightning-button class="slds-m-left_small" variant="brand" label="Update" onclick={handleConfirmSA}></lightning-button>
+                            </footer>
+                        </div>
+                    </section>
+
+                    <!-- Modal background overlay -->
+                    <div class="slds-backdrop slds-backdrop_open"></div>
+                </template>
+
+                </div>
+            </lightning-card>
+            </lightning-tab>
+            
+            <!-- LEAD TAB -->
+            <lightning-tab label="Lead" icon-name="standard:lead">
+                <c-lead-missmatch-territory-count></c-lead-missmatch-territory-count>
+            </lightning-tab>
+            
+            <!-- OPPORTUNITY TAB -->
+            <lightning-tab label="Opportunity" icon-name="standard:opportunity">
+                <c-opportunity-missmatch-territory-count></c-opportunity-missmatch-territory-count>
+            </lightning-tab>
+        </lightning-tabset>
+    </lightning-card>
+</template>

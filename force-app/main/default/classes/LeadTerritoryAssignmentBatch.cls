@@ -6,7 +6,7 @@ public class LeadTerritoryAssignmentBatch implements Database.batchable<sObject>
   public List<Lead> leadInputList;
   String beforeUpdateCsvContent = 'Id,Territory_Assignment_Lookup__c,OwnerId,ADR__c,SA__c,AE__c\n';
   String afterUpdateCsvContent = 'Id,Territory_Assignment_Lookup__c,OwnerId,ADR__c,SA__c,AE__c\n';
-  
+
   public LeadTerritoryAssignmentBatch(Territory_Assignment__c territoryAssignmentObj, String aEorADRorSA, List<Lead> leadInputList){
     this.territoryAssignmentObj = territoryAssignmentObj;
     this.aEorADRorSA = aEorADRorSA;
@@ -24,15 +24,15 @@ public class LeadTerritoryAssignmentBatch implements Database.batchable<sObject>
     List<Lead> leadToUpdate = new List<Lead>();
 
     for(Lead leadObj : scope){
-      if(aEorADRorSA.contains('ADR') || aEorADRorSA.contains('All')){
-        leadObj.OwnerId = TerritoryAssignmentObj.ADR__c;
-        leadObj.ADR__c = TerritoryAssignmentObj.ADR__c; 
-      }
+      // if(aEorADRorSA.contains('ADR') || aEorADRorSA.contains('All')){
+      //   leadObj.OwnerId = TerritoryAssignmentObj.ADR__c;
+      //   leadObj.ADR__c = TerritoryAssignmentObj.ADR__c;
+      // }
       if(aEorADRorSA.contains('SA') || aEorADRorSA.contains('All')){
         leadObj.SA__c = TerritoryAssignmentObj.SA__c;
       }
       if(aEorADRorSA.contains('AE') || aEorADRorSA.contains('All')){
-        leadObj.AE__c = TerritoryAssignmentObj.AE__c; 
+        leadObj.AE__c = TerritoryAssignmentObj.AE__c;
       }
       if(aEorADRorSA.contains('All')){
         leadObj.Territory_Assignment_Lookup__c = TerritoryAssignmentObj.Id;
@@ -49,25 +49,25 @@ public class LeadTerritoryAssignmentBatch implements Database.batchable<sObject>
   }
 
   public void sendCSVEmail(Territory_Assignment__c territoryAssignmentObj, String ObjectName, String beforeUpdateCsvContent, String afterUpdateCsvContent) {
-        
+
     Messaging.EmailFileAttachment beforeAttachment = new Messaging.EmailFileAttachment();
     beforeAttachment.setFileName('Before '+ObjectName+' Update.csv');
     beforeAttachment.setBody(Blob.valueOf(beforeUpdateCsvContent));
-    
+
     Messaging.EmailFileAttachment afterAttachment = new Messaging.EmailFileAttachment();
     afterAttachment.setFileName('After '+ObjectName+' Update.csv');
     afterAttachment.setBody(Blob.valueOf(afterUpdateCsvContent));
-    
+
     Messaging.SingleEmailMessage email = new Messaging.SingleEmailMessage();
     email.setSubject(ObjectName + ' Records CSV for '+ TerritoryAssignmentObj.Name +' - '+System.now().date().format());
     email.setHtmlBody('<p>Please find attached the CSV file containing '+ObjectName+' records Related to '+TerritoryAssignmentObj.Name+'.</p>');
     email.setFileAttachments(new Messaging.EmailFileAttachment[]{ beforeAttachment,afterAttachment });
     // email.setToAddresses(new String[] {'all@solvdllc.com'});
-    email.setToAddresses(new String[] {'all@solvdllc.com','rick@nilesecure.com'}); // Change the recipient email address
-    
+    email.setToAddresses(new String[] {'all@solvdllc.com','dhrumit@nilesecure.com'}); // Change the recipient email address
+
     Messaging.sendEmail(new Messaging.SingleEmailMessage[]{email});
-  } 
-  
+  }
+
   public String buildCSVContentForLead(List<Lead> leadList) {
     String dataRows = '';
     for(Lead leadObj : leadList) {

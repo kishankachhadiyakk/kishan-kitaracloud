@@ -1,0 +1,3 @@
+<apex:page sidebar="true" standardController="SBQQ__Quote__c" action="{!URLFOR(IF($Site.prefix == '/s','/apex/dfsle__gendocumentgenerator',$Site.Prefix +'/apex/dfsle__gendocumentgenerator'), null,[sId=SBQQ__Quote__c.Id,templateId=$Label.Partner_Order_Form_Template_Id,recordId=SBQQ__Quote__c.Id,title='Generate Partner Order Form'])}" showHeader="true">
+    
+</apex:page>

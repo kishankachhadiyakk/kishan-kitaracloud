@@ -40,8 +40,14 @@ If the building is a Warehouse. AP can cover larger sqft area. On the flip side,
                 <label>Enterprise</label>
             </value>
             <value>
+                <fullName>Enterprise Office</fullName>
+                <default>false</default>
+                <label>Enterprise Office</label>
+            </value>
+            <value>
                 <fullName>Other</fullName>
                 <default>false</default>
+                <isActive>false</isActive>
                 <label>Other</label>
             </value>
         </valueSetDefinition>

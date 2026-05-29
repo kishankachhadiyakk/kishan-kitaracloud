@@ -1,0 +1,21 @@
+<template>
+    <template if:true={showPopup}>
+        <div class="modal">
+            <div class="modal-content">
+                <h2>Enter Details</h2>
+
+                <lightning-input label="Name" value={name} onchange={handleNameChange} required></lightning-input>
+                <lightning-input label="Email" value={email} onchange={handleEmailChange} type="email" required></lightning-input>
+
+                <template if:true={errorMessage}>
+                    <p class="error">{errorMessage}</p>
+                </template>
+
+                <div class="button-group">
+                    <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+                    <lightning-button label="Save" variant="brand" onclick={handleSave}></lightning-button>
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

@@ -1,5 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <actionCalls>
+        <name>FlowExceptionLog</name>
+        <label>FlowExceptionLog</label>
+        <locationX>440</locationX>
+        <locationY>566</locationY>
+        <actionName>FlowExceptionLog</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>FlowAPIName</name>
+            <value>
+                <stringValue>Lead_Update_Disqualified_Date_UserLookup</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>FlowFaultMessage</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>LogEntryMessage</name>
+            <value>
+                <stringValue>Lead_Update_Disqualified_Date_UserLookup</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>RecordID</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>FlowExceptionLog</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
     <apiVersion>55.0</apiVersion>
     <assignments>
         <name>Set_Prior_Lead_Status</name>
@@ -14,10 +49,18 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Update_Lead_0_0_0_0_0_0</targetReference>
+            <targetReference>Update_Disqualified_Reason</targetReference>
         </connector>
     </assignments>
     <description>This Flow updates the Lead Status to Disqualified from the Disqualified button on the Lead Layout.</description>
+    <dynamicChoiceSets>
+        <name>Reason</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true"/>
+        <object xsi:nil="true"/>
+        <picklistField>Disqualified_Reason__c</picklistField>
+        <picklistObject>Lead</picklistObject>
+    </dynamicChoiceSets>
     <environments>Default</environments>
     <interviewLabel>Lead: Update Disqualified Date/UserLookup {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Lead: Update to Disqualified with Reason</label>
@@ -65,10 +108,13 @@
         <name>Update_Lead_0_0_0_0_0_0</name>
         <label>Update Lead</label>
         <locationX>176</locationX>
-        <locationY>350</locationY>
+        <locationY>458</locationY>
         <connector>
             <targetReference>The_lead_has_been_disqualified</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>FlowExceptionLog</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -77,6 +123,30 @@
                 <elementReference>Get_Lead.Id</elementReference>
             </value>
         </filters>
+        <inputAssignments>
+            <field>DQ_Timestamp__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Disqualified_Reason__c</field>
+            <value>
+                <elementReference>Select_Disqualified_Reason</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Lead_Condition__c</field>
+            <value>
+                <stringValue>Open</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Lead_Score__c</field>
+            <value>
+                <numberValue>0.0</numberValue>
+            </value>
+        </inputAssignments>
         <inputAssignments>
             <field>Status</field>
             <value>
@@ -89,7 +159,7 @@
         <name>The_lead_has_been_disqualified</name>
         <label>The lead has been disqualified</label>
         <locationX>176</locationX>
-        <locationY>458</locationY>
+        <locationY>566</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -100,6 +170,29 @@
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Update_Disqualified_Reason</name>
+        <label>Update Disqualified Reason</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Update_Lead_0_0_0_0_0_0</targetReference>
+        </connector>
+        <fields>
+            <name>Select_Disqualified_Reason</name>
+            <choiceReferences>Reason</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Select Disqualified Reason</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
     </screens>
     <start>
         <locationX>50</locationX>

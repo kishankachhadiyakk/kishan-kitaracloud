@@ -1,0 +1,154 @@
+.lookup-container {
+    position: relative;
+}
+
+.dropdown {
+    position: absolute;
+    width: 100%;
+    background: rgb(251, 248, 248);
+    border: 1px solid #d8dadf;
+    max-height: 180px;
+    overflow-y: auto;
+    z-index: 9999;
+    border-radius: 0 0 4px 4px;
+}
+
+.dropdown-item {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.dropdown-item:hover {
+    background-color: #dadcdf;
+}
+
+.dropdown-empty {
+    padding: 10px;
+    text-align: center;
+    color: #999;
+}
+.lookup-container{
+    height: 190px;
+}
+.lookup-container {
+    position: relative;
+}
+
+.dropdown {
+    position: absolute;
+    z-index: 9999;
+    background: white;
+    border: 1px solid #d8dde6;
+    border-radius: 0.25rem;
+    box-shadow: 0 2px 3px 0 rgba(0, 0, 0, 0.16);
+    max-height: 200px;
+    overflow-y: auto;
+    width: 100%;
+    margin-top: 2px;
+}
+
+.dropdown-item {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    border-bottom: 1px solid #f3f2f2;
+}
+
+.dropdown-item:hover {
+    background-color: #f3f3f3;
+}
+
+.dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown-empty {
+    padding: 0.75rem 1rem;
+    color: #706e6b;
+    font-style: italic;
+}
+
+.email-suggestion {
+    display: flex;
+    flex-direction: column;
+}
+
+.email-name {
+    font-weight: 600;
+    color: #080707;
+}
+
+.email-address {
+    font-size: 0.875rem;
+    color: #706e6b;
+    margin-top: 0.125rem;
+}
+
+.slds-pill_container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid #d8dde6;
+    border-radius: 0.25rem;
+    background-color: #fafaf9;
+}
+
+.slds-pill {
+    display: inline-flex;
+    align-items: center;
+    background-color: #ecebea;
+    border-radius: 0.25rem;
+    padding: 0.125rem 0.5rem;
+    max-width: 100%;
+}
+
+.slds-pill__label {
+    font-size: 0.875rem;
+    padding-right: 0.25rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.slds-pill__remove {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 0.25rem;
+    flex-shrink: 0;
+}
+
+.slds-button__icon {
+    width: 1rem;
+    height: 1rem;
+    fill: #706e6b;
+}
+
+.slds-pill__remove:hover .slds-button__icon {
+    fill: #080707;
+}
+
+.result-list {
+    border: 1px solid #d8dde6;
+    border-radius: 0.25rem;
+    background: white;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.result-item {
+    display: flex;
+    align-items: center;
+    padding: 0.25rem 0.5rem;
+    cursor: pointer;
+}
+
+.result-item:hover {
+    background: #f3f2f2;
+}
+
+.locked-pill {
+    opacity: 0.5;
+    pointer-events: none;
+}

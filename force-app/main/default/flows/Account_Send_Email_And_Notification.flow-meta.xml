@@ -42,7 +42,7 @@
             </value>
         </inputParameters>
         <nameSegment>customNotificationAction</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <actionCalls>
         <description>Sends the email to Rick and Brian that the account&apos;s hubspot score has reached 100</description>
@@ -60,19 +60,19 @@
             </value>
         </inputParameters>
         <nameSegment>Account.Account_Hubspot_Score_Reached_100</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <apiVersion>55.0</apiVersion>
     <assignments>
-        <name>Assigning_Rick_Recipient</name>
-        <label>Assigning Rick Recipient</label>
+        <name>Assigning_DT_Recipient</name>
+        <label>Assigning DT Recipient</label>
         <locationX>50</locationX>
         <locationY>863</locationY>
         <assignmentItems>
             <assignToReference>NotificationRecipient</assignToReference>
             <operator>Add</operator>
             <value>
-                <elementReference>Get_Rick_Magana_User.Id</elementReference>
+                <elementReference>Get_Dhrumit_Thakkar_User.Id</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -92,7 +92,7 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Get_Rick_Magana_User</targetReference>
+            <targetReference>Get_Dhrumit_Thakkar_User</targetReference>
         </connector>
     </assignments>
     <decisions>
@@ -162,20 +162,20 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>Get_Rick_Magana_User</name>
-        <label>Get Rick Magana User</label>
+        <name>Get_Dhrumit_Thakkar_User</name>
+        <label>Get Dhrumit Thakkar User</label>
         <locationX>50</locationX>
         <locationY>755</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Assigning_Rick_Recipient</targetReference>
+            <targetReference>Assigning_DT_Recipient</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Name</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue>Rick Magana</stringValue>
+                <stringValue>Dhrumit Thakkar</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>

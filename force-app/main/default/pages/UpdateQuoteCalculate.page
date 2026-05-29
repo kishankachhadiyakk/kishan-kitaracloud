@@ -1,0 +1,55 @@
+<apex:page standardController="SBQQ__Quote__c" 
+           extensions="UpdateQuoteCalculateController" 
+           showHeader="false" sidebar="false">
+    <style>
+        .loader {
+            border: 8px solid #f3f3f3;
+            border-top: 8px solid #0070d2;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 30px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .container {
+            text-align: center; 
+            margin-top: 50px; 
+            font-family: Arial, sans-serif;
+        }
+        .message {
+            font-size: 16px; 
+            color: #0070d2; 
+            margin-top: 20px;
+        }
+    </style>
+    
+    <div class="container">
+        <div class="loader"></div>
+        <h2 class="message">
+            Additional Discount is updating on the quote lines...
+        </h2>
+    </div>
+    
+    <script>
+        // Auto-execute the update after page loads
+        window.onload = function() {
+            setTimeout(function() {
+                updateDiscountJS();
+            }, 1000); 
+        };
+    </script>
+    
+    <apex:form >
+        <apex:actionFunction name="updateDiscountJS" 
+                           action="{!updateDiscount}" 
+                           reRender="messagePanel"/>
+        
+        <apex:outputPanel id="messagePanel">
+            <apex:pageMessages />
+        </apex:outputPanel>
+    </apex:form>
+</apex:page>

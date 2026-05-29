@@ -1,0 +1,9 @@
+<template>
+    <template if:true={wireRecordId}>
+    <c-location-manager-wrapper
+        account-id={wireRecordId}
+        oncancel={handleCancel}
+        onsave={handleSave}>
+    </c-location-manager-wrapper>
+    </template>
+</template>

@@ -24,8 +24,8 @@
             </value>
         </inputParameters>
         <nameSegment>submit</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Opportunity_Approval_Process2</name>
@@ -51,8 +51,8 @@
             </value>
         </inputParameters>
         <nameSegment>submit</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Submit_for_Approval_Action_2</name>
@@ -78,8 +78,8 @@
             </value>
         </inputParameters>
         <nameSegment>submit</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>59.0</apiVersion>
     <decisions>
@@ -130,28 +130,28 @@
                 <leftValueReference>Get_Opportunity.StageName</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Discover</stringValue>
+                    <stringValue>Qualifying</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
                 <leftValueReference>Get_Opportunity.StageName</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Qualify</stringValue>
+                    <stringValue>Discovery</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
                 <leftValueReference>Get_Opportunity.StageName</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Develop</stringValue>
+                    <stringValue>Proof of Value</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
                 <leftValueReference>Get_Opportunity.StageName</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Validate</stringValue>
+                    <stringValue>Proof of Value</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
@@ -232,7 +232,7 @@
                 <leftValueReference>Get_Opportunity.StageName</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Propose</stringValue>
+                    <stringValue>Proposing</stringValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -394,7 +394,7 @@
             <targetReference>Get_Opportunity</targetReference>
         </connector>
     </start>
-    <status>Active</status>
+    <status>Obsolete</status>
     <variables>
         <name>recordId</name>
         <dataType>String</dataType>

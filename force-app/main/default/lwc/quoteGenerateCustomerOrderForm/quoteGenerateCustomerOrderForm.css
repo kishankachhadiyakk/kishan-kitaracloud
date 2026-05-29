@@ -1,0 +1,17 @@
+.lookup-options {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #ccc;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.lookup-options li {
+    padding: 10px;
+    cursor: pointer;
+}
+
+.lookup-options li:hover {
+    background-color: #f4f4f4;
+}

@@ -1,10 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>FlowExceptionLog_Action_1</name>
+        <label>FlowExceptionLog Action 1</label>
+        <locationX>314</locationX>
+        <locationY>647</locationY>
+        <actionName>FlowExceptionLog</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>FlowAPIName</name>
+            <value>
+                <stringValue>Opportunity_Populate_Zip_Code_and_Zip_Code_Split</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>FlowFaultMessage</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>LogEntryMessage</name>
+            <value>
+                <stringValue>Opportunity_Populate_Zip_Code_and_Zip_Code_Split</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>RecordID</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>FlowExceptionLog</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
     <apiVersion>60.0</apiVersion>
     <decisions>
         <name>Does_Zip_Code_Exist</name>
         <label>Does Zip Code Exist</label>
-        <locationX>182</locationX>
+        <locationX>314</locationX>
         <locationY>431</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
@@ -23,7 +58,7 @@
             <label>Yes</label>
         </rules>
     </decisions>
-    <description>Added restrictions to the StageName not able to be Closed Won/Lost to trigger the flow.</description>
+    <description>Added Billing Country equals US to avoid issues where countries have zip codes that are in US</description>
     <environments>Default</environments>
     <formulas>
         <name>varZipCodeFormula</name>
@@ -59,7 +94,7 @@
     <recordLookups>
         <name>Get_Zip_Code</name>
         <label>Get Zip Code</label>
-        <locationX>182</locationX>
+        <locationX>314</locationX>
         <locationY>323</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -82,6 +117,9 @@
         <label>Populate Zip Code and Zip Code Split</label>
         <locationX>50</locationX>
         <locationY>539</locationY>
+        <faultConnector>
+            <targetReference>FlowExceptionLog_Action_1</targetReference>
+        </faultConnector>
         <inputAssignments>
             <field>Billing_Address__CountryCode__s</field>
             <value>
@@ -109,7 +147,7 @@
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <start>
-        <locationX>56</locationX>
+        <locationX>188</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Zip_Code</targetReference>
@@ -136,10 +174,17 @@
                 <stringValue>Closed Lost</stringValue>
             </value>
         </filters>
+        <filters>
+            <field>Billing_Address__CountryCode__s</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>US</stringValue>
+            </value>
+        </filters>
         <object>Opportunity</object>
         <recordTriggerType>Update</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Draft</status>
+    <status>Obsolete</status>
     <triggerOrder>1200</triggerOrder>
 </Flow>

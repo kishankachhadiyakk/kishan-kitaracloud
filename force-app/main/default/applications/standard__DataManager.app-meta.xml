@@ -10,8 +10,6 @@
     <tabs>standard-AnalyticsDataManager</tabs>
     <tabs>Leads</tabs>
     <tabs>Deployment_Data__c</tabs>
-    <tabs>Locations__c</tabs>
-    <tabs>InvoiceCustom__c</tabs>
-    <tabs>Child_Quote_Line__c</tabs>
+    <tabs>Nilesecure_Exception_Logs__c</tabs>
     <uiType>Lightning</uiType>
 </CustomApplication>

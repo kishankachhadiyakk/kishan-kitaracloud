@@ -4,10 +4,13 @@
         <description>Emails the CSM to contact the Opportunity owner.</description>
         <name>Email_CSM</name>
         <label>Email CSM</label>
-        <locationX>1167</locationX>
-        <locationY>644</locationY>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
         <actionName>Opportunity.Opp_80_Probability_CSM_Notification</actionName>
         <actionType>emailAlert</actionType>
+        <faultConnector>
+            <targetReference>FlowExceptionLog</targetReference>
+        </faultConnector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>SObjectRowId</name>
@@ -16,14 +19,49 @@
             </value>
         </inputParameters>
         <nameSegment>Opportunity.Opp_80_Probability_CSM_Notification</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <actionCalls>
+        <name>FlowExceptionLog</name>
+        <label>FlowExceptionLog</label>
+        <locationX>314</locationX>
+        <locationY>539</locationY>
+        <actionName>FlowExceptionLog</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>FlowAPIName</name>
+            <value>
+                <stringValue>Opportunity_Create_and_Update</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>FlowFaultMessage</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>LogEntryMessage</name>
+            <value>
+                <stringValue>Opportunity - Create and Update</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>RecordID</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>FlowExceptionLog</nameSegment>
+        <offset>0</offset>
     </actionCalls>
     <apiVersion>54.0</apiVersion>
     <decisions>
         <name>Was_to_the_stage_updated</name>
         <label>Was to the stage updated?</label>
-        <locationX>1254</locationX>
-        <locationY>434</locationY>
+        <locationX>314</locationX>
+        <locationY>323</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>To_Finalize</name>
@@ -32,7 +70,7 @@
                 <leftValueReference>$Record.StageName</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Finalize</stringValue>
+                    <stringValue>Finalizing</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
@@ -50,6 +88,7 @@
         </rules>
     </decisions>
     <description>A Flow that is triggered when Opportunities are created or updated, with automation based on different Opportunity criteria.</description>
+    <environments>Default</environments>
     <interviewLabel>Opportunity - Create and Update {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Opportunity - Create and Update</label>
     <processMetadataValues>
@@ -61,7 +100,7 @@
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>FREE_FORM_CANVAS</stringValue>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -72,8 +111,8 @@
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <start>
-        <locationX>1130</locationX>
-        <locationY>48</locationY>
+        <locationX>188</locationX>
+        <locationY>0</locationY>
         <connector>
             <targetReference>Was_to_the_stage_updated</targetReference>
         </connector>

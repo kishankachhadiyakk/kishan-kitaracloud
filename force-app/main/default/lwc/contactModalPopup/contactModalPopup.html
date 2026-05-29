@@ -1,0 +1,69 @@
+<template>
+    <template if:true={loading}>
+        <lightning-spinner alternative-text="Saving..." size="medium"></lightning-spinner>
+    </template>
+    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_small">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <h2 class="slds-modal__title">Update Contact Info</h2>
+            </header>
+
+            <div class="slds-modal__content slds-p-around_medium">
+                <template if:true={loading}>
+                    <lightning-spinner alternative-text="Saving..." size="medium"></lightning-spinner>
+                </template>
+
+                <!-- Dynamic Fields -->
+                <template for:each={fields} for:item="field">
+                    <template if:true={field.isTextField}>
+                        <lightning-input key={field.apiName} class="slds-p-vertical_x-small" label={field.label}
+                            name={field.apiName} type="text" value={field.value} data-id={field.apiName}
+                            required={field.isRequired} onchange={handleInputChange}>
+                        </lightning-input>
+                    </template>
+
+                    <template if:true={field.isEmailField}>
+                        <lightning-input key={field.apiName} class="slds-p-vertical_x-small" label={field.label}
+                            name={field.apiName} type="email" value={field.value} data-id={field.apiName}
+                            required={field.isRequired} onchange={handleInputChange} onblur={handleEmailBlur}>
+                        </lightning-input>
+                    </template>
+                    <template if:true={field.isNumberField}>
+                        <lightning-input key={field.apiName} class="slds-p-vertical_x-small" label={field.label}
+                            name={field.apiName} type="text" value={field.value} data-id={field.apiName}
+                            required={field.isRequired} onchange={handleInputChange} onblur={handleInputBlur}>
+                        </lightning-input>
+                    </template>
+
+                    <template if:true={field.isCheckboxField}>
+                        <lightning-input key={field.apiName} class="slds-p-vertical_x-small" label={field.label}
+                            name={field.apiName} type="checkbox" checked={field.value} data-id={field.apiName}
+                            onchange={handleInputChange} onblur={handleInputBlur}>
+                        </lightning-input>
+                    </template>
+
+                    <template if:true={field.isTextareaField}>
+                        <lightning-textarea key={field.apiName} class="slds-p-vertical_x-small" label={field.label}
+                            name={field.apiName} value={field.value} data-id={field.apiName}
+                            onchange={handleInputChange} onblur={handleInputBlur}>
+                        </lightning-textarea>
+                    </template>
+
+                    <template if:true={field.isPicklistField}>
+                        <lightning-combobox key={field.apiName} class="slds-p-vertical_x-small" label={field.label}
+                            name={field.apiName} value={field.value} options={field.picklistOptions}
+                            data-id={field.apiName} required={field.isRequired} onchange={handleInputChange} onblur={handleInputBlur}>
+                        </lightning-combobox>
+                    </template>
+                </template>
+            </div>
+
+            <footer class="slds-modal__footer slds-text-align_center">
+                <lightning-button label="Cancel" onclick={handleCancelClick}></lightning-button>
+                <lightning-button variant="brand" label="Save" onclick={handleSaveClick}
+                    class="slds-m-left_small"></lightning-button>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

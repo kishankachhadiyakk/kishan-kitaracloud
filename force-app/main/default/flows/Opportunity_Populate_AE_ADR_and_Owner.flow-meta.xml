@@ -4,13 +4,43 @@
     <assignments>
         <name>Assignment_Filter_Record_Count</name>
         <label>Assignment Filter Record Count</label>
-        <locationX>908</locationX>
-        <locationY>755</locationY>
+        <locationX>1040</locationX>
+        <locationY>863</locationY>
         <assignmentItems>
             <assignToReference>varRecordCount</assignToReference>
             <operator>AssignCount</operator>
             <value>
                 <elementReference>Filter_Territory_Assignemnt</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>var_ListTerritoryAssignment</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Filter_Territory_Assignemnt</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Does_Territory_Assignment_Exist</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assignment_MSP_Territory</name>
+        <label>Assignment MSP Territory</label>
+        <locationX>776</locationX>
+        <locationY>863</locationY>
+        <assignmentItems>
+            <assignToReference>varRecordCount</assignToReference>
+            <operator>AssignCount</operator>
+            <value>
+                <elementReference>Filter_MSP_Territory_Assignment</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>var_ListTerritoryAssignment</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Filter_MSP_Territory_Assignment</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -21,7 +51,7 @@
         <name>Assignment_Territory_Assignment</name>
         <label>Assignment Territory Assignment</label>
         <locationX>798</locationX>
-        <locationY>1079</locationY>
+        <locationY>1271</locationY>
         <assignmentItems>
             <assignToReference>varTerritoryAssignment</assignToReference>
             <operator>Assign</operator>
@@ -34,48 +64,62 @@
         </connector>
     </assignments>
     <collectionProcessors>
+        <name>Filter_MSP_Territory_Assignment</name>
+        <elementSubtype>FilterCollectionProcessor</elementSubtype>
+        <label>Filter MSP Territory Assignment</label>
+        <locationX>776</locationX>
+        <locationY>755</locationY>
+        <assignNextValueToReference>currentItem_Filter_MSP_Territory_Assignment</assignNextValueToReference>
+        <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
+        <collectionReference>Get_Territory_Assignment</collectionReference>
+        <conditionLogic>and</conditionLogic>
+        <conditions>
+            <leftValueReference>currentItem_Filter_MSP_Territory_Assignment.Type__c</leftValueReference>
+            <operator>Contains</operator>
+            <rightValue>
+                <stringValue>MSP Account</stringValue>
+            </rightValue>
+        </conditions>
+        <connector>
+            <targetReference>Assignment_MSP_Territory</targetReference>
+        </connector>
+    </collectionProcessors>
+    <collectionProcessors>
         <name>Filter_Territory_Assignemnt</name>
         <elementSubtype>FilterCollectionProcessor</elementSubtype>
         <label>Filter Territory Assignemnt</label>
-        <locationX>908</locationX>
-        <locationY>647</locationY>
-        <assignNextValueToReference>currentItem_Filter_Territory_Assignemnt_For_International_Territory</assignNextValueToReference>
+        <locationX>1040</locationX>
+        <locationY>755</locationY>
+        <assignNextValueToReference>currentItem_Filter_Territory_Assignemnt</assignNextValueToReference>
         <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
         <collectionReference>Get_Territory_Assignment</collectionReference>
-        <conditionLogic>1 AND 2 AND 3 AND( 4 OR  5 )</conditionLogic>
+        <conditionLogic>1 AND 2 AND 3 AND 4</conditionLogic>
         <conditions>
-            <leftValueReference>currentItem_Filter_Territory_Assignemnt_For_International_Territory.Country__c</leftValueReference>
+            <leftValueReference>currentItem_Filter_Territory_Assignemnt.Country__c</leftValueReference>
             <operator>Contains</operator>
             <rightValue>
                 <elementReference>varBillingCountry</elementReference>
             </rightValue>
         </conditions>
         <conditions>
-            <leftValueReference>currentItem_Filter_Territory_Assignemnt_For_International_Territory.State_Province__c</leftValueReference>
+            <leftValueReference>currentItem_Filter_Territory_Assignemnt.State_Province__c</leftValueReference>
             <operator>Contains</operator>
             <rightValue>
                 <elementReference>varState</elementReference>
             </rightValue>
         </conditions>
         <conditions>
-            <leftValueReference>currentItem_Filter_Territory_Assignemnt_For_International_Territory.Zip_Code_Split__c</leftValueReference>
+            <leftValueReference>currentItem_Filter_Territory_Assignemnt.Zip_Code_Split__c</leftValueReference>
             <operator>Contains</operator>
             <rightValue>
                 <elementReference>varZipCodeSplit</elementReference>
             </rightValue>
         </conditions>
         <conditions>
-            <leftValueReference>currentItem_Filter_Territory_Assignemnt_For_International_Territory.Company_First_Letter__c</leftValueReference>
-            <operator>Contains</operator>
+            <leftValueReference>currentItem_Filter_Territory_Assignemnt.Type__c</leftValueReference>
+            <operator>IsNull</operator>
             <rightValue>
-                <elementReference>varCompanyFirstLetter</elementReference>
-            </rightValue>
-        </conditions>
-        <conditions>
-            <leftValueReference>currentItem_Filter_Territory_Assignemnt_For_International_Territory.Company_First_Letter__c</leftValueReference>
-            <operator>EqualTo</operator>
-            <rightValue>
-                <elementReference>varCompanyFirstLetter</elementReference>
+                <booleanValue>true</booleanValue>
             </rightValue>
         </conditions>
         <connector>
@@ -86,7 +130,7 @@
         <name>Does_Territory_Assignment_Exist</name>
         <label>Does Territory Assignment Exist</label>
         <locationX>908</locationX>
-        <locationY>863</locationY>
+        <locationY>1055</locationY>
         <defaultConnector>
             <targetReference>Get_Default_Owner_Rick_Magana</targetReference>
         </defaultConnector>
@@ -108,10 +152,35 @@
         </rules>
     </decisions>
     <decisions>
+        <name>is_MSP_Account</name>
+        <label>is MSP Account?</label>
+        <locationX>908</locationX>
+        <locationY>647</locationY>
+        <defaultConnector>
+            <targetReference>Filter_Territory_Assignemnt</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_MSP_Account</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>MSP Account</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Filter_MSP_Territory_Assignment</targetReference>
+            </connector>
+            <label>Yes MSP Account</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>is_Opportunity_Record_Type_equals_to_MSP</name>
         <label>is Opportunity Record Type equals to MSP</label>
         <locationX>710</locationX>
-        <locationY>1271</locationY>
+        <locationY>1463</locationY>
         <defaultConnector>
             <targetReference>Populate_AE_SA_ADR_and_Owner</targetReference>
         </defaultConnector>
@@ -135,7 +204,7 @@
     <decisions>
         <name>Is_the_Opportunity_related_to_a_Child_Account</name>
         <label>Is the Opportunity related to a Child Account?</label>
-        <locationX>638</locationX>
+        <locationX>864</locationX>
         <locationY>323</locationY>
         <defaultConnector>
             <targetReference>Get_Territory_Assignment</targetReference>
@@ -160,7 +229,7 @@
     <decisions>
         <name>It_the_Opportunity_located_in_an_International_Territory</name>
         <label>It the Opportunity located in an International Territory</label>
-        <locationX>1095</locationX>
+        <locationX>1546</locationX>
         <locationY>539</locationY>
         <defaultConnector>
             <targetReference>Get_Default_Owner_Rick_Magana</targetReference>
@@ -184,9 +253,39 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Filter_Territory_Assignemnt</targetReference>
+                <targetReference>is_MSP_Account</targetReference>
             </connector>
             <label>No</label>
+        </rules>
+        <rules>
+            <name>Saudi_Arabia_Country</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Billing_Address__CountryCode__s</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SA</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Saudi_Arabia_Territory_Assignment</targetReference>
+            </connector>
+            <label>Saudi Arabia Country</label>
+        </rules>
+        <rules>
+            <name>Japan_Country</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Billing_Address__CountryCode__s</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>JP</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Japan_Territory_Assignment</targetReference>
+            </connector>
+            <label>Japan Country</label>
         </rules>
     </decisions>
     <decisions>
@@ -209,6 +308,56 @@
                 <targetReference>Update_Child_AE_SA_ADR_and_Owner</targetReference>
             </connector>
             <label>Outcome 1 of Parent is present or not</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Saudi_Arabia_Territory_Assignment_Found</name>
+        <label>Saudi Arabia Territory Assignment Found?</label>
+        <locationX>1436</locationX>
+        <locationY>755</locationY>
+        <defaultConnector>
+            <targetReference>Get_Default_Owner_Rick_Magana</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Saudi_Arabia_Territory_Assignment</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_OWNER_for_SAUDI_ARABIA</targetReference>
+            </connector>
+            <label>Yes found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Saudi_Arabia_Territory_Assignment_Found_0</name>
+        <label>Saudi Arabia Territory Assignment Found?</label>
+        <locationX>1876</locationX>
+        <locationY>755</locationY>
+        <defaultConnector>
+            <targetReference>Get_Default_Owner_Rick_Magana</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_found_0</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Japan_Territory_Assignment</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_OWNER_for_Japan</targetReference>
+            </connector>
+            <label>Yes found</label>
         </rules>
     </decisions>
     <description>Adjusted flow to account for Countries outside of US and Canada and the Default Territory assignment for international Opportunities</description>
@@ -477,8 +626,8 @@
         <name>Loop_over_the_filtered_Territory_Assignment</name>
         <label>Loop over the filtered Territory Assignment</label>
         <locationX>710</locationX>
-        <locationY>971</locationY>
-        <collectionReference>Filter_Territory_Assignemnt</collectionReference>
+        <locationY>1163</locationY>
+        <collectionReference>var_ListTerritoryAssignment</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
             <targetReference>Assignment_Territory_Assignment</targetReference>
@@ -509,8 +658,8 @@
     <recordLookups>
         <name>Get_Default_Owner_Rick_Magana</name>
         <label>Get Default Owner Rick Magana</label>
-        <locationX>1095</locationX>
-        <locationY>1955</locationY>
+        <locationX>1546</locationX>
+        <locationY>2147</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Get_Default_Territory_Assignment</targetReference>
@@ -530,8 +679,8 @@
     <recordLookups>
         <name>Get_Default_Territory_Assignment</name>
         <label>Get Default Territory Assignment</label>
-        <locationX>1095</locationX>
-        <locationY>2063</locationY>
+        <locationX>1546</locationX>
+        <locationY>2255</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Populate_Owner</targetReference>
@@ -549,10 +698,31 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>Get_Japan_Territory_Assignment</name>
+        <label>Get Japan Territory Assignment</label>
+        <locationX>1876</locationX>
+        <locationY>647</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Saudi_Arabia_Territory_Assignment_Found_0</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Japan</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Territory_Assignment__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Get_MSP_Registered_Territory_Assignment</name>
         <label>Get MSP Registered Territory Assignment</label>
         <locationX>578</locationX>
-        <locationY>1379</locationY>
+        <locationY>1571</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Populate_Owner_and_MSP_Registered_Territory_Assignment</targetReference>
@@ -570,9 +740,30 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>Get_Saudi_Arabia_Territory_Assignment</name>
+        <label>Get Saudi Arabia Territory Assignment</label>
+        <locationX>1436</locationX>
+        <locationY>647</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Saudi_Arabia_Territory_Assignment_Found</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Saudi Arabia</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Territory_Assignment__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Get_Territory_Assignment</name>
         <label>Get Territory Assignment</label>
-        <locationX>1095</locationX>
+        <locationX>1546</locationX>
         <locationY>431</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -586,11 +777,17 @@
         <name>Populate_AE_SA_ADR_and_Owner</name>
         <label>Populate AE, SA, ADR and Owner</label>
         <locationX>842</locationX>
-        <locationY>1379</locationY>
+        <locationY>1571</locationY>
         <inputAssignments>
             <field>AE_2__c</field>
             <value>
                 <elementReference>varTerritoryAssignment.AE__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CAM__c</field>
+            <value>
+                <elementReference>varTerritoryAssignment.CAM__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -616,8 +813,8 @@
     <recordUpdates>
         <name>Populate_Owner</name>
         <label>Populate Owner</label>
-        <locationX>1095</locationX>
-        <locationY>2171</locationY>
+        <locationX>1546</locationX>
+        <locationY>2363</locationY>
         <inputAssignments>
             <field>ADR__c</field>
             <value>
@@ -633,7 +830,7 @@
         <inputAssignments>
             <field>OwnerId</field>
             <value>
-                <elementReference>Get_Default_Owner_Rick_Magana.Id</elementReference>
+                <elementReference>Get_Default_Territory_Assignment.AE__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -654,7 +851,7 @@
         <name>Populate_Owner_and_MSP_Registered_Territory_Assignment</name>
         <label>Populate Owner and MSP Registered Territory Assignment</label>
         <locationX>578</locationX>
-        <locationY>1487</locationY>
+        <locationY>1679</locationY>
         <inputAssignments>
             <field>OwnerId</field>
             <value>
@@ -706,13 +903,173 @@
         </inputAssignments>
         <inputReference>$Record</inputReference>
     </recordUpdates>
+    <recordUpdates>
+        <name>Update_Child_Opportunities_for_Japan</name>
+        <label>Update Child Opportunities for Japan</label>
+        <locationX>1744</locationX>
+        <locationY>971</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Closed Won</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Closed Lost</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>AE_2__c</field>
+            <value>
+                <elementReference>$Record.AE_2__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CAM__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SA__c</field>
+            <value>
+                <elementReference>$Record.SA__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Territory_Assignment__c</field>
+            <value>
+                <elementReference>$Record.Territory_Assignment__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Child_Opportunities_for_Saudi_Arabia</name>
+        <label>Update Child Opportunities for Saudi Arabia</label>
+        <locationX>1304</locationX>
+        <locationY>971</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>AE_2__c</field>
+            <value>
+                <elementReference>$Record.AE_2__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CAM__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SA__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Territory_Assignment__c</field>
+            <value>
+                <elementReference>$Record.Territory_Assignment__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_OWNER_for_Japan</name>
+        <label>Update OWNER for Japan</label>
+        <locationX>1744</locationX>
+        <locationY>863</locationY>
+        <connector>
+            <targetReference>Update_Child_Opportunities_for_Japan</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AE_2__c</field>
+            <value>
+                <elementReference>Get_Japan_Territory_Assignment.AE__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CAM__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Japan_Territory_Assignment.AE__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SA__c</field>
+            <value>
+                <elementReference>Get_Japan_Territory_Assignment.SA__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Territory_Assignment__c</field>
+            <value>
+                <elementReference>Get_Japan_Territory_Assignment.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_OWNER_for_SAUDI_ARABIA</name>
+        <label>Update OWNER for SAUDI ARABIA</label>
+        <locationX>1304</locationX>
+        <locationY>863</locationY>
+        <connector>
+            <targetReference>Update_Child_Opportunities_for_Saudi_Arabia</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AE_2__c</field>
+            <value>
+                <elementReference>Get_Saudi_Arabia_Territory_Assignment.AE__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Saudi_Arabia_Territory_Assignment.AE__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Territory_Assignment__c</field>
+            <value>
+                <elementReference>Get_Saudi_Arabia_Territory_Assignment.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
     <start>
-        <locationX>512</locationX>
+        <locationX>738</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Is_the_Opportunity_related_to_a_Child_Account</targetReference>
         </connector>
-        <filterLogic>(1 OR 2 OR 5) AND 3 AND 4</filterLogic>
+        <filterLogic>(1 OR 2 OR 5 OR 8 OR 9) AND 3 AND 4 AND 6 AND 7</filterLogic>
         <filters>
             <field>Billing_Address__PostalCode__s</field>
             <operator>IsChanged</operator>
@@ -742,7 +1099,35 @@
             </value>
         </filters>
         <filters>
-            <field>AccountId</field>
+            <field>Billing_Address__StateCode__s</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Bypass_Territory_assignment__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Type</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Renewal</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Type</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Bypass_Territory_assignment__c</field>
             <operator>IsChanged</operator>
             <value>
                 <booleanValue>true</booleanValue>
@@ -752,12 +1137,28 @@
         <recordTriggerType>Update</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Draft</status>
+    <status>Obsolete</status>
     <triggerOrder>1400</triggerOrder>
     <variables>
-        <name>currentItem_Filter_Territory_Assignemnt_For_International_Territory</name>
+        <name>currentItem_Filter_MSP_Territory_Assignment</name>
         <dataType>SObject</dataType>
         <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Territory_Assignment__c</objectType>
+    </variables>
+    <variables>
+        <name>currentItem_Filter_Territory_Assignemnt</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Territory_Assignment__c</objectType>
+    </variables>
+    <variables>
+        <name>var_ListTerritoryAssignment</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>Territory_Assignment__c</objectType>

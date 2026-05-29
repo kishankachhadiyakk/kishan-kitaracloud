@@ -4,8 +4,8 @@
     <description>Integrates your Allbound Portal with Salesforce for bi-directional data syncing.</description>
     <label>Allbound</label>
     <oauthConfig>
-        <callbackUrl>https://api.allbound.com/v5/integrations/source-accounts/1394/callback</callbackUrl>
-        <consumerKey>3MVG9IIStAp1zxryLrg98Fo.nWFrt4sQkFnwKqVfjqTjBAcjL4hCJqMmGtx7h.BjJ9EyYY2xTTv8WvdpyupFo</consumerKey>
+        <callbackUrl>https://api.allbound.eu/v5/integrations/source-accounts/3394/callback</callbackUrl>
+        <consumerKey>3MVG96Vhuar0sPRohJdGNhFa4GyXSZp0vJNlUr5fhzgbwcxbn4XMBYz8dmIbtxS4iD.63NvOT4v8WE0GaC7kH</consumerKey>
         <isAdminApproved>false</isAdminApproved>
         <isClientCredentialEnabled>false</isClientCredentialEnabled>
         <isCodeCredentialEnabled>false</isCodeCredentialEnabled>

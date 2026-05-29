@@ -4,7 +4,7 @@
     <description>The number of wired devices in the building</description>
     <externalId>false</externalId>
     <inlineHelpText>The number of wired devices in the building</inlineHelpText>
-    <label>Wired ports per Floor</label>
+    <label>Number of Wired Ports per Floor</label>
     <precision>18</precision>
     <required>false</required>
     <scale>0</scale>

@@ -1,0 +1,3 @@
+<apex:page standardController="Opportunity" extensions="OpportunityExtController" action="{!onRecall}">
+<apex:pageMessages />
+</apex:page>

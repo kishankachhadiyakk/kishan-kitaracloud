@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Country_View</fullName>
+    <columns>NAME</columns>
+    <columns>Country__c</columns>
+    <columns>AE__c</columns>
+    <columns>SA__c</columns>
+    <columns>ADR__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>NAME</field>
+        <operation>contains</operation>
+        <value>countries</value>
+    </filters>
+    <label>Country View</label>
+</ListView>

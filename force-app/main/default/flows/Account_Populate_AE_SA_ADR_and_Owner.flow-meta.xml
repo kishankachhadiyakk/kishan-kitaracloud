@@ -1,11 +1,85 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Exception_Log</name>
+        <label>Exception Log</label>
+        <locationX>314</locationX>
+        <locationY>647</locationY>
+        <actionName>FlowExceptionLog</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>FlowAPIName</name>
+            <value>
+                <stringValue>Account_Populate_AE_SA_ADR_and_Owner</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>FlowFaultMessage</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>LogEntryMessage</name>
+            <value>
+                <stringValue>Account - Populate AE, SA, ADR and Owner</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>RecordID</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>FlowExceptionLog</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
     <apiVersion>60.0</apiVersion>
+    <assignments>
+        <name>Assign_Canada_territory</name>
+        <label>Assign Canada territory</label>
+        <locationX>6738</locationX>
+        <locationY>1079</locationY>
+        <assignmentItems>
+            <assignToReference>varTerritoryAssignment</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>loop_on_canada_territory</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>loop_on_canada_territory</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_MSP_Territory_Assignment</name>
+        <label>Assign MSP Territory Assignment</label>
+        <locationX>2646</locationX>
+        <locationY>863</locationY>
+        <assignmentItems>
+            <assignToReference>var_ListTerritoryAssignment</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Filter_MSP_Territory_Assignment</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varRecordCount</assignToReference>
+            <operator>AssignCount</operator>
+            <value>
+                <elementReference>Filter_MSP_Territory_Assignment</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Does_Territory_Assignment_Exist</targetReference>
+        </connector>
+    </assignments>
     <assignments>
         <name>Assign_Opportunity_Child_AE_SA_and_Owner</name>
         <label>Assign Opportunity Child AE, SA, and Owner</label>
-        <locationX>490</locationX>
-        <locationY>2219</locationY>
+        <locationX>1018</locationX>
+        <locationY>2411</locationY>
         <assignmentItems>
             <assignToReference>var_Opps_relatedto_childAccount.AE_2__c</assignToReference>
             <operator>Assign</operator>
@@ -48,8 +122,8 @@
     <assignments>
         <name>Assign_Opportunity_record_values</name>
         <label>Assign Opportunity record values</label>
-        <locationX>1315</locationX>
-        <locationY>3527</locationY>
+        <locationX>5572</locationX>
+        <locationY>3719</locationY>
         <assignmentItems>
             <assignToReference>varOpportunityRecord.OwnerId</assignToReference>
             <operator>Assign</operator>
@@ -92,8 +166,8 @@
     <assignments>
         <name>Assign_opportunity_record_values2</name>
         <label>Assign opportunity record values</label>
-        <locationX>1370</locationX>
-        <locationY>2027</locationY>
+        <locationX>2690</locationX>
+        <locationY>2219</locationY>
         <assignmentItems>
             <assignToReference>varOpportunityRecord.AE_2__c</assignToReference>
             <operator>Assign</operator>
@@ -136,8 +210,8 @@
     <assignments>
         <name>Assign_Opportunity_record_values_to_List</name>
         <label>Assign Opportunity record values to List</label>
-        <locationX>1315</locationX>
-        <locationY>3635</locationY>
+        <locationX>5572</locationX>
+        <locationY>3827</locationY>
         <assignmentItems>
             <assignToReference>varOpportunityRecordList</assignToReference>
             <operator>Add</operator>
@@ -152,8 +226,8 @@
     <assignments>
         <name>Assign_opportunity_record_values_to_list1</name>
         <label>Assign opportunity record values to list</label>
-        <locationX>1106</locationX>
-        <locationY>2135</locationY>
+        <locationX>2426</locationX>
+        <locationY>2327</locationY>
         <assignmentItems>
             <assignToReference>varOpportunityRecordList</assignToReference>
             <operator>Add</operator>
@@ -168,8 +242,8 @@
     <assignments>
         <name>Assign_opportunity_record_values_to_list2</name>
         <label>Assign opportunity record values to list</label>
-        <locationX>1370</locationX>
-        <locationY>2135</locationY>
+        <locationX>2690</locationX>
+        <locationY>2327</locationY>
         <assignmentItems>
             <assignToReference>varOpportunityRecordList</assignToReference>
             <operator>Add</operator>
@@ -184,8 +258,8 @@
     <assignments>
         <name>Assign_opportunity_records_values</name>
         <label>Assign opportunity records values</label>
-        <locationX>1106</locationX>
-        <locationY>2027</locationY>
+        <locationX>2426</locationX>
+        <locationY>2219</locationY>
         <assignmentItems>
             <assignToReference>varOpportunityRecord.OwnerId</assignToReference>
             <operator>Assign</operator>
@@ -212,10 +286,26 @@
         </connector>
     </assignments>
     <assignments>
+        <name>Assign_Value_for_canada</name>
+        <label>Assign Value for canada</label>
+        <locationX>7046</locationX>
+        <locationY>755</locationY>
+        <assignmentItems>
+            <assignToReference>varRecordCount</assignToReference>
+            <operator>AssignCount</operator>
+            <value>
+                <elementReference>Filter_on_Canada_territory_Assignment</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Canada_Territory_are_exist</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Assignment_Child_AE_SA_and_Owner_into_List</name>
         <label>Assignment Child AE, SA and Owner into List</label>
-        <locationX>490</locationX>
-        <locationY>2327</locationY>
+        <locationX>1018</locationX>
+        <locationY>2519</locationY>
         <assignmentItems>
             <assignToReference>var_Opps_relatedto_childAccountList</assignToReference>
             <operator>Add</operator>
@@ -230,11 +320,18 @@
     <assignments>
         <name>Assignment_Filter_Record_Count</name>
         <label>Assignment Filter Record Count</label>
-        <locationX>996</locationX>
-        <locationY>755</locationY>
+        <locationX>2910</locationX>
+        <locationY>863</locationY>
         <assignmentItems>
             <assignToReference>varRecordCount</assignToReference>
             <operator>AssignCount</operator>
+            <value>
+                <elementReference>Filter_Territory_Assignemnt</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>var_ListTerritoryAssignment</assignToReference>
+            <operator>Add</operator>
             <value>
                 <elementReference>Filter_Territory_Assignemnt</elementReference>
             </value>
@@ -244,10 +341,33 @@
         </connector>
     </assignments>
     <assignments>
+        <name>Assignment_Filter_Record_Count_International</name>
+        <label>Assignment Filter Record Count International</label>
+        <locationX>8190</locationX>
+        <locationY>755</locationY>
+        <assignmentItems>
+            <assignToReference>varRecordCount</assignToReference>
+            <operator>AssignCount</operator>
+            <value>
+                <elementReference>Filter_Territory_Assignemnt_International</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>var_ListTerritoryAssignment</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Filter_Territory_Assignemnt_International</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Does_Territory_Assignment_Exist_0</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Assignment_Territory_Assignment</name>
         <label>Assignment Territory Assignment</label>
-        <locationX>798</locationX>
-        <locationY>1079</locationY>
+        <locationX>1722</locationX>
+        <locationY>1271</locationY>
         <assignmentItems>
             <assignToReference>varTerritoryAssignment</assignToReference>
             <operator>Assign</operator>
@@ -260,10 +380,26 @@
         </connector>
     </assignments>
     <assignments>
+        <name>Assignment_Territory_Assignment_0</name>
+        <label>Assignment Territory Assignment</label>
+        <locationX>7882</locationX>
+        <locationY>1079</locationY>
+        <assignmentItems>
+            <assignToReference>varTerritoryAssignment</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_over_the_filtered_Territory_Assignment_International</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_over_the_filtered_Territory_Assignment_International</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Store_Child_Accounts_into_a_List</name>
         <label>Store Child Accounts into a List</label>
-        <locationX>490</locationX>
-        <locationY>1811</locationY>
+        <locationX>1018</locationX>
+        <locationY>2003</locationY>
         <assignmentItems>
             <assignToReference>var_ChildAccountIdList</assignToReference>
             <operator>Add</operator>
@@ -276,15 +412,64 @@
         </connector>
     </assignments>
     <collectionProcessors>
+        <name>Filter_MSP_Territory_Assignment</name>
+        <elementSubtype>FilterCollectionProcessor</elementSubtype>
+        <label>Filter MSP Territory Assignment</label>
+        <locationX>2646</locationX>
+        <locationY>755</locationY>
+        <assignNextValueToReference>currentItem_Filter_MSP_Territory_Assignment</assignNextValueToReference>
+        <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
+        <collectionReference>Get_Territory_Assignment</collectionReference>
+        <conditionLogic>and</conditionLogic>
+        <conditions>
+            <leftValueReference>currentItem_Filter_MSP_Territory_Assignment.Type__c</leftValueReference>
+            <operator>Contains</operator>
+            <rightValue>
+                <stringValue>MSP Account</stringValue>
+            </rightValue>
+        </conditions>
+        <connector>
+            <targetReference>Assign_MSP_Territory_Assignment</targetReference>
+        </connector>
+    </collectionProcessors>
+    <collectionProcessors>
+        <name>Filter_on_Canada_territory_Assignment</name>
+        <elementSubtype>FilterCollectionProcessor</elementSubtype>
+        <label>Filter on Canada territory Assignment</label>
+        <locationX>7046</locationX>
+        <locationY>647</locationY>
+        <assignNextValueToReference>currentItem_Filter_on_Canada_territory_Assignment</assignNextValueToReference>
+        <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
+        <collectionReference>Get_Territory_Assignment</collectionReference>
+        <conditionLogic>and</conditionLogic>
+        <conditions>
+            <leftValueReference>currentItem_Filter_on_Canada_territory_Assignment.Country__c</leftValueReference>
+            <operator>Contains</operator>
+            <rightValue>
+                <elementReference>$Record.BillingCountry</elementReference>
+            </rightValue>
+        </conditions>
+        <conditions>
+            <leftValueReference>currentItem_Filter_on_Canada_territory_Assignment.State_Province__c</leftValueReference>
+            <operator>Contains</operator>
+            <rightValue>
+                <elementReference>$Record.BillingState</elementReference>
+            </rightValue>
+        </conditions>
+        <connector>
+            <targetReference>Assign_Value_for_canada</targetReference>
+        </connector>
+    </collectionProcessors>
+    <collectionProcessors>
         <name>Filter_Territory_Assignemnt</name>
         <elementSubtype>FilterCollectionProcessor</elementSubtype>
         <label>Filter Territory Assignemnt</label>
-        <locationX>996</locationX>
-        <locationY>647</locationY>
+        <locationX>2910</locationX>
+        <locationY>755</locationY>
         <assignNextValueToReference>currentItem_Filter_Territory_Assignemnt</assignNextValueToReference>
         <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
         <collectionReference>Get_Territory_Assignment</collectionReference>
-        <conditionLogic>1 AND 2 AND 3 AND( 4 OR  5 )</conditionLogic>
+        <conditionLogic>and</conditionLogic>
         <conditions>
             <leftValueReference>currentItem_Filter_Territory_Assignemnt.Country__c</leftValueReference>
             <operator>Contains</operator>
@@ -307,28 +492,71 @@
             </rightValue>
         </conditions>
         <conditions>
-            <leftValueReference>currentItem_Filter_Territory_Assignemnt.Company_First_Letter__c</leftValueReference>
-            <operator>Contains</operator>
+            <leftValueReference>currentItem_Filter_Territory_Assignemnt.Type__c</leftValueReference>
+            <operator>IsNull</operator>
             <rightValue>
-                <elementReference>varCompanyFirstLetter</elementReference>
+                <booleanValue>true</booleanValue>
             </rightValue>
         </conditions>
         <conditions>
-            <leftValueReference>currentItem_Filter_Territory_Assignemnt.Company_First_Letter__c</leftValueReference>
-            <operator>EqualTo</operator>
+            <leftValueReference>currentItem_Filter_Territory_Assignemnt.Industries__c</leftValueReference>
+            <operator>Contains</operator>
             <rightValue>
-                <elementReference>varCompanyFirstLetter</elementReference>
+                <elementReference>AccountIndustry</elementReference>
             </rightValue>
         </conditions>
         <connector>
             <targetReference>Assignment_Filter_Record_Count</targetReference>
         </connector>
     </collectionProcessors>
+    <collectionProcessors>
+        <name>Filter_Territory_Assignemnt_International</name>
+        <elementSubtype>FilterCollectionProcessor</elementSubtype>
+        <label>Filter Territory Assignemnt International</label>
+        <locationX>8190</locationX>
+        <locationY>647</locationY>
+        <assignNextValueToReference>currentItem_Filter_Territory_Assignemnt</assignNextValueToReference>
+        <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
+        <collectionReference>Get_Territory_Assignment</collectionReference>
+        <conditionLogic>and</conditionLogic>
+        <conditions>
+            <leftValueReference>currentItem_Filter_Territory_Assignemnt.Country__c</leftValueReference>
+            <operator>Contains</operator>
+            <rightValue>
+                <elementReference>$Record.BillingCountry</elementReference>
+            </rightValue>
+        </conditions>
+        <connector>
+            <targetReference>Assignment_Filter_Record_Count_International</targetReference>
+        </connector>
+    </collectionProcessors>
+    <decisions>
+        <name>Check_Canada_Territory_are_exist</name>
+        <label>Check Canada Territory are exist?</label>
+        <locationX>7046</locationX>
+        <locationY>863</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>yes_exist</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>varRecordCount</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>loop_on_canada_territory</targetReference>
+            </connector>
+            <label>yes exist</label>
+        </rules>
+    </decisions>
     <decisions>
         <name>Child_Accounts_are_present_or_not_related_to_Parent_Account</name>
         <label>Child Accounts are present or not related to Parent Account</label>
-        <locationX>710</locationX>
-        <locationY>1487</locationY>
+        <locationX>1634</locationX>
+        <locationY>1679</locationY>
         <defaultConnector>
             <targetReference>Get_All_opportunities_related_to_Parent_Account</targetReference>
         </defaultConnector>
@@ -352,10 +580,10 @@
     <decisions>
         <name>Does_Territory_Assignment_Exist</name>
         <label>Does Territory Assignment Exist</label>
-        <locationX>996</locationX>
-        <locationY>863</locationY>
+        <locationX>2778</locationX>
+        <locationY>1055</locationY>
         <defaultConnector>
-            <targetReference>Get_Default_Owner_Rick_Magana</targetReference>
+            <targetReference>Get_Default_Owner_Dhrumit_Thakkar</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Default Territory Assignment</defaultConnectorLabel>
         <rules>
@@ -375,9 +603,34 @@
         </rules>
     </decisions>
     <decisions>
+        <name>Does_Territory_Assignment_Exist_0</name>
+        <label>Does Territory Assignment Exist</label>
+        <locationX>8190</locationX>
+        <locationY>863</locationY>
+        <defaultConnector>
+            <targetReference>Get_Default_Owner_Dhrumit_Thakkar</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Territory Assignment</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Territory_Assignment_Exist_0</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>varRecordCount</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Loop_over_the_filtered_Territory_Assignment_International</targetReference>
+            </connector>
+            <label>Yes Territory Assignment Exist</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Is_Child_Account</name>
         <label>Is Child Account?</label>
-        <locationX>638</locationX>
+        <locationX>2767</locationX>
         <locationY>323</locationY>
         <defaultConnector>
             <targetReference>Get_Territory_Assignment</targetReference>
@@ -400,10 +653,35 @@
         </rules>
     </decisions>
     <decisions>
+        <name>is_MSP_Account</name>
+        <label>is MSP Account?</label>
+        <locationX>2778</locationX>
+        <locationY>647</locationY>
+        <defaultConnector>
+            <targetReference>Filter_Territory_Assignemnt</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_MSP_Account</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>MSP Account</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Filter_MSP_Territory_Assignment</targetReference>
+            </connector>
+            <label>Yes MSP Account</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Is_Opportunity_RecordType_MSP</name>
         <label>Is Opportunity RecordType MSP?</label>
-        <locationX>1238</locationX>
-        <locationY>1919</locationY>
+        <locationX>2558</locationX>
+        <locationY>2111</locationY>
         <defaultConnector>
             <targetReference>Assign_opportunity_record_values2</targetReference>
         </defaultConnector>
@@ -427,10 +705,10 @@
     <decisions>
         <name>Is_the_Account_located_in_an_International_Territory</name>
         <label>Is the Account located in an International Territory?</label>
-        <locationX>1227</locationX>
+        <locationX>5484</locationX>
         <locationY>539</locationY>
         <defaultConnector>
-            <targetReference>Get_Default_Owner_Rick_Magana</targetReference>
+            <targetReference>Filter_Territory_Assignemnt_International</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Yes</defaultConnectorLabel>
         <rules>
@@ -443,6 +721,44 @@
                     <stringValue>United States</stringValue>
                 </rightValue>
             </conditions>
+            <connector>
+                <targetReference>is_MSP_Account</targetReference>
+            </connector>
+            <label>No</label>
+        </rules>
+        <rules>
+            <name>Saudi_Arabia</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.BillingCountry</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Saudi Arabia</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Saudi_Arabia_Territory_Assignment</targetReference>
+            </connector>
+            <label>Saudi Arabia</label>
+        </rules>
+        <rules>
+            <name>Japan</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.BillingCountry</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Japan</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Japan_Territory_Assignment</targetReference>
+            </connector>
+            <label>Japan</label>
+        </rules>
+        <rules>
+            <name>Canada</name>
+            <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>$Record.BillingCountry</leftValueReference>
                 <operator>EqualTo</operator>
@@ -451,13 +767,89 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Filter_Territory_Assignemnt</targetReference>
+                <targetReference>Filter_on_Canada_territory_Assignment</targetReference>
             </connector>
-            <label>No</label>
+            <label>Canada</label>
         </rules>
     </decisions>
-    <description>Adjusted to ensure international Accounts are assigned to the Default Territory</description>
+    <decisions>
+        <name>Japan_Territory_Assignment_Found</name>
+        <label>Japan Territory Assignment Found?</label>
+        <locationX>5726</locationX>
+        <locationY>755</locationY>
+        <defaultConnector>
+            <targetReference>Get_Default_Owner_Dhrumit_Thakkar</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Japan_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Japan_Territory_Assignment</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Owner_for_Japan</targetReference>
+            </connector>
+            <label>Yes Japan Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Saudi_Arabia_Territory_Assignment_Found</name>
+        <label>Saudi Arabia Territory Assignment Found?</label>
+        <locationX>4494</locationX>
+        <locationY>755</locationY>
+        <defaultConnector>
+            <targetReference>Get_Default_Owner_Dhrumit_Thakkar</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Saudi_Arabia_Territory_Assignment</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_OWNER_for_SAUDI_ARABIA</targetReference>
+            </connector>
+            <label>Yes found</label>
+        </rules>
+    </decisions>
+    <description>This flow now accounts for all logic that was previously in the Opportunity - Populate AE, ADR and Owner
+ flow. This will reduce the need to use the BIlling Address field when territory assignments are made. 
+
+The flow also accounts for child, international, default, and MSP records.</description>
     <environments>Default</environments>
+    <formulas>
+        <name>AccountIndustry</name>
+        <dataType>String</dataType>
+        <expression>IF(
+  AND(
+    OR(
+      TEXT({!$Record.Industry}) = &quot;Government&quot;,
+      TEXT({!$Record.Industry}) = &quot;Healthcare, Pharma, Biotech&quot;,
+      TEXT({!$Record.Industry}) = &quot;Education&quot;
+    ),
+    OR(
+      {!$Record.BillingState} = &quot;NJ&quot;,
+      {!$Record.BillingState} = &quot;PA&quot;,
+      {!$Record.BillingState} = &quot;DE&quot;,
+      {!$Record.BillingState} = &quot;DC&quot;,
+      {!$Record.BillingState} = &quot;MD&quot;,
+      {!$Record.BillingState} = &quot;NY&quot;
+    )
+  ),
+  TEXT({!$Record.Industry}),
+  &quot;Null&quot;
+)</expression>
+    </formulas>
     <formulas>
         <name>varCompanyFirstLetter</name>
         <dataType>String</dataType>
@@ -478,8 +870,8 @@
     <loops>
         <name>Iterate_over_all_opportunities</name>
         <label>Iterate over all opportunities</label>
-        <locationX>1227</locationX>
-        <locationY>3419</locationY>
+        <locationX>5484</locationX>
+        <locationY>3611</locationY>
         <collectionReference>Get_All_Opportunities_related_to_the_Account</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -492,8 +884,8 @@
     <loops>
         <name>Iterate_Over_All_Opportunities_of_Parent_Acc</name>
         <label>Iterate Over All Opportunities of Parent Acc</label>
-        <locationX>1018</locationX>
-        <locationY>1811</locationY>
+        <locationX>2338</locationX>
+        <locationY>2003</locationY>
         <collectionReference>Get_All_opportunities_related_to_Parent_Account</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -506,8 +898,8 @@
     <loops>
         <name>Iterate_through_Child_Accounts</name>
         <label>Iterate through Child Accounts</label>
-        <locationX>402</locationX>
-        <locationY>1703</locationY>
+        <locationX>930</locationX>
+        <locationY>1895</locationY>
         <collectionReference>Get_all_Child_Accounts_related_to_Parent_Account</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -520,8 +912,8 @@
     <loops>
         <name>Iterate_through_Opportunities</name>
         <label>Iterate through Opportunities</label>
-        <locationX>402</locationX>
-        <locationY>2111</locationY>
+        <locationX>930</locationX>
+        <locationY>2303</locationY>
         <collectionReference>Get_Opportunities_related_to_Child_Accounts</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -532,17 +924,45 @@
         </noMoreValuesConnector>
     </loops>
     <loops>
+        <name>loop_on_canada_territory</name>
+        <label>loop on canada territory</label>
+        <locationX>6650</locationX>
+        <locationY>971</locationY>
+        <collectionReference>Filter_on_Canada_territory_Assignment</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Assign_Canada_territory</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Update_Owner_for_Canada</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
         <name>Loop_over_the_filtered_Territory_Assignment</name>
         <label>Loop over the filtered Territory Assignment</label>
-        <locationX>710</locationX>
-        <locationY>971</locationY>
-        <collectionReference>Filter_Territory_Assignemnt</collectionReference>
+        <locationX>1634</locationX>
+        <locationY>1163</locationY>
+        <collectionReference>var_ListTerritoryAssignment</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
             <targetReference>Assignment_Territory_Assignment</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
             <targetReference>Populate_AE_SA_ADR_and_Owner</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>Loop_over_the_filtered_Territory_Assignment_International</name>
+        <label>Loop over the filtered Territory Assignment International</label>
+        <locationX>7794</locationX>
+        <locationY>971</locationY>
+        <collectionReference>var_ListTerritoryAssignment</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Assignment_Territory_Assignment_0</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Populate_AE_SA_ADR_and_Owner_0</targetReference>
         </noMoreValuesConnector>
     </loops>
     <processMetadataValues>
@@ -567,12 +987,16 @@
     <recordLookups>
         <name>Get_all_Child_Accounts_related_to_Parent_Account</name>
         <label>Get all Child Accounts related to Parent Account</label>
-        <locationX>710</locationX>
-        <locationY>1379</locationY>
+        <locationX>1634</locationX>
+        <locationY>1571</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Child_Accounts_are_present_or_not_related_to_Parent_Account</targetReference>
         </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>ParentId</field>
@@ -588,12 +1012,16 @@
     <recordLookups>
         <name>Get_All_opportunities_related_to_Parent_Account</name>
         <label>Get All opportunities related to Parent Account</label>
-        <locationX>1018</locationX>
-        <locationY>1595</locationY>
+        <locationX>2338</locationX>
+        <locationY>1787</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Get_MSP_Registered_Territory_Assignment</targetReference>
         </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>AccountId</field>
@@ -623,12 +1051,16 @@
     <recordLookups>
         <name>Get_All_Opportunities_related_to_the_Account</name>
         <label>Get All Opportunities related to the Account</label>
-        <locationX>1227</locationX>
-        <locationY>3311</locationY>
+        <locationX>5484</locationX>
+        <locationY>3503</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Iterate_over_all_opportunities</targetReference>
         </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>AccountId</field>
@@ -656,20 +1088,24 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>Get_Default_Owner_Rick_Magana</name>
-        <label>Get Default Owner Rick Magana</label>
-        <locationX>1227</locationX>
-        <locationY>2987</locationY>
+        <name>Get_Default_Owner_Dhrumit_Thakkar</name>
+        <label>Get Default Owner Dhrumit Thakkar</label>
+        <locationX>5484</locationX>
+        <locationY>3179</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Get_Default_Territory_Assignment</targetReference>
         </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Name</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue>Rick Magana</stringValue>
+                <stringValue>Dhrumit Thakkar</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -679,12 +1115,16 @@
     <recordLookups>
         <name>Get_Default_Territory_Assignment</name>
         <label>Get Default Territory Assignment</label>
-        <locationX>1227</locationX>
-        <locationY>3095</locationY>
+        <locationX>5484</locationX>
+        <locationY>3287</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Populate_Owner</targetReference>
         </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Name</field>
@@ -698,14 +1138,43 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>Get_Japan_Territory_Assignment</name>
+        <label>Get Japan Territory Assignment</label>
+        <locationX>5726</locationX>
+        <locationY>647</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Japan_Territory_Assignment_Found</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Japan</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Territory_Assignment__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Get_MSP_Registered_Territory_Assignment</name>
         <label>Get MSP Registered Territory Assignment</label>
-        <locationX>1018</locationX>
-        <locationY>1703</locationY>
+        <locationX>2338</locationX>
+        <locationY>1895</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Iterate_Over_All_Opportunities_of_Parent_Acc</targetReference>
         </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Name</field>
@@ -721,12 +1190,16 @@
     <recordLookups>
         <name>Get_Opportunities_related_to_Child_Accounts</name>
         <label>Get Opportunities related to Child Accounts</label>
-        <locationX>402</locationX>
-        <locationY>2003</locationY>
+        <locationX>930</locationX>
+        <locationY>2195</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Iterate_through_Opportunities</targetReference>
         </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>AccountId</field>
@@ -754,14 +1227,43 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>Get_Saudi_Arabia_Territory_Assignment</name>
+        <label>Get Saudi Arabia Territory Assignment</label>
+        <locationX>4494</locationX>
+        <locationY>647</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Saudi_Arabia_Territory_Assignment_Found</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Saudi Arabia</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Territory_Assignment__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Get_Territory_Assignment</name>
         <label>Get Territory Assignment</label>
-        <locationX>1227</locationX>
+        <locationX>5484</locationX>
         <locationY>431</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Is_the_Account_located_in_an_International_Territory</targetReference>
         </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>Territory_Assignment__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
@@ -769,11 +1271,15 @@
     <recordUpdates>
         <name>Populate_AE_SA_ADR_and_Owner</name>
         <label>Populate AE, SA, ADR and Owner</label>
-        <locationX>710</locationX>
-        <locationY>1271</locationY>
+        <locationX>1634</locationX>
+        <locationY>1463</locationY>
         <connector>
             <targetReference>Get_all_Child_Accounts_related_to_Parent_Account</targetReference>
         </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
         <inputAssignments>
             <field>ADR__c</field>
             <value>
@@ -807,13 +1313,55 @@
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <recordUpdates>
+        <name>Populate_AE_SA_ADR_and_Owner_0</name>
+        <label>Populate AE, SA, ADR and Owner</label>
+        <locationX>7794</locationX>
+        <locationY>1271</locationY>
+        <connector>
+            <targetReference>Update_Child_Opportunities_for_International</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>ADR__c</field>
+            <value>
+                <elementReference>varTerritoryAssignment.ADR__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>AE_2__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>varTerritoryAssignment.AE__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SA__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Territory_Assignment__c</field>
+            <value>
+                <elementReference>varTerritoryAssignment.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
         <name>Populate_Owner</name>
         <label>Populate Owner</label>
-        <locationX>1227</locationX>
-        <locationY>3203</locationY>
+        <locationX>5484</locationX>
+        <locationY>3395</locationY>
         <connector>
             <targetReference>Get_All_Opportunities_related_to_the_Account</targetReference>
         </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
         <inputAssignments>
             <field>ADR__c</field>
             <value>
@@ -829,7 +1377,7 @@
         <inputAssignments>
             <field>OwnerId</field>
             <value>
-                <elementReference>Get_Default_Owner_Rick_Magana.Id</elementReference>
+                <elementReference>Get_Default_Owner_Dhrumit_Thakkar.Id</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -849,8 +1397,12 @@
     <recordUpdates>
         <name>Populate_Owner_and_MSP_Registered_Territory_Assignment_on_opportunities</name>
         <label>Populate Owner and MSP Registered Territory Assignment on opportunities</label>
-        <locationX>1018</locationX>
-        <locationY>2411</locationY>
+        <locationX>2338</locationX>
+        <locationY>2603</locationY>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
         <inputReference>varOpportunityRecordList</inputReference>
     </recordUpdates>
     <recordUpdates>
@@ -861,6 +1413,10 @@
         <connector>
             <targetReference>Update_related_Opportunities</targetReference>
         </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
         <inputAssignments>
             <field>ADR__c</field>
             <value>
@@ -896,11 +1452,15 @@
     <recordUpdates>
         <name>Update_Child_AE_SA_ADR_and_Owner1</name>
         <label>Update Child AE, SA, ADR and Owner</label>
-        <locationX>402</locationX>
-        <locationY>1595</locationY>
+        <locationX>930</locationX>
+        <locationY>1787</locationY>
         <connector>
             <targetReference>Iterate_through_Child_Accounts</targetReference>
         </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>ParentId</field>
@@ -944,22 +1504,363 @@
     <recordUpdates>
         <name>Update_Child_AE_SA_ADR_and_Owner2</name>
         <label>Update Child AE, SA, ADR and Owner</label>
-        <locationX>402</locationX>
-        <locationY>2519</locationY>
+        <locationX>930</locationX>
+        <locationY>2711</locationY>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
         <inputReference>var_Opps_relatedto_childAccountList</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Child_Opportunities_for_International</name>
+        <label>Update Child Opportunities for International</label>
+        <locationX>7794</locationX>
+        <locationY>1379</locationY>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Closed Won</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Closed Lost</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>AE_2__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CAM__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SA__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Territory_Assignment__c</field>
+            <value>
+                <elementReference>$Record.Territory_Assignment__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Child_Opportunities_for_Japan</name>
+        <label>Update Child Opportunities for Japan</label>
+        <locationX>5330</locationX>
+        <locationY>971</locationY>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Closed Won</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Closed Lost</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>AE_2__c</field>
+            <value>
+                <elementReference>$Record.AE_2__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CAM__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SA__c</field>
+            <value>
+                <elementReference>$Record.SA__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Territory_Assignment__c</field>
+            <value>
+                <elementReference>$Record.Territory_Assignment__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Child_Opportunities_for_Japan_0</name>
+        <label>Update Child Opportunities for Japan</label>
+        <locationX>6650</locationX>
+        <locationY>1379</locationY>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Closed Won</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Closed Lost</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Territory_Assignment__c</field>
+            <value>
+                <elementReference>$Record.Territory_Assignment__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Child_Opportunities_for_Saudi_Arabia</name>
+        <label>Update Child Opportunities for Saudi Arabia</label>
+        <locationX>4098</locationX>
+        <locationY>971</locationY>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Closed Won</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Closed Lost</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>AE_2__c</field>
+            <value>
+                <elementReference>$Record.AE_2__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CAM__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SA__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Territory_Assignment__c</field>
+            <value>
+                <elementReference>$Record.Territory_Assignment__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
     </recordUpdates>
     <recordUpdates>
         <name>Update_Owner_AE_SA_and_Territory_Assignment_on_Opportunity</name>
         <label>Update Owner, AE, SA and Territory Assignment on Opportunity</label>
-        <locationX>1227</locationX>
-        <locationY>3827</locationY>
+        <locationX>5484</locationX>
+        <locationY>4019</locationY>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
         <inputReference>varOpportunityRecordList</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Owner_for_Canada</name>
+        <label>Update Owner for Canada</label>
+        <locationX>6650</locationX>
+        <locationY>1271</locationY>
+        <connector>
+            <targetReference>Update_Child_Opportunities_for_Japan_0</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>ADR__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>AE_2__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>varTerritoryAssignment.AE__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SA__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Territory_Assignment__c</field>
+            <value>
+                <elementReference>varTerritoryAssignment.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Owner_for_Japan</name>
+        <label>Update Owner for Japan</label>
+        <locationX>5330</locationX>
+        <locationY>863</locationY>
+        <connector>
+            <targetReference>Update_Child_Opportunities_for_Japan</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>ADR__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>AE_2__c</field>
+            <value>
+                <elementReference>Get_Japan_Territory_Assignment.AE__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Japan_Territory_Assignment.AE__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SA__c</field>
+            <value>
+                <elementReference>Get_Japan_Territory_Assignment.SA__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Territory_Assignment__c</field>
+            <value>
+                <elementReference>Get_Japan_Territory_Assignment.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_OWNER_for_SAUDI_ARABIA</name>
+        <label>Update OWNER for SAUDI ARABIA</label>
+        <locationX>4098</locationX>
+        <locationY>863</locationY>
+        <connector>
+            <targetReference>Update_Child_Opportunities_for_Saudi_Arabia</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>ADR__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>AE_2__c</field>
+            <value>
+                <elementReference>Get_Saudi_Arabia_Territory_Assignment.AE__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Saudi_Arabia_Territory_Assignment.AE__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SA__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Territory_Assignment__c</field>
+            <value>
+                <elementReference>Get_Saudi_Arabia_Territory_Assignment.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
     </recordUpdates>
     <recordUpdates>
         <name>Update_related_Opportunities</name>
         <label>Update related Opportunities</label>
         <locationX>50</locationX>
         <locationY>539</locationY>
+        <faultConnector>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>AccountId</field>
@@ -995,17 +1896,46 @@
         <object>Opportunity</object>
     </recordUpdates>
     <start>
-        <locationX>512</locationX>
+        <locationX>2641</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Is_Child_Account</targetReference>
         </connector>
-        <filterFormula>ISNEW()  || ( ISCHANGED({!$Record.BillingPostalCode}) || ISCHANGED({!$Record.BillingCountry}) ||  ISCHANGED({!$Record.ParentId}))</filterFormula>
+        <filterFormula>OR( 
+    AND(ISNEW(), NOT({!$Record.Bypass_Territory_assignment__c})), 
+    AND(NOT({!$Record.Bypass_Territory_assignment__c}), 
+                NOT({!$Record.Bypass_Flow__c}),
+        OR(	
+            ISCHANGED({!$Record.BillingPostalCode}), 
+            ISCHANGED({!$Record.BillingCountry}),  
+            ISCHANGED({!$Record.ParentId}), 
+            ISCHANGED({!$Record.Type}),
+            ISCHANGED({!$Record.Bypass_Territory_assignment__c})
+        )
+    )
+)</filterFormula>
         <object>Account</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
+    <triggerOrder>1</triggerOrder>
+    <variables>
+        <name>currentItem_Filter_MSP_Territory_Assignment</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Territory_Assignment__c</objectType>
+    </variables>
+    <variables>
+        <name>currentItem_Filter_on_Canada_territory_Assignment</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Territory_Assignment__c</objectType>
+    </variables>
     <variables>
         <name>currentItem_Filter_Territory_Assignemnt</name>
         <dataType>SObject</dataType>
@@ -1038,6 +1968,14 @@
         <objectType>Account</objectType>
     </variables>
     <variables>
+        <name>var_ListTerritoryAssignment</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Territory_Assignment__c</objectType>
+    </variables>
+    <variables>
         <name>var_Opps_relatedto_childAccount</name>
         <dataType>SObject</dataType>
         <isCollection>false</isCollection>
@@ -1052,6 +1990,14 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>Opportunity</objectType>
+    </variables>
+    <variables>
+        <name>var_TerritoryAssignment</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Territory_Assignment__c</objectType>
     </variables>
     <variables>
         <name>varOpportunityRecord</name>

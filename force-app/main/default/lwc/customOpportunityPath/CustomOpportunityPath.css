@@ -1,0 +1,92 @@
+.complete.slds-path__stage {
+    background-color: #28a745 !important;
+    color: white !important;
+}
+
+.slds-is-complete .complete.slds-path__stage {
+    background-color: #28a745 !important;
+}
+
+.complete.slds-path__stage .checkmark {
+    --slds-c-icon-color-foreground: white !important;
+    --slds-c-icon-color-foreground-default: white !important;
+}
+
+
+.slds-icon-utility-check.slds-icon_container {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slds-is-current {
+    background-color: #004080 !important;
+    color: white;
+}
+
+.slds-is-current .slds-path__stage {
+    background-color: #004080 !important;
+    color: white !important;
+}
+
+.slds-is-current .checkmark {
+    --slds-c-icon-color-foreground: white !important;
+    --slds-c-icon-color-foreground-default: white !important;
+}
+
+.slds-is-complete {
+    background-color: #c8e6c9;
+}
+
+.slds-is-incomplete {
+    background-color: #f3f3f3;
+    color: #0176d3;
+}
+
+.slds-is-incomplete .slds-path__stage {
+    background-color: #e5e5e5;
+}
+
+.slds-is-incomplete .checkmark {
+    --slds-c-icon-color-foreground: #c4c4c4 !important;
+    --slds-c-icon-color-foreground-default: #c4c4c4 !important;
+}
+
+.slds-path__link:hover {
+    text-decoration: none;
+}
+
+.slds-path__link:focus {
+    outline: 0;
+    box-shadow: 0 0 3px #0176d3, 0 0 0 1px #0176d3;
+}
+
+.custom-path {
+    background-color: white;
+}
+
+.slds-path__stage {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background-color: #e5e5e5;
+}
+
+.slds-path__item:hover::after {
+    content: attr(data-stage);
+    position: absolute;
+    background: #333;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 1000;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}

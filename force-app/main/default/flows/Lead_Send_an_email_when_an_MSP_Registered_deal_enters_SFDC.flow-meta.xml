@@ -1,18 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
+        <name>FlowExceptionlog</name>
+        <label>FlowExceptionlog</label>
+        <locationX>440</locationX>
+        <locationY>492</locationY>
+        <actionName>FlowExceptionLog</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>FlowAPIName</name>
+            <value>
+                <stringValue>Lead_Send_an_email_when_an_MSP_Registered_deal_enters_SFDC</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>FlowFaultMessage</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>LogEntryMessage</name>
+            <value>
+                <stringValue>Error in Sending Email to owner on MSP or Partner Lead Source</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>RecordID</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>FlowExceptionLog</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <actionCalls>
         <description>Send email for those deals coming from Allbound that are MSP Registered</description>
         <name>Send_Email_for_Allbound_MSP_Registered</name>
         <label>Send Email for Allbound MSP Registered</label>
         <locationX>176</locationX>
-        <locationY>323</locationY>
+        <locationY>384</locationY>
         <actionName>emailSimple</actionName>
         <actionType>emailSimple</actionType>
+        <faultConnector>
+            <targetReference>FlowExceptionlog</targetReference>
+        </faultConnector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>emailAddresses</name>
             <value>
-                <stringValue>{!recordowner}, rick@nilesecure.com</stringValue>
+                <elementReference>recordowner</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>ccRecipientAddressList</name>
+            <value>
+                <stringValue>joanna@nilesecure.com, dhrumit@nilesecure.com</stringValue>
             </value>
         </inputParameters>
         <inputParameters>
@@ -24,7 +68,7 @@
         <inputParameters>
             <name>senderAddress</name>
             <value>
-                <stringValue>rick@nilesecure.com</stringValue>
+                <stringValue>dhrumit@nilesecure.com</stringValue>
             </value>
         </inputParameters>
         <inputParameters>
@@ -40,10 +84,41 @@
             </value>
         </inputParameters>
         <nameSegment>emailSimple</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <apiVersion>60.0</apiVersion>
-    <description>Once a deal is entered in Allbound and then syncs to SFDC, send an email to the owner.</description>
+    <decisions>
+        <name>Lead_Source_partner_or_MSP</name>
+        <label>Lead Source partner or MSP</label>
+        <locationX>440</locationX>
+        <locationY>276</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Partner_Or_MSP_Registered</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.LeadSource</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Partner Registered</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.LeadSource</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>MSP Registered</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_Email_for_Allbound_MSP_Registered</targetReference>
+            </connector>
+            <label>Partner Or MSP Registered</label>
+        </rules>
+    </decisions>
+    <description>Once a deal is entered in Allbound and then syncs to SFDC, send an email to the owner.
+
+08.30.24 Rick added Zoe Gum to the email distro list.</description>
     <environments>Default</environments>
     <formulas>
         <name>recordowner</name>
@@ -74,10 +149,7 @@
     <start>
         <locationX>50</locationX>
         <locationY>0</locationY>
-        <connector>
-            <targetReference>Send_Email_for_Allbound_MSP_Registered</targetReference>
-        </connector>
-        <filterLogic>1</filterLogic>
+        <filterLogic>or</filterLogic>
         <filters>
             <field>LeadSource</field>
             <operator>EqualTo</operator>
@@ -85,8 +157,25 @@
                 <stringValue>MSP Registered</stringValue>
             </value>
         </filters>
+        <filters>
+            <field>LeadSource</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Partner Registered</stringValue>
+            </value>
+        </filters>
         <object>Lead</object>
         <recordTriggerType>Create</recordTriggerType>
+        <scheduledPaths>
+            <name>After_2_Minute</name>
+            <connector>
+                <targetReference>Lead_Source_partner_or_MSP</targetReference>
+            </connector>
+            <label>After 2 Minute</label>
+            <offsetNumber>2</offsetNumber>
+            <offsetUnit>Minutes</offsetUnit>
+            <timeSource>RecordTriggerEvent</timeSource>
+        </scheduledPaths>
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>

@@ -28,7 +28,7 @@
             </value>
         </inputParameters>
         <nameSegment>emailSimple</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <actionCalls>
         <name>MQL_24_Hour_Email</name>
@@ -57,7 +57,7 @@
             </value>
         </inputParameters>
         <nameSegment>emailSimple</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <actionCalls>
         <name>MQL_48_hours_alert</name>
@@ -86,7 +86,7 @@
             </value>
         </inputParameters>
         <nameSegment>emailSimple</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <actionCalls>
         <name>SQL_2_weeks_alert</name>
@@ -115,7 +115,7 @@
             </value>
         </inputParameters>
         <nameSegment>emailSimple</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <apiVersion>56.0</apiVersion>
     <decisions>
@@ -283,12 +283,12 @@
     <formulas>
         <name>MQL24HourRecipientList</name>
         <dataType>String</dataType>
-        <expression>&apos;rmontgomery@memoryblue.com,&apos; + &apos;Nicki@nilesecure.com&apos;</expression>
+        <expression>&apos;rmontgomery@memoryblue.com&apos;</expression>
     </formulas>
     <formulas>
         <name>MQL48hourrecipients</name>
         <dataType>String</dataType>
-        <expression>&apos;brian@nilesecure.com&apos;+&apos;,rick@nilesecure.com&apos;</expression>
+        <expression>&apos;dhrumit@nilesecure.com&apos;</expression>
     </formulas>
     <formulas>
         <name>NotModifiedMQL</name>
@@ -305,7 +305,7 @@
     <formulas>
         <name>SQL2weekrecipients</name>
         <dataType>String</dataType>
-        <expression>{!$Record.Owner:User.Email}+&apos;,brian@nilesecure.com&apos;+&apos;,rick@nilesecure.com&apos;+&apos;,lou@nilesecure&apos;</expression>
+        <expression>{!$Record.Owner:User.Email}+&apos;,dhrumit@nilesecure.com&apos;</expression>
     </formulas>
     <interviewLabel>Lead - Scheduled Emails {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Lead - Scheduled Emails</label>
@@ -371,7 +371,7 @@
         </schedule>
         <triggerType>Scheduled</triggerType>
     </start>
-    <status>Active</status>
+    <status>Obsolete</status>
     <textTemplates>
         <name>MQL24hours</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>

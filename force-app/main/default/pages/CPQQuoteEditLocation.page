@@ -1,0 +1,41 @@
+<apex:page standardController="SBQQ__QuoteLine__c" extensions="QuoteLineDisplayController">
+    <apex:slds />
+    
+    <div class="slds-scope">
+        <div class="slds-card">
+            <div class="slds-card__header slds-grid">
+                <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                    <div class="slds-media__body">
+                        <h2 class="slds-card__header-title">
+                            <span>Quote Information</span>
+                        </h2>
+                    </div>
+                </header>
+            </div>
+            
+            <div class="slds-card__body slds-card__body_inner">
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label">Quote ID:</label>
+                            <div class="slds-form-element__control">
+                                <apex:outputText value="{!quoteId}" styleClass="slds-input" style="border:none;"/>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="slds-col slds-size_1-of-2">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label">Quote Line ID:</label>
+                            <div class="slds-form-element__control">
+                                <apex:outputText value="{!quoteLineId}" styleClass="slds-input" style="border:none;"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+    </div>
+</apex:page>

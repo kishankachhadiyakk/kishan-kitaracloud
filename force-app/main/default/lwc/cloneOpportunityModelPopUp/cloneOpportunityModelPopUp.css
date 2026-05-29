@@ -1,0 +1,26 @@
+.custom-container{
+	color : black;
+}
+.locked-field {
+    opacity: 0.7;
+}
+
+.locked-field input {
+    background-color: #f3f3f3;
+    cursor: not-allowed;
+}
+
+.slds-text-title_caps {
+    font-weight: 600;
+    font-size: 0.875rem;
+    letter-spacing: 0.025em;
+}
+
+.slds-notify {
+    display: flex;
+    align-items: center;
+}
+
+.slds-notify lightning-icon {
+    flex-shrink: 0;
+}

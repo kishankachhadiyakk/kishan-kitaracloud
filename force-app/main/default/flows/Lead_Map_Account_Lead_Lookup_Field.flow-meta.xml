@@ -4,7 +4,7 @@
     <assignments>
         <name>Assign_Lead_Company_and_Website</name>
         <label>Assign Lead Company and Website</label>
-        <locationX>248</locationX>
+        <locationX>314</locationX>
         <locationY>323</locationY>
         <assignmentItems>
             <assignToReference>LeadCompanyName</assignToReference>
@@ -27,7 +27,7 @@
     <decisions>
         <name>Does_Account_by_Website_Exist</name>
         <label>Does Account by Website Exist?</label>
-        <locationX>446</locationX>
+        <locationX>578</locationX>
         <locationY>755</locationY>
         <defaultConnectorLabel>No</defaultConnectorLabel>
         <rules>
@@ -49,7 +49,7 @@
     <decisions>
         <name>Does_Related_Account_Exist</name>
         <label>Does Related Account Exist</label>
-        <locationX>248</locationX>
+        <locationX>314</locationX>
         <locationY>539</locationY>
         <defaultConnector>
             <targetReference>Get_Matching_Account_by_Website</targetReference>
@@ -66,9 +66,31 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Update_Account_Lead_Lookup_Field_by_Company</targetReference>
+                <targetReference>Get_Duplicate_Record_Item</targetReference>
             </connector>
             <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Duplicate_Record_Found</name>
+        <label>Duplicate Record Found</label>
+        <locationX>50</locationX>
+        <locationY>755</locationY>
+        <defaultConnector>
+            <targetReference>Update_Account_Lead_Lookup_Field_by_Company</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Record Not Found</defaultConnectorLabel>
+        <rules>
+            <name>Record_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Duplicate_Record_Item</leftValueReference>
+                <operator>IsEmpty</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Record Found</label>
         </rules>
     </decisions>
     <description>Changed the flow to only trigger when a record is created.</description>
@@ -120,9 +142,30 @@
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
+        <name>Get_Duplicate_Record_Item</name>
+        <label>Get Duplicate Record Item</label>
+        <locationX>50</locationX>
+        <locationY>647</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Duplicate_Record_Found</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>RecordId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>DuplicateRecordItem</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Get_Matching_Account_by_Website</name>
         <label>Get Matching Account by Website</label>
-        <locationX>446</locationX>
+        <locationX>578</locationX>
         <locationY>647</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -151,7 +194,7 @@
         <description>Pulls in the first account found with an Account Name matching the Company Name field in the Lead.</description>
         <name>Get_Matching_Accounts_by_Company_Name</name>
         <label>Get Matching Accounts by Company Name</label>
-        <locationX>248</locationX>
+        <locationX>314</locationX>
         <locationY>431</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -172,8 +215,8 @@
     <recordUpdates>
         <name>Update_Account_Lead_Lookup_Field_by_Company</name>
         <label>Update Account Lead Lookup Field by Company</label>
-        <locationX>50</locationX>
-        <locationY>647</locationY>
+        <locationX>182</locationX>
+        <locationY>863</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -193,7 +236,7 @@
     <recordUpdates>
         <name>Update_Account_Lead_Lookup_Field_by_Website</name>
         <label>Update Account Lead Lookup Field by Website</label>
-        <locationX>314</locationX>
+        <locationX>446</locationX>
         <locationY>863</locationY>
         <filterLogic>and</filterLogic>
         <filters>
@@ -212,7 +255,7 @@
         <object>Lead</object>
     </recordUpdates>
     <start>
-        <locationX>122</locationX>
+        <locationX>188</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Assign_Lead_Company_and_Website</targetReference>
@@ -231,6 +274,22 @@
     </start>
     <status>Active</status>
     <triggerOrder>400</triggerOrder>
+    <variables>
+        <name>DuplicateRecordFound</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>DuplicateRecordItem</objectType>
+    </variables>
+    <variables>
+        <name>DuplicateRecordItemList</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>DuplicateRecordItem</objectType>
+    </variables>
     <variables>
         <name>LeadCompanyName</name>
         <dataType>String</dataType>

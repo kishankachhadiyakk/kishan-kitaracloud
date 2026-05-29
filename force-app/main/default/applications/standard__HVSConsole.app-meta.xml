@@ -8,6 +8,8 @@
     <label>Sales Engagement</label>
     <navType>Console</navType>
     <tabs>standard-home</tabs>
+    <tabs>standard-WorkQueue</tabs>
+    <tabs>standard-ActionCadence</tabs>
     <tabs>standard-Lead</tabs>
     <tabs>standard-Contact</tabs>
     <tabs>standard-Opportunity</tabs>
@@ -16,28 +18,28 @@
     <tabs>standard-Event</tabs>
     <tabs>standard-ContentNote</tabs>
     <tabs>standard-EmailTemplate</tabs>
+    <tabs>standard-CallTemplate</tabs>
     <tabs>standard-report</tabs>
     <tabs>standard-Dashboard</tabs>
     <tabs>standard-Feed</tabs>
     <tabs>standard-CollaborationGroup</tabs>
     <tabs>standard-File</tabs>
-    <tabs>Locations__c</tabs>
-    <tabs>InvoiceCustom__c</tabs>
-    <tabs>Child_Quote_Line__c</tabs>
+    <tabs>standard-HvsWaveLightning</tabs>
+    <tabs>Nilesecure_Exception_Logs__c</tabs>
     <uiType>Lightning</uiType>
     <utilityBar>HVSConsole_UtilityBar</utilityBar>
     <workspaceConfig>
         <mappings>
-            <tab>Child_Quote_Line__c</tab>
-        </mappings>
-        <mappings>
-            <tab>InvoiceCustom__c</tab>
-        </mappings>
-        <mappings>
-            <tab>Locations__c</tab>
+            <tab>Nilesecure_Exception_Logs__c</tab>
         </mappings>
         <mappings>
             <tab>standard-Account</tab>
+        </mappings>
+        <mappings>
+            <tab>standard-ActionCadence</tab>
+        </mappings>
+        <mappings>
+            <tab>standard-CallTemplate</tab>
         </mappings>
         <mappings>
             <tab>standard-CollaborationGroup</tab>
@@ -64,6 +66,9 @@
             <tab>standard-File</tab>
         </mappings>
         <mappings>
+            <tab>standard-HvsWaveLightning</tab>
+        </mappings>
+        <mappings>
             <tab>standard-Lead</tab>
         </mappings>
         <mappings>
@@ -71,6 +76,9 @@
         </mappings>
         <mappings>
             <tab>standard-Task</tab>
+        </mappings>
+        <mappings>
+            <tab>standard-WorkQueue</tab>
         </mappings>
         <mappings>
             <tab>standard-home</tab>

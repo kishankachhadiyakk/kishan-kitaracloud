@@ -1,0 +1,96 @@
+<apex:page standardController="SBQQ__Quote__c" extensions="CPQCustomActionController">
+    
+    <script>
+    function closeQLEPopup() {
+        if (window.top && window.top.CPQApp && window.top.CPQApp.CustomAction) {
+            window.top.CPQApp.CustomAction.close();
+        } else {
+            window.close(); // Fallback if CPQApp is not available
+        }
+    }
+    
+    // Function to scroll to top when messages are updated
+    function scrollToTop() {
+        window.scrollTo(0, 0);
+    }
+    
+    // Function to show temporary floating message
+    function showFloatingMessage(message, type) {
+        var messageDiv = document.createElement('div');
+        messageDiv.innerHTML = message;
+        messageDiv.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            padding: 12px 20px;
+            border-radius: 4px;
+            color: white;
+            font-weight: bold;
+            max-width: 300px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            ${type === 'success' ? 'background-color: #4caf50;' : 'background-color: #f44336;'}
+        `;
+        
+        document.body.appendChild(messageDiv);
+        
+        // Auto-remove after 3 seconds
+        setTimeout(function() {
+            if (messageDiv.parentNode) {
+                messageDiv.parentNode.removeChild(messageDiv);
+            }
+        }, 3000);
+    }
+    </script>
+    
+    <apex:form >
+        <apex:outputPanel id="messages">
+            <apex:pageMessages />
+        </apex:outputPanel>
+        
+        <apex:pageBlock title="Quote Details">
+            <apex:pageBlockSection title="Quote Info" columns="2">
+                <apex:outputField value="{!SBQQ__Quote__c.Name}" />
+                <apex:outputField value="{!SBQQ__Quote__c.SBQQ__Account__r.Name}" />
+                <apex:outputField value="{!SBQQ__Quote__c.SBQQ__Opportunity2__r.Name}" />
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+        
+        <apex:pageBlock title="Quote Line Items" rendered="{!NOT(ISNULL(quoteLines))}">
+            <apex:pageBlockTable value="{!quoteLines}" var="wrapper">
+                <!-- Checkbox column -->
+                <apex:column >
+                    <apex:inputCheckbox value="{!wrapper.selected}" />
+                </apex:column>
+                
+                <!-- Product Name -->
+                <apex:column value="{!wrapper.qli.SBQQ__Product__r.Name}" headerValue="Product" />
+                
+                <!-- Quantity -->
+                <apex:column value="{!wrapper.qli.SBQQ__Quantity__c}" headerValue="Quantity" />
+                
+                <!-- Net Total -->
+                <apex:column value="{!wrapper.qli.SBQQ__NetTotal__c}" headerValue="Net Total" />
+                
+                <!-- Locations__c as a dropdown -->
+                <apex:column headerValue="Location">
+                    <apex:selectList value="{!wrapper.qli.Locations__c}" size="1">
+                        <apex:selectOptions value="{!locationOptions}" />
+                    </apex:selectList>
+                </apex:column>
+            </apex:pageBlockTable>
+            
+            <div style="text-align: center; padding-top: 1rem;">
+                <apex:commandButton value="Save" 
+                                  action="{!saveSelected}" 
+                                  styleClass="slds-button slds-button_brand" 
+                                  rerender="messages" 
+                                  oncomplete="scrollToTop();" />
+                <apex:commandButton value="Cancel" 
+                                  action="{!cancel}" 
+                                  styleClass="slds-button slds-button_neutral" />
+            </div>
+            
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

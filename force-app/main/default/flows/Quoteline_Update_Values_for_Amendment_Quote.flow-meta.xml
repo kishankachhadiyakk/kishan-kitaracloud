@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <assignments>
+        <name>Assign_Quoteline_Values</name>
+        <label>Assign Quoteline Values</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.SBQQ__Quantity__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <numberValue>0.0</numberValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Service_Type__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.SBQQ__UpgradedSubscription__r.SBQQ__QuoteLine__r.Service_Type__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Account__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.SBQQ__UpgradedSubscription__r.SBQQ__QuoteLine__r.Account__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Locations__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.SBQQ__UpgradedSubscription__r.SBQQ__QuoteLine__r.Locations__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.ACV_Price__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varF_ACVPrice</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.SBQQ__SpecialPriceType__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Custom</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.SBQQ__SpecialPrice__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varF_SpecialPrice</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.TCV_Price__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varF_TCVPrice</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>This Flow used to update values for Quotelines for Amended Quotes</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>varF_ACVPrice</name>
+        <dataType>Currency</dataType>
+        <expression>IF(
+NOT(ISBLANK({!$Record.SBQQ__UpgradedSubscription__c})),
+{!$Record.SBQQ__UpgradedSubscription__r.SBQQ__SpecialPrice__c} * (0 - {!$Record.SBQQ__UpgradedSubscription__r.SBQQ__Quantity__c}) * Min(2,1),
+{!$Record.ACV_Price__c}
+)</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>varF_SpecialPrice</name>
+        <dataType>Currency</dataType>
+        <expression>IF(
+NOT(ISBLANK({!$Record.SBQQ__UpgradedSubscription__c})),
+{!$Record.SBQQ__UpgradedSubscription__r.SBQQ__SpecialPrice__c},
+{!$Record.ACV_Price__c} / {!$Record.SBQQ__Quantity__c}
+)</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>varF_TCVPrice</name>
+        <dataType>Currency</dataType>
+        <expression>IF(
+NOT(ISBLANK({!$Record.SBQQ__UpgradedSubscription__c})),
+{!$Record.SBQQ__UpgradedSubscription__r.SBQQ__SpecialPrice__c} * (0 - {!$Record.SBQQ__UpgradedSubscription__r.SBQQ__Quantity__c}) * 1,
+{!$Record.SBQQ__SpecialPrice__c} * 0 * {!$Record.SBQQ__ProrateMultiplier__c}
+)</expression>
+        <scale>2</scale>
+    </formulas>
+    <interviewLabel>Quoteline - Update Values for Amendment Quote {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Quoteline - Update Values for Amendment Quote</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Assign_Quoteline_Values</targetReference>
+        </connector>
+        <filterFormula>TEXT({!$Record.SBQQ__Quote__r.SBQQ__Type__c}) = &apos;Amendment&apos;</filterFormula>
+        <object>SBQQ__QuoteLine__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

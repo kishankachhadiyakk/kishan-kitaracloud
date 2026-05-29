@@ -1,0 +1,28 @@
+<template>
+    <template if:true={showComponent}>
+        <lightning-card>
+            <div class="slds-p-left_medium slds-p-bottom_xx-small">
+                <template for:each={amendedContracts} for:item="contract">
+                    <div
+                        key={contract.id}
+                        class="slds-m-bottom_x-small slds-text-color_error slds-grid slds-grid_vertical-align-center" style=" font-size: 18px;">
+
+                        <lightning-icon
+                            icon-name="utility:warning"
+                            size="small"
+                            class="slds-m-right_x-small slds-text-color_error">
+                        </lightning-icon>
+
+                        <span>
+                            Please update the end date on amended contract&nbsp;
+                        </span>
+
+                        <a href={contract.url} target="_blank" rel="noopener">
+                            {contract.label}
+                        </a>
+                    </div>
+                </template>
+            </div>
+        </lightning-card>
+    </template>
+</template>

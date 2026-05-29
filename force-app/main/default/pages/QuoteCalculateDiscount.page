@@ -1,0 +1,17 @@
+<apex:page standardController="SBQQ__Quote__c" showHeader="false" sidebar="false">
+    <apex:includeLightning />
+    <div id="lwcContainer"></div>
+
+    <script>
+        $Lightning.use("c:quoteDiscountApp", function() {
+            $Lightning.createComponent(
+                "c:quoteDiscountUpdater",
+                { recordId: "{!SBQQ__Quote__c.Id}" },
+                "lwcContainer",
+                function(cmp) {
+                    console.log("LWC loaded in VF");
+                }
+            );
+        });
+    </script>
+</apex:page>

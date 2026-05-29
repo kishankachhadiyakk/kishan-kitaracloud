@@ -1,0 +1,6 @@
+<apex:page sidebar="true" 
+           standardController="SBQQ__Quote__c" 
+           extensions="QuoteDocumentGeneratorController"
+           action="{!updateAndRedirect}" 
+           showHeader="true">
+</apex:page>

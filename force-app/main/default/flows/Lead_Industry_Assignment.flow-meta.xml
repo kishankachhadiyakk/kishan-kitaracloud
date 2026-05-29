@@ -1,0 +1,827 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <decisions>
+        <name>Assign_Lead_According_to_Industry</name>
+        <label>Assign Lead According to Industry</label>
+        <locationX>776</locationX>
+        <locationY>863</locationY>
+        <defaultConnector>
+            <targetReference>Assign_Lead_According_to_Round_Robin_Value</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Other Industry</defaultConnectorLabel>
+        <rules>
+            <name>Healthcare_Medical</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Industry</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Healthcare &amp; Medical</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Healthcare_Medical_Lead</targetReference>
+            </connector>
+            <label>Healthcare &amp; Medical</label>
+        </rules>
+        <rules>
+            <name>Financial_Services</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Industry</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Financial Services</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Financial_Services_Lead</targetReference>
+            </connector>
+            <label>Financial Services</label>
+        </rules>
+        <rules>
+            <name>Education</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Industry</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Education</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.X6Sense_Primary1_Sub_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Colleges &amp; Universities</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Education_Lead</targetReference>
+            </connector>
+            <label>Education</label>
+        </rules>
+        <rules>
+            <name>Information_Technology_Software_or_Internet</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Industry</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Information Technology</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Industry</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Software</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Industry</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Internet</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Information_Technology_Software_or_Internet_Lead</targetReference>
+            </connector>
+            <label>Information Technology, Software, or Internet</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>This decision checks the standard Round Robin formula field on leads.</description>
+        <name>Assign_Lead_According_to_Round_Robin_Value</name>
+        <label>Assign Lead According to Round Robin Value</label>
+        <locationX>1502</locationX>
+        <locationY>971</locationY>
+        <defaultConnector>
+            <targetReference>Chris_Cornell_Lead_Assignment</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>4 - Chris Cornell</defaultConnectorLabel>
+        <rules>
+            <name>X1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Round_Robin__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <numberValue>1.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Jaycee_Johnson_Lead_Assignment</targetReference>
+            </connector>
+            <label>1 - Jaycee Johnson</label>
+        </rules>
+        <rules>
+            <name>X2</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Round_Robin__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <numberValue>2.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Skyler_Whitcher_Lead_Assignment</targetReference>
+            </connector>
+            <label>2 - Skyler Whitcher</label>
+        </rules>
+        <rules>
+            <name>X3</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Round_Robin__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <numberValue>3.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Hallie_Buese_Lead_Assignment</targetReference>
+            </connector>
+            <label>3 - Hallie Buese</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Copy_1_of_Assign_Lead_According_to_Industry</name>
+        <label>Assign Lead According to Industry</label>
+        <locationX>4010</locationX>
+        <locationY>863</locationY>
+        <defaultConnectorLabel>Other Industry - No Update</defaultConnectorLabel>
+        <rules>
+            <name>Copy_1_of_Healthcare_Medical</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Industry</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Healthcare &amp; Medical</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_Update_Healthcare_Medical_Lead</targetReference>
+            </connector>
+            <label>Healthcare &amp; Medical</label>
+        </rules>
+        <rules>
+            <name>Copy_1_of_Financial_Services</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Industry</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Financial Services</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_Update_Financial_Services_Lead</targetReference>
+            </connector>
+            <label>Financial Services</label>
+        </rules>
+        <rules>
+            <name>Copy_1_of_Education</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Industry</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Education</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.X6Sense_Primary1_Sub_Industry_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Colleges &amp; Universities</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_Update_Education_Lead</targetReference>
+            </connector>
+            <label>Education</label>
+        </rules>
+        <rules>
+            <name>Copy_1_of_Information_Technology_Software_or_Internet</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Industry</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Information Technology</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Industry</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Software</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Industry</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Internet</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_Update_Information_Technology_Software_or_Internet_Lead</targetReference>
+            </connector>
+            <label>Information Technology, Software, or Internet</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>This decision will determine if the lead ownership/adr values should be populated via the 6sense created by email.</description>
+        <name>Is_the_6sense_Created_By_Emai</name>
+        <label>Is the 6sense Created By Email</label>
+        <locationX>2690</locationX>
+        <locationY>863</locationY>
+        <defaultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Assign_Lead_According_to_Industry</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Email is not an ADR email</defaultConnectorLabel>
+        <rules>
+            <name>Jaycee_Johnson</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.X6sense_Created_By_Email__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>jaycee.johnson@nilesecure.com</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Lead_Jaycee_Johnson</targetReference>
+            </connector>
+            <label>Jaycee Johnson</label>
+        </rules>
+        <rules>
+            <name>Skyler_Whitcher</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.X6sense_Created_By_Email__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>swhitcher@nilesecure.com</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Lead_Skyler_Whitcher</targetReference>
+            </connector>
+            <label>Skyler Whitcher</label>
+        </rules>
+        <rules>
+            <name>Hallie_Buese</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.X6sense_Created_By_Email__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>hbuese@nilesecure.com</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Lead_Hallie_Buese</targetReference>
+            </connector>
+            <label>Hallie Buese</label>
+        </rules>
+        <rules>
+            <name>Chris_Cornell</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.X6sense_Created_By_Email__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ccornell@nilesecure.com</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Lead_Chris_Cornell</targetReference>
+            </connector>
+            <label>Chris Cornell</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>If the Lead is created, we will only populate the ADR on that path. We will populate the ADR and Owner value on the Lead record if it is updated.</description>
+        <name>Lead_is_Created_or_Updated</name>
+        <label>Lead is Created or Updated</label>
+        <locationX>2393</locationX>
+        <locationY>755</locationY>
+        <defaultConnector>
+            <targetReference>Copy_1_of_Assign_Lead_According_to_Industry</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Lead is Updated</defaultConnectorLabel>
+        <rules>
+            <name>Lead_is_Created</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>isCreated</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.X6sense_Created_By_Email__c</leftValueReference>
+                <operator>EqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Lead_According_to_Industry</targetReference>
+            </connector>
+            <label>Lead is Created</label>
+        </rules>
+        <rules>
+            <name>Outcome_2_of_Lead_is_Created_or_Updated</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>isCreated</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.X6sense_Created_By_Email__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Is_the_6sense_Created_By_Emai</targetReference>
+            </connector>
+            <label>6sense Created By Email not null</label>
+        </rules>
+    </decisions>
+    <description>This flow will update the ADR and Owner values for newly created Leads to perform a Round Robin of Leads based on the 6sense Created By Email field, Industry, and a base round robin value assignment. 
+It will also run when a Lead has an Industry update, causing the ADR and Owner to be updated accordingly. 
+-----
++Made large adjustments to the flow to account for the Round Robin Lead Assignment rules. The flow will now assign ADR and Owner in all accounts as those rules are off. The flow will also assign values based on the round robin fields on the lead.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>isCreated</name>
+        <dataType>Boolean</dataType>
+        <expression>IsNew()</expression>
+    </formulas>
+    <interviewLabel>Lead: Industry Assignment&apos; {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Lead: Industry Assignment</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Chris_Cornell_User_Details</name>
+        <label>Get Chris Cornell User Details</label>
+        <locationX>2393</locationX>
+        <locationY>647</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Lead_is_Created_or_Updated</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Chris Cornell</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Hallie_Buese_User_Details</name>
+        <label>Get Hallie Buese User Details</label>
+        <locationX>2393</locationX>
+        <locationY>539</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Chris_Cornell_User_Details</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Hallie Buese</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Jaycee_Johnson_User_Details</name>
+        <label>Get Jaycee Johnson User Details</label>
+        <locationX>2393</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Skyler_Whitcher_User_Details</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Jaycee Johnson</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Skyler_Whitcher_User_Details</name>
+        <label>Get Skyler Whitcher User Details</label>
+        <locationX>2393</locationX>
+        <locationY>431</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Hallie_Buese_User_Details</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Skyler Whitcher</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>IsActive</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description>Sets the ADR Value to Chris Cornell</description>
+        <name>Chris_Cornell_Lead_Assignment</name>
+        <label>Chris Cornell Lead Assignment</label>
+        <locationX>1898</locationX>
+        <locationY>1079</locationY>
+        <inputAssignments>
+            <field>ADR__c</field>
+            <value>
+                <elementReference>Get_Chris_Cornell_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Chris_Cornell_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Sets the ADR Value to Hallie Buese</description>
+        <name>Copy_1_of_Update_Education_Lead</name>
+        <label>Update Education Lead</label>
+        <locationX>4010</locationX>
+        <locationY>971</locationY>
+        <inputAssignments>
+            <field>ADR__c</field>
+            <value>
+                <elementReference>Get_Hallie_Buese_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Hallie_Buese_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Sets the ADR Value to Skyler Whitcher</description>
+        <name>Copy_1_of_Update_Financial_Services_Lead</name>
+        <label>Update Financial Services Lead</label>
+        <locationX>3746</locationX>
+        <locationY>971</locationY>
+        <inputAssignments>
+            <field>ADR__c</field>
+            <value>
+                <elementReference>Get_Skyler_Whitcher_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Skyler_Whitcher_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Sets the ADR Value to Jaycee Johnson</description>
+        <name>Copy_1_of_Update_Healthcare_Medical_Lead</name>
+        <label>Update Healthcare &amp; Medical Lead</label>
+        <locationX>3482</locationX>
+        <locationY>971</locationY>
+        <inputAssignments>
+            <field>ADR__c</field>
+            <value>
+                <elementReference>Get_Jaycee_Johnson_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Jaycee_Johnson_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Sets the ADR Value to Chris Cornell</description>
+        <name>Copy_1_of_Update_Information_Technology_Software_or_Internet_Lead</name>
+        <label>Update Information Technology, Software, or Internet Lead</label>
+        <locationX>4274</locationX>
+        <locationY>971</locationY>
+        <inputAssignments>
+            <field>ADR__c</field>
+            <value>
+                <elementReference>Get_Chris_Cornell_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Chris_Cornell_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Sets the ADR Value to Hallie Buese</description>
+        <name>Hallie_Buese_Lead_Assignment</name>
+        <label>Hallie Buese Lead Assignment</label>
+        <locationX>1634</locationX>
+        <locationY>1079</locationY>
+        <inputAssignments>
+            <field>ADR__c</field>
+            <value>
+                <elementReference>Get_Hallie_Buese_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Hallie_Buese_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Sets the ADR Value to Jaycee Johnson</description>
+        <name>Jaycee_Johnson_Lead_Assignment</name>
+        <label>Jaycee Johnson Lead Assignment</label>
+        <locationX>1106</locationX>
+        <locationY>1079</locationY>
+        <inputAssignments>
+            <field>ADR__c</field>
+            <value>
+                <elementReference>Get_Jaycee_Johnson_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Jaycee_Johnson_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Sets the ADR Value to Skyler Whitcher</description>
+        <name>Skyler_Whitcher_Lead_Assignment</name>
+        <label>Skyler Whitcher Lead Assignment</label>
+        <locationX>1370</locationX>
+        <locationY>1079</locationY>
+        <inputAssignments>
+            <field>ADR__c</field>
+            <value>
+                <elementReference>Get_Skyler_Whitcher_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Skyler_Whitcher_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Sets the ADR Value to Hallie Buese</description>
+        <name>Update_Education_Lead</name>
+        <label>Update Education Lead</label>
+        <locationX>578</locationX>
+        <locationY>971</locationY>
+        <inputAssignments>
+            <field>ADR__c</field>
+            <value>
+                <elementReference>Get_Hallie_Buese_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Hallie_Buese_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Sets the ADR Value to Skyler Whitcher</description>
+        <name>Update_Financial_Services_Lead</name>
+        <label>Update Financial Services Lead</label>
+        <locationX>314</locationX>
+        <locationY>971</locationY>
+        <inputAssignments>
+            <field>ADR__c</field>
+            <value>
+                <elementReference>Get_Skyler_Whitcher_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Skyler_Whitcher_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Sets the ADR Value to Jaycee Johnson</description>
+        <name>Update_Healthcare_Medical_Lead</name>
+        <label>Update Healthcare &amp; Medical Lead</label>
+        <locationX>50</locationX>
+        <locationY>971</locationY>
+        <inputAssignments>
+            <field>ADR__c</field>
+            <value>
+                <elementReference>Get_Jaycee_Johnson_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Jaycee_Johnson_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Sets the ADR Value to Chris Cornell</description>
+        <name>Update_Information_Technology_Software_or_Internet_Lead</name>
+        <label>Update Information Technology, Software, or Internet Lead</label>
+        <locationX>842</locationX>
+        <locationY>971</locationY>
+        <inputAssignments>
+            <field>ADR__c</field>
+            <value>
+                <elementReference>Get_Chris_Cornell_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Chris_Cornell_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Sets the ADR Value and Ownership of the Lead record to Chris Cornell</description>
+        <name>Update_Lead_Chris_Cornell</name>
+        <label>Update Lead - Chris Cornell</label>
+        <locationX>2954</locationX>
+        <locationY>971</locationY>
+        <inputAssignments>
+            <field>ADR__c</field>
+            <value>
+                <elementReference>Get_Chris_Cornell_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Chris_Cornell_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Sets the ADR Value and Ownership of the Lead record to Hallie Buese</description>
+        <name>Update_Lead_Hallie_Buese</name>
+        <label>Update Lead - Hallie Buese</label>
+        <locationX>2690</locationX>
+        <locationY>971</locationY>
+        <inputAssignments>
+            <field>ADR__c</field>
+            <value>
+                <elementReference>Get_Hallie_Buese_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Hallie_Buese_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Sets the ADR Value and Ownership of the Lead record to Jaycee Johnson</description>
+        <name>Update_Lead_Jaycee_Johnson</name>
+        <label>Update Lead - Jaycee Johnson</label>
+        <locationX>2162</locationX>
+        <locationY>971</locationY>
+        <inputAssignments>
+            <field>ADR__c</field>
+            <value>
+                <elementReference>Get_Jaycee_Johnson_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Jaycee_Johnson_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Sets the ADR Value and Ownership of the Lead record to Skyler Whitcher</description>
+        <name>Update_Lead_Skyler_Whitcher</name>
+        <label>Update Lead - Skyler Whitcher</label>
+        <locationX>2426</locationX>
+        <locationY>971</locationY>
+        <inputAssignments>
+            <field>ADR__c</field>
+            <value>
+                <elementReference>Get_Skyler_Whitcher_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Skyler_Whitcher_User_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>2267</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Jaycee_Johnson_User_Details</targetReference>
+        </connector>
+        <filterFormula>(ISNEW() 
+&amp;&amp; NOT(ISPICKVAL({!$Record.LeadSource}, &apos;ZoomInfo&apos;)) 
+&amp;&amp; NOT(ISPICKVAL({!$Record.LeadSource}, &apos;MSP Registered&apos;)) 
+&amp;&amp; NOT(ISPICKVAL({!$Record.LeadSource}, &apos;Partner Registered&apos;))) 
+|| 
+((ISCHANGED({!$Record.Industry}) || ISCHANGED({!$Record.X6Sense_Primary1_Sub_Industry_1__c})) 
+&amp;&amp; ISBLANK({!$Record.X6sense_Created_By_Email__c}) 
+&amp;&amp; NOT(ISPICKVAL({!$Record.LeadSource}, &apos;ZoomInfo&apos;)) 
+&amp;&amp; NOT(ISPICKVAL({!$Record.LeadSource}, &apos;6sense&apos;)) 
+&amp;&amp; NOT(ISPICKVAL({!$Record.LeadSource}, &apos;MSP Registered&apos;)) 
+&amp;&amp; NOT(ISPICKVAL({!$Record.LeadSource}, &apos;Partner Registered&apos;)))</filterFormula>
+        <object>Lead</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

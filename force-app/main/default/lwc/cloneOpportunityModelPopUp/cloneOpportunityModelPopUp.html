@@ -1,0 +1,191 @@
+<template>
+    <!-- Loading Spinner -->
+    <template if:true={loading}>
+        <div class="demo-only demo-only_viewport demo--inverse"
+            style="height:6rem;background-color:#16325c;position:relative">
+            <div class="slds-spinner_container slds-is-fixed">
+                <div role="status" class="slds-spinner slds-spinner_medium">
+                    <span class="slds-assistive-text">Loading</span>
+                    <div class="slds-spinner__dot-a"></div>
+                    <div class="slds-spinner__dot-b"></div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Header -->
+    <div class="slds-card__header slds-text-align_center">
+        <h2 class="slds-p-around_x-small slds-text-heading_medium">Clone Opportunity</h2>
+    </div>
+
+    <hr class="slds-m-around_none">
+
+    <!-- Main Content -->
+    <div class="slds-m-around_small" style="height:230px;">
+        <template if:true={recordExist}>
+
+            <!-- Dynamic Fields Grid -->
+            <div class="slds-p-top_small slds-p-left_x-small slds-grid slds-wrap slds-gutters">
+                <template for:each={fields} for:item="field">
+                    <div key={field.apiName} class="slds-col slds-size_1-of-2">
+                        
+                        <!-- Account Field (Locked) -->
+                        <template if:true={field.isAccountField}>
+                            <lightning-input 
+                                class="slds-p-top_small slds-p-right_x-small" 
+                                label={field.label} 
+                                name={field.apiName} 
+                                value={field.accountName}
+                                data-id={field.apiName} 
+                                required={field.isRequired} 
+                                disabled="true">
+                            </lightning-input>
+                        </template>
+
+                        <!-- Checkbox Field -->
+                        <template if:true={field.isCheckboxField}>
+                            <lightning-input 
+                                class="slds-p-top_small slds-p-right_x-small" 
+                                label={field.label} 
+                                name={field.apiName} 
+                                type="checkbox" 
+                                checked={field.value}
+                                data-id={field.apiName} 
+                                required={field.isRequired} 
+                                onchange={handleInputChange}>
+                            </lightning-input>
+                        </template>
+
+                        <!-- Text Field -->
+                        <template if:true={field.isTextField}>
+                            <lightning-input 
+                                class="slds-p-top_small slds-p-right_x-small" 
+                                label={field.label} 
+                                name={field.apiName} 
+                                value={field.value} 
+                                data-id={field.apiName}
+                                required={field.isRequired} 
+                                onchange={handleInputChange}>
+                            </lightning-input>
+                        </template>
+
+                        <!-- Picklist Field -->
+                        <template if:true={field.isPicklistField}>
+                            <lightning-combobox 
+                                class="slds-p-top_small slds-p-right_x-small" 
+                                label={field.label} 
+                                name={field.apiName} 
+                                value={field.value} 
+                                data-id={field.apiName}
+                                required={field.isRequired} 
+                                options={field.picklistOptions} 
+                                disabled={field.isDisabled}
+                                onchange={handleInputChange}>
+                            </lightning-combobox>
+                        </template>
+
+                        <!-- Lookup Field -->
+                        <template if:true={field.isLookupField}>
+                            <c-custom-lookup-lwc 
+                                style="height: max-content;" 
+                                fieldapi={field.apiName} 
+                                data-id={field.apiName} 
+                                icon-name={field.iconName}
+                                s-object-api-name={field.referenceObjectName} 
+                                label={field.label}
+                                required={field.isRequired} 
+                                newrecord={newCreatedlookupRecord}
+                                onlookupupdate={handleLookupSelection} 
+                                default-record-id={field.value} 
+                                accid={accountId} 
+                                s-object-label={field.refObjectLabel}
+                                haslookupfilter={field.hasLookupFilter} 
+                                placeholder="Search...">
+                            </c-custom-lookup-lwc>
+                            <template if:true={field.completefield}>
+                                <div class="slds-has-error slds-form-element__help" style="color:#c42232">
+                                    <span>Complete this field.</span>
+                                </div>
+                            </template>
+                        </template>
+
+                        <!-- Number Field -->
+                        <template if:true={field.isNumberField}>
+                            <lightning-input 
+                                class="slds-p-top_small slds-p-right_x-small" 
+                                label={field.label} 
+                                name={field.apiName} 
+                                value={field.value} 
+                                required={field.isRequired}
+                                type="number" 
+                                data-id={field.apiName} 
+                                onchange={handleInputChange}>
+                            </lightning-input>
+                        </template>
+
+                        <!-- Date Field -->
+                        <template if:true={field.isDateField}>
+                            <lightning-input 
+                                class="slds-p-top_small slds-p-right_x-small" 
+                                label={field.label} 
+                                name={field.apiName} 
+                                value={field.value} 
+                                required={field.isRequired}
+                                type="date" 
+                                data-id={field.apiName} 
+                                onchange={handleInputChange}>
+                            </lightning-input>
+                        </template>
+
+                        <!-- Currency Field -->
+                        <template if:true={field.isCurrencyField}>
+                            <lightning-input 
+                                class="slds-p-top_small slds-p-right_x-small" 
+                                label={field.label} 
+                                name={field.apiName} 
+                                value={field.value} 
+                                required={field.isRequired}
+                                type="number"
+                                formatter="currency"
+                                step="0.01"
+                                data-id={field.apiName} 
+                                onchange={handleInputChange}>
+                            </lightning-input>
+                        </template>
+
+                        <!-- Text Area Field -->
+                        <template if:true={field.isTextAreaField}>
+                            <lightning-textarea 
+                                class="slds-p-top_small slds-p-right_x-small" 
+                                label={field.label} 
+                                name={field.apiName} 
+                                value={field.value} 
+                                required={field.isRequired}
+                                data-id={field.apiName} 
+                                onchange={handleInputChange}>
+                            </lightning-textarea>
+                        </template>
+
+                    </div>
+                </template>
+            </div>
+            
+        </template>       
+    </div>
+
+    <!-- Footer Buttons -->
+    <div class="slds-card__footer slds-text-align_right">
+        <lightning-button 
+            class="slds-m-top_small" 
+            label="Cancel" 
+            onclick={handleClose}>
+        </lightning-button>
+        <lightning-button 
+            class="slds-m-top_small slds-m-left_small" 
+            variant="brand" 
+            label="Clone"
+            disabled={isCloning}
+            onclick={handleSave}>
+        </lightning-button>
+    </div>
+</template>

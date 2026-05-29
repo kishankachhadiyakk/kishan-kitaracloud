@@ -1,0 +1,16 @@
+<apex:page standardController="SBQQ__Quote__c" lightningStylesheets="true">
+    <apex:includeLightning />
+    <div id="viewLinesContainer" style="height: 800px;"></div>
+    
+    <script>
+        $Lightning.use("c:quoteLinesViewApp", function() {
+            $Lightning.createComponent("c:quoteLinesView",
+                { recordId : '{!SBQQ__Quote__c.Id}' },
+                "viewLinesContainer",
+                function(cmp) {
+                    console.log("Component created");
+                }
+            );
+        });
+    </script>
+</apex:page>

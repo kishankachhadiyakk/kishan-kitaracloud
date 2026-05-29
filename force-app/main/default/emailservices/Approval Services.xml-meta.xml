@@ -4,7 +4,7 @@
     <attachmentOption>All</attachmentOption>
     <authenticationFailureAction>Bounce</authenticationFailureAction>
     <authorizationFailureAction>Bounce</authorizationFailureAction>
-    <errorRoutingAddress>utsab.shyam@rsmus.com</errorRoutingAddress>
+    <errorRoutingAddress>shikha-ext@nilesecure.com</errorRoutingAddress>
     <functionInactiveAction>Bounce</functionInactiveAction>
     <functionName>Approval Services</functionName>
     <isActive>true</isActive>

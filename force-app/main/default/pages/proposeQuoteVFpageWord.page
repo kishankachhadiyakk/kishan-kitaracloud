@@ -1,0 +1,326 @@
+<apex:page standardController="SBQQ__Quote__c" 
+           extensions="NileProposalController" 
+           contentType="application/msword#Partner_Proposal.doc"
+           applyBodyTag="false"
+           standardStylesheets="false"
+           showHeader="false"
+           sidebar="false">
+    <head>
+        <style>
+            @page {
+            mso-header-margin: 0.5in;
+            mso-footer-margin: 0.5in;
+            mso-header: h1;
+            }
+
+            .watermark {
+            position: fixed;
+            top: 40%;
+            left: 25%;
+            font-size: 90pt;
+            color: #cccccc;
+            opacity: 0.2;
+            transform: rotate(-45deg);
+            z-index: -1;
+            }
+            .header-table {
+            width: 100%;
+            border: none;
+            margin-bottom: 10px;
+            }
+            
+            .header-table td {
+            border: none;
+            vertical-align: middle;
+            }
+            
+            .header-title {
+            font-size: 16pt;
+            font-weight: bold;
+            color: #1f3c88;
+            text-align: center;
+            }
+            
+            .header-date {
+            font-size: 9pt;
+            text-align: right;
+            }
+            
+            
+            body { 
+            font-family: Calibri, Arial, sans-serif; 
+            font-size: 11pt; 
+            color: #000;
+            line-height: 1;
+            }
+            
+            .header {
+            margin-bottom: 10px;
+            }
+            
+            .header h1 {
+            font-size: 18pt;
+            margin: 0 0 5px 0;
+            font-weight: bold;
+            text-align: left;
+            }
+            
+            .header .date {
+            font-size: 10pt;
+            margin-bottom: 10px;
+            text-align: right;
+            }
+            
+            table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+            font-size: 10pt;
+            }
+            
+            table td {
+            border: 1px solid #000;
+            padding: 4px 6px;
+            vertical-align: top;
+            text-align: left;
+            }
+            
+            table th {
+            border: 1px solid #000;
+            padding: 4px 6px;
+            background-color: #f0f0f0;
+            font-weight: bold;
+            text-align: left;
+            font-size: 9pt;
+            }
+            
+            .section-title {
+            font-weight: bold;
+            text-decoration: underline;
+            margin: 15px 0 8px 0;
+            font-size: 11pt;
+            }
+            
+            ul {
+            margin: 5px 0;
+            padding-left: 20px;
+            }
+            
+            li {
+            margin-bottom: 5px;
+            line-height: 1.4;
+            }
+            
+            p {
+            margin: 5px 0;
+            line-height: 1.4;
+            }
+            
+            .signature {
+            margin-top: 20px;
+            }
+            
+            .signature p {
+            margin: 2px 0;
+            }
+            
+            .footer-text {
+            text-align: center;
+            font-size: 9pt;
+            color: #666;
+            margin-top: 20px;
+            }
+            
+            a {
+            color: #0070d2;
+            text-decoration: underline;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Header -->
+        <div style="mso-element:header" id="h1">
+    <table width="100%" style="border:none;">
+        <tr>
+            <td style="border:none; width:25%;">
+                <img src="data:image/png;base64,{!logoBase64}" height="35"/>
+            </td>
+
+            <td style="border:none; width:50%; text-align:center;
+                       font-size:16pt; font-weight:bold; color:#1f3c88;">
+                Partner Proposal
+            </td>
+
+            <td style="border:none; width:25%; text-align:right; font-size:9pt;">
+                <apex:outputText value="{0,date,M/d/yyyy}">
+                    <apex:param value="{!TODAY()}" />
+                </apex:outputText>
+            </td>
+        </tr>
+    </table>
+</div>
+
+
+        
+        
+        <!-- Quote Information Table -->
+        <table class="info-table">
+            <tr>
+                <td>Opportunity</td>
+                <td><strong>{!quote.SBQQ__Opportunity2__r.Name}</strong></td>
+            </tr>
+            <tr>
+                <td>Quote</td>
+                <td><strong>{!quote.Name}</strong></td>
+            </tr>
+            <tr>
+                <td>Partner</td>
+                <td><strong>{!quote.Partner_Name_Formula__c}</strong></td>
+            </tr>
+        </table>
+        
+        <!-- Pricing and Services Summary -->
+        <div class="section-title">Pricing and Services Summary</div>
+        <table class="pricing-table">
+            <thead>
+                <tr>
+                    <th>Product Name</th>
+                    <th>Location</th>
+                    <th>Start Date</th>
+                    <th>Term (mo)</th>
+                    <th>End Date</th>
+                    <th>Qty</th>
+                    <th>Type</th>
+                    <th>ACV</th>
+                    <th>TCV</th>
+                </tr>
+            </thead>
+            <tbody>
+                <apex:repeat value="{!parentLineItems}" var="item">
+                    <tr>
+                        <td>{!item.SBQQ__ProductName__c}</td>
+                        <td>{!item.Location_Name__c}</td>
+                        <td>
+                            <apex:outputText value="{0,date,MMM d, yyyy}">
+                                <apex:param value="{!item.SBQQ__StartDate__c}" />
+                            </apex:outputText>
+                        </td>
+                        <td class="qty">{!item.SBQQ__SubscriptionTerm__c}</td>
+                        <td>
+                            <apex:outputText value="{0,date,MMM d, yyyy}">
+                                <apex:param value="{!item.SBQQ__EndDate__c}" />
+                            </apex:outputText>
+                        </td>
+                        <td class="qty">{!item.Quantity_Formula__c}</td>
+                        <td>{!item.SBQQ__SubscriptionType__c}</td>
+                        <td class="number">
+                            <apex:outputText value="{0, number, ###,##0.00}">
+                                <apex:param value="{!item.ACV_Price__c}" />
+                            </apex:outputText>
+                        </td>
+                        <td class="number">
+                            <apex:outputText value="{0, number, ###,##0.00}">
+                                <apex:param value="{!item.TCV_Price__c}" />
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                </apex:repeat>
+            </tbody>
+        </table>
+        
+        <!-- Subscription Details -->
+        <div class="section-title">Subscription details</div>
+        <div class="subscription-details">
+            <table>
+                <tr>
+                    <td>Subscription Term (months)</td>
+                    <td>{!quote.SBQQ__SubscriptionTerm__c}</td>
+                </tr>
+                <tr>
+                    <td>Billing frequency</td>
+                    <td>{!quote.SBQQ__BillingFrequency__c}</td>
+                </tr>
+                <tr>
+                    <td>Payment terms (days)</td>
+                    <td>{!quote.SBQQ__PaymentTerms__c}</td>
+                </tr>
+                <tr>
+                    <td>Renewal Term (months)</td>
+                    <td>{!quote.SBQQ__RenewalTerm__c}</td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- Site Metrics (Conditional - only show if ACV_NAS__c is not $0.00) -->
+        <apex:outputPanel rendered="{!showSiteMetrics}">
+            <div class="section-title">Site metrics</div>
+            <table class="site-metrics-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Locations Name</th>
+                        <th>Building Type</th>
+                        <th>Sq Ft per Floor</th>
+                        <th>Number of Floors</th>
+                        <th>Number of Closets per Floor</th>
+                        <th>Number of Wired Ports per Floor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <apex:repeat value="{!uniqueLocations}" var="loc">
+                        <tr>
+                            <td>{!loc.UL_Sequence__c}</td>
+                            <td>{!loc.Locations__r.Name}</td>
+                            <td>{!loc.Locations__r.Building_Type__c}</td>
+                            <td>
+                                <apex:outputText value="{0, number, ###,###}">
+                                    <apex:param value="{!loc.Locations__r.Sq_ft_per_Floor__c}" />
+                                </apex:outputText>
+                            </td>
+                            <td>{!loc.Locations__r.Number_of_Floors__c}</td>
+                            <td>{!loc.Locations__r.Number_of_Closets_per_floor__c}</td>
+                            <td>{!loc.Locations__r.Wired_ports_per_floor__c}</td>
+                        </tr>
+                    </apex:repeat>
+                </tbody>
+            </table>
+        </apex:outputPanel>
+        
+        <!-- Terms and Conditions -->
+        <div class="section-title">Terms and Conditions</div>
+        <div class="terms">
+            <ul>
+                <li>Price is determined based on the Service and Subscription term commitment outlined above, and the customer's provided site metrics or the listed custom-BOM. Any deviation from these factors would imply revisiting the pricing.</li>
+                <li>Currency: US Dollar (USD).</li>
+                <li>The first invoice will be generated upon the start of the Services term and will be issued on the 1st of the following month.</li>
+                <li>
+                    <apex:outputText value="Proposal is valid until {0,date,M/d/yyyy}.">
+                        <apex:param value="{!quote.SBQQ__ExpirationDate__c}" />
+                    </apex:outputText>
+                </li>
+                <li>Price does not include cabling, or any other deployment services.</li>
+                <li>Price does not include customs, any applicable logistics costs, or any applicable taxes.</li>
+                <li>Price excludes any other infrastructure integration or migration dependencies that are not Nile's responsibilities.</li>
+                <li>Expedited shipping is available at an additional cost.</li>
+                <li>The Channel Partner will include in their proposal to the end-user a link to the Nile Master Subscription Agreement found at <a href="https://nilesecure.com/termsandconditions">https://nilesecure.com/termsandconditions</a> ('Agreement').</li>
+            </ul>
+        </div>
+        
+        <!-- Closing -->
+        <p>Please review the proposal and let us know if you have any questions or if you would like to discuss it further.</p>
+        
+        <!-- Signature Block -->
+        <div class="signature">
+            <p>Best,</p>
+            <p>{!quote.SBQQ__SalesRep__r.Name}</p>
+            <p>{!quote.SBQQ__SalesRep__r.Title}</p>
+            <p>{!quote.SBQQ__SalesRep__r.Email}</p>
+            <p>{!quote.SBQQ__SalesRep__r.Phone}</p>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer-text">
+            
+        </div>
+    </body>
+</apex:page>

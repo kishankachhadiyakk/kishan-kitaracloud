@@ -1,0 +1,42 @@
+<apex:page controller="QuoteDocuSignUploadController"
+           showHeader="false"
+           sidebar="false"
+           standardStylesheets="false">
+
+    <apex:slds />
+
+    <div class="slds-scope">
+        <div class="slds-card slds-m-around_medium">
+
+            <div class="slds-card__header">
+                <h2 class="slds-text-heading_small">
+                    Upload PDF for DocuSign
+                </h2>
+            </div>
+
+            <div class="slds-card__body slds-card__body_inner">
+
+                <apex:form enctype="multipart/form-data">
+
+                    <apex:outputPanel rendered="{!NOT(ISBLANK(errorMessage))}">
+                        <div class="slds-text-color_error">
+                            {!errorMessage}
+                        </div>
+                    </apex:outputPanel>
+
+                    <apex:inputFile value="{!fileBody}"
+                                    filename="{!fileName}"
+                                    accept=".pdf"/>
+
+                    <br/><br/>
+
+                    <apex:commandButton value="Continue to DocuSign"
+                                        action="{!uploadAndRedirect}"
+                                        styleClass="slds-button slds-button_brand"/>
+
+                </apex:form>
+
+            </div>
+        </div>
+    </div>
+</apex:page>

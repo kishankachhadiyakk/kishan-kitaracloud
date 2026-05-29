@@ -1,0 +1,25 @@
+<apex:page standardController="Locations__c" lightningStylesheets="true">
+    <apex:slds />
+    <apex:includeLightning />
+    
+    <div id="lightning-container" style="height: 100%;"></div>
+    
+    <script>
+        // Initialize Lightning Out
+        $Lightning.use("c:LocationManagerApp", function() {
+            $Lightning.createComponent("c:locationManagerWrapper", 
+                {
+                    "mode": "create",
+                    "accountId": "{!$CurrentPage.parameters.CF00N7Q00000D5peU_lkid}" // Adjust field ID as needed
+                }, 
+                "lightning-container",
+                function(cmp) {
+                    // Component created successfully
+                    console.log("Location Manager component loaded");
+                    // Open modal immediately
+                    cmp.openModal("create", "{!$CurrentPage.parameters.CF00N7Q00000D5peU_lkid}");
+                }
+            );
+        });
+    </script>
+</apex:page>

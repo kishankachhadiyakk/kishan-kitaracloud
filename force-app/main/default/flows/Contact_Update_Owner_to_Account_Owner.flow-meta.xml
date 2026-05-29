@@ -1,8 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>FlowExceptionLog</name>
+        <label>FlowExceptionLog</label>
+        <locationX>440</locationX>
+        <locationY>431</locationY>
+        <actionName>FlowExceptionLog</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>FlowAPIName</name>
+            <value>
+                <stringValue>Contact_Update_Owner_to_Account_Owner</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>FlowFaultMessage</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>LogEntryMessage</name>
+            <value>
+                <stringValue>Contact - Update Owner to Account Owner</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>RecordID</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>FlowExceptionLog</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
     <apiVersion>61.0</apiVersion>
     <description>Updates owner to Account owner on creation.</description>
     <environments>Default</environments>
+    <formulas>
+        <name>varF_OwnerId</name>
+        <dataType>String</dataType>
+        <expression>IF({!$Record.Account.Owner.IsActive} == TRUE, {!$Record.Account.OwnerId}, {!$User.Id})</expression>
+    </formulas>
     <interviewLabel>Contact - Update Owner to Account Owner {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Contact - Update Owner to Account Owner</label>
     <processMetadataValues>
@@ -29,10 +69,13 @@
         <label>Update Contact Owner</label>
         <locationX>176</locationX>
         <locationY>323</locationY>
+        <faultConnector>
+            <targetReference>FlowExceptionLog</targetReference>
+        </faultConnector>
         <inputAssignments>
             <field>OwnerId</field>
             <value>
-                <elementReference>$Record.Account.OwnerId</elementReference>
+                <elementReference>varF_OwnerId</elementReference>
             </value>
         </inputAssignments>
         <inputReference>$Record</inputReference>

@@ -1,0 +1,170 @@
+<template>
+    <template if:true={loading}>
+        <div class="demo-only demo-only_viewport demo--inverse"
+            style="height:6rem;background-color:#16325c;position:relative">
+            <div class="slds-spinner_container slds-is-fixed">
+                <div role="status" class="slds-spinner slds-spinner_medium">
+                    <span class="slds-assistive-text">Loading</span>
+                    <div class="slds-spinner__dot-a"></div>
+                    <div class="slds-spinner__dot-b"></div>
+                </div>
+            </div>
+        </div>
+    </template>
+    
+
+    <div class="slds-card__header slds-text-align_center">
+        <h2 class="slds-p-around_x-small slds-text-heading_medium">Submit Technical Approval</h2>
+    </div>
+
+    <hr class="slds-m-around_none">
+
+    <div class="slds-m-around_small" style="height: 450px;">
+
+
+        <template if:true={recordExist}>
+            <div class="slds-p-top_small slds-p-left_x-small slds-grid slds-wrap slds-gutters">
+                <!-- Section 1 -->
+                <template for:each={fields} for:item="field">
+                    <div key={field.apiName} class="slds-col slds-size_1-of-2">
+
+                        <template if:true={field.isCheckboxField}>
+                            <lightning-input class="slds-p-top_small slds-p-right_x-small" key={field.apiName}
+                                label={field.label} name={field.apiName} type="checkbox" checked={field.value}
+                                data-id={field.apiName} required={field.isRequired} onchange={handleInputChange}>
+                            </lightning-input>
+                        </template>
+
+                        <template if:true={field.isTextField}>
+                            <lightning-input class="slds-p-top_small slds-p-right_x-small" key={field.apiName}
+                                label={field.label} name={field.apiName} value={field.value} data-id={field.apiName}
+                                required={field.isRequired} onchange={handleInputChange}>
+                            </lightning-input>
+                        </template>
+
+                        <template if:true={field.isPicklistField}>
+                            <lightning-combobox class="slds-p-top_small slds-p-right_x-small" key={field.apiName}
+                                label={field.label} name={field.apiName} value={field.value} data-id={field.apiName}
+                                required={field.isRequired} options={field.picklistOptions} disabled={field.isDisabled}
+                                onchange={handleInputChange}>
+                            </lightning-combobox>
+                        </template>
+
+                        <template if:true={field.isLookupField}>
+                            <c-custom-lookup-lwc style="height: max-content;" key={field.apiName}
+                                fieldapi={field.apiName} data-id={field.apiName} icon-name={field.iconName}
+                                s-object-api-name={field.referenceObjectName} label={field.label}
+                                required={field.isRequired} newrecord={newCreatedlookupRecord}
+                                onlookupupdate={handleLookupSelection} default-record-id={field.value} 
+                                accid={recordId} s-object-label={field.refObjectLabel}
+                                haslookupfilter={field.hasLookupFilter} placeholder="Search...">
+                            </c-custom-lookup-lwc>
+                            <template if:true={field.completefield}>
+                                <div key={field.value} class="slds-has-error slds-form-element__help"
+                                    style="color:#c42232"><span>Complete this field.</span></div>
+                            </template>
+                        </template>
+
+                        <template if:true={field.isNumberField}>
+                            <lightning-input class="slds-p-top_small slds-p-right_x-small" key={field.apiName}
+                                label={field.label} name={field.apiName} value={field.value} required={field.isRequired}
+                                type="number" data-id={field.apiName} onchange={handleInputChange}>
+                            </lightning-input>
+                        </template>
+
+                        <template if:true={field.isDateField}>
+                            <lightning-input class="slds-p-top_small slds-p-right_x-small" key={field.apiName}
+                                label={field.label} name={field.apiName} value={field.value} required={field.isRequired}
+                                type="date" data-id={field.apiName} onchange={handleInputChange}>
+                            </lightning-input>
+                        </template>
+
+                        <template if:true={field.isMultiPicklistField}>
+                            <lightning-dual-listbox
+                            data-id={field.apiName}
+                                label={field.label}
+                                source-label="Available"
+                                name={field.apiName}
+                                selected-label="Selected"
+                                required={field.isRequired}
+                                options={field.picklistOptions}
+                                value={field.value}
+                                onchange={handleInputChange}>
+                            </lightning-dual-listbox>
+                        </template>
+                    </div>
+                </template>
+
+
+            </div>
+            <br />
+            <div class="slds-card__footer slds-text-align_right">
+                <lightning-button class="slds-m-top_small" label="Cancel" onclick={handleClose}></lightning-button>
+                <template if:false={hideSubmit}>
+                    <lightning-button class="slds-m-top_small slds-m-left_small" variant="brand" label="Submit"
+                        onclick={handleSave}></lightning-button>
+                </template>
+            </div>
+        </template>
+        <template if:false={recordExist}>
+            <div class="slds-m-around_medium slds-text-align_center">
+                <span style="font-size: large;">Please click on Submit.</span>
+            </div>
+            <div class="slds-card__footer slds-text-align_right">
+                <lightning-button class="slds-m-top_small" label="Cancel" onclick={handleClose}></lightning-button>
+            <lightning-button class="slds-m-top_small slds-m-left_small" variant="brand" label="Submit"
+                        onclick={handleSave}></lightning-button>
+                        </div>
+        </template>
+
+
+        <template if:true={error}>
+            <div class="slds-text-color_error">{error}</div>
+        </template>
+    </div>
+    
+    
+    <template if:true={createRecord}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+            class="slds-modal slds-fade-in-open slds-modal_large">
+            <div class="slds-modal__container">
+                <div class="slds-modal__header">
+                    <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate" tabindex="-1">New {newRecLabel}
+                    </h1>
+                </div>
+                <div class="slds-modal__content" id="modal-content-id-1">
+                    <lightning-record-edit-form object-api-name={newRecApiName} onsuccess={handleSuccess}>
+                        <lightning-messages></lightning-messages>
+                        <div
+                            class="slds-p-top_small slds-p-right_small slds-p-left_small slds-grid slds-gutters slds-wrap">
+                            <template for:each={newRecordFields} for:item="field">
+                                <div key={field} class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                                    <lightning-input-field field-name={field}></lightning-input-field>
+                                </div>
+                            </template>
+                        </div>
+                        <div class="slds-modal__footer">
+                            <button class="slds-button slds-button_neutral slds-m-right_small"
+                                onclick={handleCreateRecordCancelClick} aria-label="Cancel and close">
+                                Cancel
+                            </button>
+                            <lightning-button class="slds-m-top_small" variant="brand" type="submit" name="Save"
+                                label="Save" onclick={handleSubmitNewRecord}>
+                            </lightning-button>
+                        </div>
+                        <template if:true={loading}>
+                            <div class="slds-is-relative slds-p-around_medium">
+                                <lightning-spinner
+                                    alternative-text="Loading"
+                                    size="small"
+                                    variant="brand">
+                                </lightning-spinner>
+                            </div>
+                        </template>
+                    </lightning-record-edit-form>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+</template>

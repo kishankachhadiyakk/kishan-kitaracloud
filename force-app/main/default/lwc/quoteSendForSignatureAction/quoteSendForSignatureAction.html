@@ -1,0 +1,93 @@
+<template>
+    <lightning-quick-action-panel header="Send for Signature">
+
+        <!-- Step 1: File selection UI -->
+        <template lwc:if={showFilePicker}>
+            <div class="slds-p-around_medium">
+
+                <!-- Error message for wrong file type -->
+                <template lwc:if={errorMessage}>
+                    <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">
+                        <span class="slds-assistive-text">Error</span>
+                        <span class="slds-icon_container slds-icon-utility-error">⚠️</span>
+                        &nbsp;{errorMessage}
+                    </div>
+                </template>
+
+                <!-- Dropzone-style click area -->
+                <div
+                    class="file-drop-zone"
+                    onclick={handleZoneClick}
+                    style="
+                        border: 2px dashed #0176d3;
+                        border-radius: 8px;
+                        padding: 2.5rem 1.5rem;
+                        text-align: center;
+                        cursor: pointer;
+                        background: #f3f8ff;
+                        transition: background 0.2s;
+                    "
+                >
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📄</div>
+                    <p style="font-weight: 600; color: #0176d3; margin: 0 0 0.25rem;">
+                        Click to select a PDF file
+                    </p>
+                    <p style="color: #666; font-size: 0.875rem; margin: 0;">
+                        Only PDF files are accepted
+                    </p>
+                </div>
+
+                <!-- Hidden real file input — triggered by user clicking the zone above -->
+                <input
+                    type="file"
+                    accept=".pdf,application/pdf"
+                    data-id="fileInput"
+                    style="display:none;"
+                    onchange={handleFileSelected}
+                />
+
+                <!-- Show selected filename -->
+                <template lwc:if={selectedFileName}>
+                    <div class="slds-m-top_small" style="color: #2e844a; font-weight: 600;">
+                        ✅ Selected: {selectedFileName}
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <!-- Step 2: Upload in progress -->
+        <template lwc:if={isUploading}>
+            <div style="
+                padding: 3rem 1.5rem;
+                text-align: center;
+            ">
+                <lightning-spinner
+                    alternative-text="Uploading..."
+                    size="medium"
+                    variant="brand">
+                </lightning-spinner>
+                <p style="margin-top: 4rem; font-weight: 600; color: #0176d3;">
+                    Uploading PDF &amp; preparing DocuSign...
+                </p>
+            </div>
+        </template>
+
+        <!-- Footer buttons -->
+        <template lwc:if={showFilePicker}>
+            <div slot="footer">
+                <lightning-button
+                    label="Cancel"
+                    onclick={handleCancel}
+                    class="slds-m-right_x-small">
+                </lightning-button>
+                <lightning-button
+                    label="Continue to DocuSign"
+                    variant="brand"
+                    disabled={isContinueDisabled}
+                    onclick={handleContinue}>
+                </lightning-button>
+            </div>
+        </template>
+
+    </lightning-quick-action-panel>
+</template>

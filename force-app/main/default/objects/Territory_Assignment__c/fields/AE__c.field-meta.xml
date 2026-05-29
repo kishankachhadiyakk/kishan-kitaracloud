@@ -5,7 +5,7 @@
     <label>AE</label>
     <lookupFilter>
         <active>true</active>
-        <booleanFilter>(1 OR 3 OR 4) AND 2</booleanFilter>
+        <booleanFilter>((1 OR 3 OR 4) AND 2) OR (5 AND 6)</booleanFilter>
         <filterItems>
             <field>User.UserRole.Name</field>
             <operation>equals</operation>
@@ -26,7 +26,17 @@
             <operation>equals</operation>
             <value>SA</value>
         </filterItems>
-        <isOptional>false</isOptional>
+        <filterItems>
+            <field>User.UserRole.Name</field>
+            <operation>equals</operation>
+            <value>System Admin</value>
+        </filterItems>
+        <filterItems>
+            <field>User.Profile.Name</field>
+            <operation>equals</operation>
+            <value>System Administrator</value>
+        </filterItems>
+        <isOptional>true</isOptional>
     </lookupFilter>
     <referenceTo>User</referenceTo>
     <relationshipName>Territory_Assignments</relationshipName>

@@ -10,7 +10,7 @@ public class OpportunityUpdatedTriggerTest {
         
         Opportunity opportunityObj = new Opportunity(
             Name = 'Test Opp - SOLVD',
-            StageName = 'Discover',
+            StageName = 'Qualifying',
             Initiated_By__c = 'Nile Initiated',
             CloseDate = System.today(),
             AccountId = accountObj.Id

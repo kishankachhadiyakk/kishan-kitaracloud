@@ -1,0 +1,109 @@
+<template>
+    <lightning-card title="Change Log History" icon-name="standard:record">
+        
+
+        <div slot="actions">
+            <lightning-button class="slds-p-right_small" label="Load Change Log" onclick={handleLoadChangeLogData}></lightning-button>
+            <!-- <lightning-button-icon icon-name="utility:refresh" alternative-text="Refresh" title="Refresh"
+                onclick={handleRefresh} variant="border-filled">
+            </lightning-button-icon> -->
+        </div>
+        <div class="slds-p-horizontal_small">
+            <!-- Loading Spinner -->
+            <template if:true={isLoading}>
+                <div class="slds-is-relative slds-p-vertical_large">
+                    <lightning-spinner alternative-text="Loading change log data..." size="medium"></lightning-spinner>
+                </div>
+            </template>
+            <!-- Error Message -->
+            <template if:true={showError}>
+                <div class="slds-p-vertical_medium">
+                    <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                        <span class="slds-assistive-text">Error</span>
+                        <lightning-icon icon-name="utility:error" size="x-small" class="slds-m-right_x-small">
+                        </lightning-icon>
+                        <h2>Error Loading Change Log: {error}</h2>
+                    </div>
+                </div>
+            </template>
+            <!-- No Data Message -->
+            <template if:true={showNoData}>
+                <div class="slds-p-vertical_large slds-text-align_center">
+                    <lightning-icon icon-name="utility:info" size="medium" class="slds-m-bottom_small"></lightning-icon>
+                    <p class="slds-text-color_weak">No change log data found for this record.</p>
+                </div>
+            </template>
+            <!-- Data Table with Search and Pagination -->
+            <template if:true={showTableData}>
+                <template if:true={showTable}>
+                    <!-- Search Box -->
+                    <div>
+                        <div style="width: fit-content;" class="slds-m-bottom_medium">
+                            <lightning-input type="search" label="Search by Field Name"
+                                placeholder="Enter field name to search..." value={searchTerm} onchange={handleSearch}>
+                            </lightning-input>
+                        </div>
+                    </div>
+                    <div class="slds-p-vertical_small">
+
+                        <!-- Show All Records Toggle -->
+
+
+                        <!-- Record Count Info -->
+                        <div style="display: flex; justify-content: space-between;" class="slds-text-body_small slds-text-color_weak">
+                            <div if:false={showAllRecords}>
+                                Showing {startRecord} to {endRecord} of {totalRecords} change<template
+                                    if:false={isTotalSingleRecord}>s</template>
+                            </div>
+                            <div if:true={showAllRecords}>
+                                Showing all {totalRecords} change<template if:false={isTotalSingleRecord}>s</template>
+                            </div>
+                            <div class="slds-m-bottom_small" style="width: max-content;">
+                                <lightning-input type="toggle" label="View All Records" checked={showAllRecords}
+                                    onchange={handleShowAllToggle}>
+                                </lightning-input>
+                            </div>
+                        </div>
+
+                        <!-- Scrollable container for the datatable -->
+                        <div class={tableContainerClass}>
+                            <lightning-datatable key-field="id" data={displayedData} columns={columns}
+                                hide-checkbox-column="true" default-sort-direction={sortDirection}
+                                sorted-direction={sortDirection} sorted-by={sortedBy} onsort={handleSort}>
+                            </lightning-datatable>
+                        </div>
+
+                        <!-- Pagination Controls -->
+                        <template if:false={showAllRecords}>
+                            <template if:true={showPagination}>
+                                <div
+                                    class="slds-m-top_medium slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                                    <!-- Previous Button -->
+                                    <div>
+                                        <lightning-button-icon icon-name="utility:chevronleft"
+                                            alternative-text="Previous" title="Previous" onclick={handlePrevious}
+                                            disabled={isFirstPage} variant="border-filled">
+                                        </lightning-button-icon>
+                                    </div>
+
+                                    <!-- Page Info -->
+                                    <div class="slds-text-body_small">
+                                        Page {currentPage} of {totalPages}
+                                    </div>
+
+                                    <!-- Next Button -->
+                                    <div>
+                                        <lightning-button-icon icon-name="utility:chevronright" alternative-text="Next"
+                                            title="Next" onclick={handleNext} disabled={isLastPage}
+                                            variant="border-filled">
+                                        </lightning-button-icon>
+                                    </div>
+                                </div>
+                            </template>
+                        </template>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

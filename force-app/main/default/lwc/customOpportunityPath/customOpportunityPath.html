@@ -1,0 +1,268 @@
+<template>
+
+    <div class="slds-path slds-p-around_x-small custom-path" style="background-color: white;">
+        <template if:true={isLoading}>
+            <div class="slds-spinner_container">
+                <div role="status" class="slds-spinner slds-spinner_medium slds-spinner_brand">
+                    <span class="slds-assistive-text">Loading</span>
+                    <div class="slds-spinner__dot-a"></div>
+                    <div class="slds-spinner__dot-b"></div>
+                </div>
+            </div>
+        </template>
+        <div class="slds-grid slds-path__track">
+
+            <div class="slds-p-left_xx-small">
+                <button type="button" title={toggleButtonTitle} aria-live="polite" aria-label={toggleButtonTitle}
+                    aria-controls="custom-path-section" aria-expanded={openKeyFields}
+                    class="slds-button slds-button_icon slds-button_icon-border-filled slds-path__trigger"
+                    onclick={handleToggle}>
+
+                    <lightning-icon icon-name={toggleIcon} size="x-small" alternative-text={toggleButtonTitle}
+                        class="slds-button__icon">
+                    </lightning-icon>
+
+                    <span class="slds-assistive-text">{toggleButtonTitle}</span>
+                </button>
+            </div>
+
+            <div class="slds-grid slds-path__scroller-container">
+                <div class="slds-path__scroller" role="application">
+                    <div class="slds-path__scroller_inner">
+                        <ul class="slds-path__nav" role="listbox" aria-orientation="horizontal">
+                            <template for:each={displayStages} for:item="stage">
+                                <li key={stage} class="slds-path__item" role="presentation">
+                                    <a aria-selected="false" class="tabHeader slds-path__link"
+                                        href="javascript:void(0);" data-stage={stage} role="option" tabindex="-1"
+                                        onclick={handleStageClick}>
+                                        <span class="complete slds-path__stage">
+                                            <lightning-icon icon-name="utility:check"
+                                                class="checkmark slds-icon-utility-check slds-icon_container"
+                                                variant="inverse" size="x-small">
+                                            </lightning-icon>
+                                        </span>
+                                        <span class="slds-path__title">{stage}</span>
+                                    </a>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slds-p-left_large">
+                <span class="slds-path__stage-name">Stage: {displaySelectedStage}</span>
+
+                <template if:true={isClosedSelected}>
+                    <button class="slds-button slds-button_brand slds-path__mark-complete"
+                        onclick={handleClosedStageClick}>
+                        <svg class="slds-button__icon slds-button__icon_left" aria-hidden="true">
+                            <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#check"></use>
+                        </svg>
+                        Select Closed Stage
+                    </button>
+                </template>
+
+                <template if:false={isClosedSelected}>
+                    <button class="slds-button slds-button_brand slds-path__mark-complete" onclick={handleMarkComplete}>
+                        <template if:true={showCheckIcon}>
+                            <svg class="slds-button__icon slds-button__icon_left" aria-hidden="true">
+                                <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#check"></use>
+                            </svg>
+                            <lightning-icon icon-name="utility:check"
+                                class="checkmark slds-icon-utility-check slds-icon_container" variant="inverse"
+                                size="x-small" style="margin-right: 0.5rem; margin-left: -0.6rem;">
+                            </lightning-icon>
+                        </template>
+                        {buttonText}
+                    </button>
+                </template>
+            </div>
+        </div>
+
+        <template if:true={shouldShowKeyFieldsSection}>
+            <div class="slds-grid slds-wrap slds-theme_default slds-m-top_medium">
+
+                <!-- Left Column: Key Fields (only show if keyFields exist) -->
+                <template if:true={keyFields}>
+                    <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                        <div style="display: flex; justify-content: space-between">
+                            <div class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+                                <h2 class="slds-text-heading_small"><strong>Key Fields</strong></h2>
+                            </div>
+                            <div>
+                                <a href="javascript:void(0);" onclick={handleStandardEdit}
+                                    class="slds-text-link"><strong>Edit</strong></a>
+                            </div>
+                        </div>
+
+                        <template if:true={isEditclick}>
+                            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_medium">
+                                <div class="slds-modal__container">
+                                    <header class="slds-modal__header">
+                                        <h2 class="slds-modal__title">Edit Fields</h2>
+                                    </header>
+
+                                    <div class="slds-modal__content slds-p-around_medium">
+                                        <lightning-record-edit-form object-api-name="Opportunity" record-id={recordId}
+                                            onsuccess={handleSuccess} onerror={handleError}>
+                                            <template for:each={keyFields} for:item="field">
+                                                <div key={field.fieldApiName} class="slds-p-bottom_medium">
+                                                    <lightning-input-field
+                                                        field-name={field.fieldApiName}></lightning-input-field>
+                                                </div>
+                                            </template>
+                                        </lightning-record-edit-form>
+                                    </div>
+
+                                    <footer class="slds-modal__footer slds-text-align_center">
+                                        <lightning-button label="Save" onclick={handleCustomSave} variant="brand"
+                                            class="slds-m-right_small"></lightning-button>
+                                        <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+                                    </footer>
+                                </div>
+                            </section>
+                            <div class="slds-backdrop slds-backdrop_open"></div>
+                        </template>
+
+                        <!-- View Mode - All Fields -->
+                        <template if:false={isEditMode}>
+                            <lightning-record-view-form object-api-name="Opportunity" record-id={recordId}>
+                                <template for:each={keyFields} for:item="field">
+                                    <div key={field.fieldApiName}
+                                        class="slds-form-element slds-border_bottom slds-p-top_small">
+                                        <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-start">
+                                            <div class="slds-col slds-size_11-of-12"
+                                                style="display: flex; align-items: flex-start;">
+                                                <div style="width: 180px; margin-right: 8px; flex-shrink: 0;">
+                                                    <div style="display: flex;">
+                                                        <label
+                                                            class="slds-form-element__label slds-text-color_weak slds-text-body_small"
+                                                            style="line-height: 1.3; word-wrap: break-word;">
+                                                            {field.fieldLabel}
+                                                        </label>
+                                                        <template if:true={field.helpText}>
+                                                            <lightning-helptext content={field.helpText}
+                                                                class="slds-m-right_xx-small"></lightning-helptext>
+                                                        </template>
+                                                    </div>
+                                                </div>
+
+                                                <div
+                                                    style="flex: 1; display: flex; align-items: center; min-height: 20px;">
+                                                    <template if:true={field.isCheckbox}>
+                                                        <lightning-input type="checkbox" checked={field.fieldValue}
+                                                            disabled variant="label-hidden" class="custom-checkbox">
+                                                        </lightning-input>
+                                                    </template>
+
+                                                    <template if:false={field.isCheckbox}>
+                                                        <span class="slds-form-element__static slds-text-longform">
+                                                            {field.fieldValue}
+                                                        </span>
+                                                    </template>
+                                                </div>
+                                            </div>
+
+                                            <!-- Edit Button -->
+                                            <div class="slds-col slds-size_1-of-12 slds-text-align_right">
+                                                <lightning-button-icon icon-name="utility:edit" alternative-text="Edit"
+                                                    title="Edit" onclick={handleEditClick} variant="bare"
+                                                    class="slds-button_icon-small">
+                                                </lightning-button-icon>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </lightning-record-view-form>
+                        </template>
+
+                        <!-- Edit Mode - All Fields -->
+                        <template if:true={isEditMode}>
+                            <lightning-record-edit-form object-api-name="Opportunity" record-id={recordId}
+                                onsuccess={handleSuccess} onerror={handleError}>
+                                <template for:each={keyFields} for:item="field">
+                                    <lightning-input-field key={field.fieldApiName} field-name={field.fieldApiName}>
+                                    </lightning-input-field>
+                                </template>
+
+                                <template for:each={keyFields} for:item="field">
+                                    <template if:true={field.isAccountField}>
+                                        <lightning-input key={field.fieldApiName} label={field.fieldLabel}
+                                            value={accountPotentialACVValue} onchange={handleAccountACVChange}
+                                            type="number" variant="label-inline">
+                                        </lightning-input>
+                                    </template>
+                                </template>
+
+                                <div class="slds-m-top_medium slds-text-align_center">
+                                    <lightning-button type="submit" label="Save" variant="brand"
+                                        class="slds-m-right_small">
+                                    </lightning-button>
+                                    <lightning-button label="Cancel" onclick={handleCancel}>
+                                    </lightning-button>
+                                </div>
+                            </lightning-record-edit-form>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- Right Column: Guidance (independent of keyFields) -->
+                <template if:true={guidanceText}>
+                    <!-- If keyFields exist, take half width. If not, take full width -->
+                    <div class={guidanceColumnClass}>
+                        <h2 class="slds-text-heading_small slds-m-bottom_x-small"><strong>Guidance for Success</strong>
+                        </h2>
+                        <lightning-formatted-rich-text value={guidanceText}></lightning-formatted-rich-text>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+    </div>
+
+
+    <!-- Modal for Closed Status Selection -->
+    <template if:true={showClosedModal}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-button_icon-inverse" title="Close"
+                        onclick={closeModal}>
+                        <svg class="slds-button__icon" aria-hidden="true">
+                            <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#close"></use>
+                        </svg>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Select Closed Status</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-combobox name="closedStatus" label="Closed Status" placeholder="Select a Status"
+                        options={closedStatusOptions} value={closedStatusValue} onchange={handleClosedStatusChange}>
+                    </lightning-combobox>
+
+                    <!-- Loss Reason Picklist -->
+                    <lightning-combobox name="lossReason" label="Loss Reason" placeholder="Select a Reason"
+                        options={lossReasonOptions} value={lossReasonValue} onchange={handleLossReasonChange}
+                        disabled={isClosedWon} required={isClosedLost}>
+                    </lightning-combobox>
+
+                    <!-- Loss Reason More Details Rich Text Field -->
+                    <template if:true={showLossReasonMoreDetails}>
+                        <lightning-textarea name="lossReasonMoreDetails" label="Loss Reason More Details"
+                            placeholder="Please provide additional details about the loss reason..."
+                            value={lossReasonMoreDetailsValue} onchange={handleLossReasonMoreDetailsChange}
+                            required={isLossReasonMoreDetailsRequired} max-length="32000" class="slds-m-top_medium">
+                        </lightning-textarea>
+                    </template>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={closeModal}>Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={saveClosedStatus}>Save</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

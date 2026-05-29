@@ -2,28 +2,12 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>60.0</apiVersion>
     <assignments>
-        <name>Assignment_Filter_Record_Count</name>
-        <label>Assignment Filter Record Count</label>
-        <locationX>644</locationX>
-        <locationY>755</locationY>
-        <assignmentItems>
-            <assignToReference>varRecordCount</assignToReference>
-            <operator>AssignCount</operator>
-            <value>
-                <elementReference>Filter_Territory_Assignemnt</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Does_Territory_Assignment_Exist</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
         <name>Assignment_Filter_Record_Count_For_International_Territory</name>
         <label>Assignment Filter Record Count For International Territory</label>
-        <locationX>1326</locationX>
-        <locationY>755</locationY>
+        <locationX>1358</locationX>
+        <locationY>803</locationY>
         <assignmentItems>
-            <assignToReference>varRecordCount</assignToReference>
+            <assignToReference>varTerritoryRecordCount</assignToReference>
             <operator>AssignCount</operator>
             <value>
                 <elementReference>Filter_Territory_Assignemnt_For_International_Territory</elementReference>
@@ -34,10 +18,26 @@
         </connector>
     </assignments>
     <assignments>
+        <name>Assignment_Filter_Record_Count_For_United_States_and_Canada</name>
+        <label>Assignment Filter Record Count For United States and Canada</label>
+        <locationX>764</locationX>
+        <locationY>803</locationY>
+        <assignmentItems>
+            <assignToReference>varTerritoryRecordCount</assignToReference>
+            <operator>AssignCount</operator>
+            <value>
+                <elementReference>Filter_Territory_Assignment_For_United_States_and_Canada</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Does_Territory_Assignment_Exist</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Assignment_Territory_Assignment</name>
         <label>Assignment Territory Assignment</label>
-        <locationX>534</locationX>
-        <locationY>1079</locationY>
+        <locationX>654</locationX>
+        <locationY>1127</locationY>
         <assignmentItems>
             <assignToReference>varTerritoryAssignment</assignToReference>
             <operator>Assign</operator>
@@ -52,8 +52,8 @@
     <assignments>
         <name>Assignment_Territory_Assignment_For_International_Territory</name>
         <label>Assignment Territory Assignment For International Territory</label>
-        <locationX>1282</locationX>
-        <locationY>1079</locationY>
+        <locationX>1314</locationX>
+        <locationY>1127</locationY>
         <assignmentItems>
             <assignToReference>varTerritoryAssignment</assignToReference>
             <operator>Assign</operator>
@@ -66,66 +66,17 @@
         </connector>
     </assignments>
     <collectionProcessors>
-        <name>Filter_Territory_Assignemnt</name>
-        <elementSubtype>FilterCollectionProcessor</elementSubtype>
-        <label>Filter Territory Assignemnt</label>
-        <locationX>644</locationX>
-        <locationY>647</locationY>
-        <assignNextValueToReference>currentItem_Filter_Territory_Assignemnt_For_International_Territory</assignNextValueToReference>
-        <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
-        <collectionReference>Get_Territory_Assignment</collectionReference>
-        <conditionLogic>1 AND 2 AND 3 AND( 4 OR  5 )</conditionLogic>
-        <conditions>
-            <leftValueReference>currentItem_Filter_Territory_Assignemnt_For_International_Territory.Country__c</leftValueReference>
-            <operator>Contains</operator>
-            <rightValue>
-                <elementReference>$Record.Country</elementReference>
-            </rightValue>
-        </conditions>
-        <conditions>
-            <leftValueReference>currentItem_Filter_Territory_Assignemnt_For_International_Territory.State_Province__c</leftValueReference>
-            <operator>Contains</operator>
-            <rightValue>
-                <elementReference>varState</elementReference>
-            </rightValue>
-        </conditions>
-        <conditions>
-            <leftValueReference>currentItem_Filter_Territory_Assignemnt_For_International_Territory.Zip_Code_Split__c</leftValueReference>
-            <operator>Contains</operator>
-            <rightValue>
-                <elementReference>varZipCodeSplit</elementReference>
-            </rightValue>
-        </conditions>
-        <conditions>
-            <leftValueReference>currentItem_Filter_Territory_Assignemnt_For_International_Territory.Company_First_Letter__c</leftValueReference>
-            <operator>Contains</operator>
-            <rightValue>
-                <elementReference>varCompanyFirstLetter</elementReference>
-            </rightValue>
-        </conditions>
-        <conditions>
-            <leftValueReference>currentItem_Filter_Territory_Assignemnt_For_International_Territory.Company_First_Letter__c</leftValueReference>
-            <operator>EqualTo</operator>
-            <rightValue>
-                <elementReference>varCompanyFirstLetter</elementReference>
-            </rightValue>
-        </conditions>
-        <connector>
-            <targetReference>Assignment_Filter_Record_Count</targetReference>
-        </connector>
-    </collectionProcessors>
-    <collectionProcessors>
         <name>Filter_Territory_Assignemnt_For_International_Territory</name>
         <elementSubtype>FilterCollectionProcessor</elementSubtype>
         <label>Filter Territory Assignemnt For International Territory</label>
-        <locationX>1326</locationX>
-        <locationY>647</locationY>
-        <assignNextValueToReference>currentItem_Filter_Territory_Assignemnt_For_International_Territory</assignNextValueToReference>
+        <locationX>1358</locationX>
+        <locationY>695</locationY>
+        <assignNextValueToReference>currentItem_Filter_Territory_Assignment_For_United_States_and_Canada</assignNextValueToReference>
         <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
-        <collectionReference>Get_Territory_Assignment</collectionReference>
+        <collectionReference>Get_All_Territory_Assignment_Records</collectionReference>
         <conditionLogic>and</conditionLogic>
         <conditions>
-            <leftValueReference>currentItem_Filter_Territory_Assignemnt_For_International_Territory.Country__c</leftValueReference>
+            <leftValueReference>currentItem_Filter_Territory_Assignment_For_United_States_and_Canada.Country__c</leftValueReference>
             <operator>Contains</operator>
             <rightValue>
                 <elementReference>$Record.Country</elementReference>
@@ -135,20 +86,69 @@
             <targetReference>Assignment_Filter_Record_Count_For_International_Territory</targetReference>
         </connector>
     </collectionProcessors>
+    <collectionProcessors>
+        <name>Filter_Territory_Assignment_For_United_States_and_Canada</name>
+        <elementSubtype>FilterCollectionProcessor</elementSubtype>
+        <label>Filter Territory Assignment For United States and Canada</label>
+        <locationX>764</locationX>
+        <locationY>695</locationY>
+        <assignNextValueToReference>currentItem_Filter_Territory_Assignment_For_United_States_and_Canada</assignNextValueToReference>
+        <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
+        <collectionReference>Get_All_Territory_Assignment_Records</collectionReference>
+        <conditionLogic>1 AND 2 AND 3 AND( 4 OR  5 )</conditionLogic>
+        <conditions>
+            <leftValueReference>currentItem_Filter_Territory_Assignment_For_United_States_and_Canada.Country__c</leftValueReference>
+            <operator>Contains</operator>
+            <rightValue>
+                <elementReference>$Record.Country</elementReference>
+            </rightValue>
+        </conditions>
+        <conditions>
+            <leftValueReference>currentItem_Filter_Territory_Assignment_For_United_States_and_Canada.State_Province__c</leftValueReference>
+            <operator>Contains</operator>
+            <rightValue>
+                <elementReference>varState</elementReference>
+            </rightValue>
+        </conditions>
+        <conditions>
+            <leftValueReference>currentItem_Filter_Territory_Assignment_For_United_States_and_Canada.Zip_Code_Split__c</leftValueReference>
+            <operator>Contains</operator>
+            <rightValue>
+                <elementReference>varZipCodeSplit</elementReference>
+            </rightValue>
+        </conditions>
+        <conditions>
+            <leftValueReference>currentItem_Filter_Territory_Assignment_For_United_States_and_Canada.Company_First_Letter__c</leftValueReference>
+            <operator>Contains</operator>
+            <rightValue>
+                <elementReference>varCompanyFirstLetter</elementReference>
+            </rightValue>
+        </conditions>
+        <conditions>
+            <leftValueReference>currentItem_Filter_Territory_Assignment_For_United_States_and_Canada.Company_First_Letter__c</leftValueReference>
+            <operator>EqualTo</operator>
+            <rightValue>
+                <elementReference>varCompanyFirstLetter</elementReference>
+            </rightValue>
+        </conditions>
+        <connector>
+            <targetReference>Assignment_Filter_Record_Count_For_United_States_and_Canada</targetReference>
+        </connector>
+    </collectionProcessors>
     <decisions>
         <name>Does_Territory_Assignment_Exist</name>
         <label>Does Territory Assignment Exist</label>
-        <locationX>644</locationX>
-        <locationY>863</locationY>
+        <locationX>764</locationX>
+        <locationY>911</locationY>
         <defaultConnector>
-            <targetReference>Get_Catch_All_Queue</targetReference>
+            <targetReference>Get_Default_Territory_Assignment</targetReference>
         </defaultConnector>
-        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <defaultConnectorLabel>No Territory Assignement Exists</defaultConnectorLabel>
         <rules>
             <name>Yes_Territory_Assignment_Exist</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>varRecordCount</leftValueReference>
+                <leftValueReference>varTerritoryRecordCount</leftValueReference>
                 <operator>GreaterThan</operator>
                 <rightValue>
                     <numberValue>0.0</numberValue>
@@ -163,17 +163,17 @@
     <decisions>
         <name>Does_Territory_Assignment_Exist_For_International_Territory</name>
         <label>Does Territory Assignment Exist  For International Territory</label>
-        <locationX>1326</locationX>
-        <locationY>863</locationY>
+        <locationX>1358</locationX>
+        <locationY>911</locationY>
         <defaultConnector>
-            <targetReference>Get_Catch_All_Queue_For_International_Territory</targetReference>
+            <targetReference>Get_Default_Territory_Assignment</targetReference>
         </defaultConnector>
-        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <defaultConnectorLabel>No Territory Assignment Exist For International Territory</defaultConnectorLabel>
         <rules>
             <name>Yes_Territory_Assignment_Exist_For_International_Territory</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>varRecordCount</leftValueReference>
+                <leftValueReference>varTerritoryRecordCount</leftValueReference>
                 <operator>GreaterThan</operator>
                 <rightValue>
                     <numberValue>0.0</numberValue>
@@ -188,12 +188,12 @@
     <decisions>
         <name>Is_Lead_Partner_Registered</name>
         <label>Is Lead Partner Registered</label>
-        <locationX>446</locationX>
-        <locationY>1271</locationY>
+        <locationX>566</locationX>
+        <locationY>1319</locationY>
         <defaultConnector>
-            <targetReference>Populate_AE_SA_ADR_and_Owner</targetReference>
+            <targetReference>Populate_AE_SA_and_Territory</targetReference>
         </defaultConnector>
-        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <defaultConnectorLabel>Not A Partner Registered Lead</defaultConnectorLabel>
         <rules>
             <name>Partner_Registered</name>
             <conditionLogic>and</conditionLogic>
@@ -212,15 +212,15 @@
     </decisions>
     <decisions>
         <name>Is_Lead_Source_equal_to_MSP_Registered</name>
-        <label>Is Lead Source equal to  MSP Registered</label>
-        <locationX>517</locationX>
-        <locationY>323</locationY>
+        <label>Is Lead Source equal to MSP Registered</label>
+        <locationX>616</locationX>
+        <locationY>371</locationY>
         <defaultConnector>
-            <targetReference>Get_Territory_Assignment</targetReference>
+            <targetReference>Get_All_Territory_Assignment_Records</targetReference>
         </defaultConnector>
-        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <defaultConnectorLabel>Lead Is Not MSP Registered</defaultConnectorLabel>
         <rules>
-            <name>Yes</name>
+            <name>Lead_Is_MSP_Registered</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>$Record.LeadSource</leftValueReference>
@@ -232,20 +232,20 @@
             <connector>
                 <targetReference>Get_MSP_Registered_Territory_Assignment</targetReference>
             </connector>
-            <label>Yes</label>
+            <label>Lead Is MSP Registered</label>
         </rules>
     </decisions>
     <decisions>
-        <name>It_Is_An_International_Territory</name>
-        <label>It Is An International Territory</label>
-        <locationX>985</locationX>
-        <locationY>539</locationY>
+        <name>Lead_in_United_States_or_Canada</name>
+        <label>Lead in United States or Canada?</label>
+        <locationX>1061</locationX>
+        <locationY>587</locationY>
         <defaultConnector>
             <targetReference>Filter_Territory_Assignemnt_For_International_Territory</targetReference>
         </defaultConnector>
-        <defaultConnectorLabel>Yes</defaultConnectorLabel>
+        <defaultConnectorLabel>International Territory</defaultConnectorLabel>
         <rules>
-            <name>No</name>
+            <name>United_States_or_Canada</name>
             <conditionLogic>or</conditionLogic>
             <conditions>
                 <leftValueReference>$Record.Country</leftValueReference>
@@ -262,13 +262,26 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Filter_Territory_Assignemnt</targetReference>
+                <targetReference>Filter_Territory_Assignment_For_United_States_and_Canada</targetReference>
             </connector>
-            <label>No</label>
+            <label>United States or Canada</label>
         </rules>
     </decisions>
-    <description>Updated the flow to reject leads that hold a Status value of Qualified or Disqualified on update. 
-Added ADR as owner to the assignment for international Territories</description>
+    <description>1. Flow Purpose: This flow handles the Lead Assignment per the values in the Country, State Zip Code, and LeadSource values on the triggering record. It will update the AE, SA, ADR and Owner from the matching Territory Assignment record and the criteria determined within the flow for cases like MSP And Partner registered leads. 
+
+2. Trigger criteria: This Flow triggers on the creation of a Lead or the change in value of a PostalCode, LeadSource, Country or State value.  The Status of the lead cannot equal &apos;Qualified&apos; or &apos;Disqualified&apos;.
+
+3. Expected outcomes: It updates the Lead with the correct AE, SA and Owner from the matching Territory Assignment record.
+
+4. Related processes: 
+  Related Flows:
+  Lead Industry Assignment 
+  Lead - Populate Zip Code and Zip Code Split
+  Lead - MSP Registered Owner
+  Territory Assignment - Update AE &amp; SA
+  Territory Assignment - Move To Another Territory Assignment 
+
+5. Key stakeholders: Sales Team</description>
     <environments>Default</environments>
     <formulas>
         <name>varCompanyFirstLetter</name>
@@ -290,9 +303,9 @@ Added ADR as owner to the assignment for international Territories</description>
     <loops>
         <name>Loop_over_the_filtered_Territory_Assignment</name>
         <label>Loop over the filtered Territory Assignment</label>
-        <locationX>446</locationX>
-        <locationY>971</locationY>
-        <collectionReference>Filter_Territory_Assignemnt</collectionReference>
+        <locationX>566</locationX>
+        <locationY>1019</locationY>
+        <collectionReference>Filter_Territory_Assignment_For_United_States_and_Canada</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
             <targetReference>Assignment_Territory_Assignment</targetReference>
@@ -304,15 +317,15 @@ Added ADR as owner to the assignment for international Territories</description>
     <loops>
         <name>Loop_over_the_filtered_Territory_Assignment_For_International_Territory</name>
         <label>Loop over the filtered Territory Assignment For International Territory</label>
-        <locationX>1194</locationX>
-        <locationY>971</locationY>
+        <locationX>1226</locationX>
+        <locationY>1019</locationY>
         <collectionReference>Filter_Territory_Assignemnt_For_International_Territory</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
             <targetReference>Assignment_Territory_Assignment_For_International_Territory</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
-            <targetReference>Populate_AE_SA_ADR_and_Owner_For_International_Territory</targetReference>
+            <targetReference>Populate_International_Territory_on_Lead</targetReference>
         </noMoreValuesConnector>
     </loops>
     <processMetadataValues>
@@ -324,7 +337,7 @@ Added ADR as owner to the assignment for international Territories</description>
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -335,76 +348,26 @@ Added ADR as owner to the assignment for international Territories</description>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
-        <name>Get_Catch_All_Queue</name>
-        <label>Get Catch All Queue</label>
-        <locationX>842</locationX>
-        <locationY>971</locationY>
+        <name>Get_All_Territory_Assignment_Records</name>
+        <label>Get All Territory Assignment Records</label>
+        <locationX>1061</locationX>
+        <locationY>479</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Get_Default_Territory_Assignment</targetReference>
+            <targetReference>Lead_in_United_States_or_Canada</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Name</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Catch All</stringValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Group</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
-        <name>Get_Catch_All_Queue_For_International_Territory</name>
-        <label>Get Catch All Queue For International Territory</label>
-        <locationX>1458</locationX>
-        <locationY>971</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Get_Default_Territory_Assignment_For_International_Territory</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Name</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Catch All</stringValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Group</object>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Territory_Assignment__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
         <name>Get_Default_Territory_Assignment</name>
         <label>Get Default Territory Assignment</label>
-        <locationX>842</locationX>
-        <locationY>1079</locationY>
+        <locationX>1061</locationX>
+        <locationY>1895</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Populate_Owner</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Name</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Default Territory</stringValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Territory_Assignment__c</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
-        <name>Get_Default_Territory_Assignment_For_International_Territory</name>
-        <label>Get Default Territory Assignment For International Territory</label>
-        <locationX>1458</locationX>
-        <locationY>1079</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Populate_Owner_For_International_Territory</targetReference>
+            <targetReference>Populate_AE_and_SA_and_Default_Territory</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -421,8 +384,8 @@ Added ADR as owner to the assignment for international Territories</description>
     <recordLookups>
         <name>Get_MSP_Registered_Territory_Assignment</name>
         <label>Get MSP Registered Territory Assignment</label>
-        <locationX>50</locationX>
-        <locationY>431</locationY>
+        <locationX>170</locationX>
+        <locationY>479</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Populate_Owner_and_MSP_Registered_Territory_Assignment</targetReference>
@@ -439,24 +402,11 @@ Added ADR as owner to the assignment for international Territories</description>
         <object>Territory_Assignment__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
-    <recordLookups>
-        <name>Get_Territory_Assignment</name>
-        <label>Get Territory Assignment</label>
-        <locationX>985</locationX>
-        <locationY>431</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>It_Is_An_International_Territory</targetReference>
-        </connector>
-        <getFirstRecordOnly>false</getFirstRecordOnly>
-        <object>Territory_Assignment__c</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
     <recordUpdates>
         <name>Copy_2_of_Populate_AE_SA_ADR_and_Owner</name>
         <label>Populate AE, SA and Owner</label>
-        <locationX>314</locationX>
-        <locationY>1379</locationY>
+        <locationX>434</locationX>
+        <locationY>1427</locationY>
         <inputAssignments>
             <field>AE__c</field>
             <value>
@@ -484,88 +434,14 @@ Added ADR as owner to the assignment for international Territories</description>
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <recordUpdates>
-        <name>Populate_AE_SA_ADR_and_Owner</name>
-        <label>Populate AE, SA, ADR and Owner</label>
-        <locationX>578</locationX>
-        <locationY>1379</locationY>
-        <inputAssignments>
-            <field>ADR__c</field>
-            <value>
-                <elementReference>varTerritoryAssignment.ADR__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>AE__c</field>
-            <value>
-                <elementReference>varTerritoryAssignment.AE__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>OwnerId</field>
-            <value>
-                <elementReference>varTerritoryAssignment.ADR__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SA__c</field>
-            <value>
-                <elementReference>varTerritoryAssignment.SA__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Territory_Assignment_Lookup__c</field>
-            <value>
-                <elementReference>varTerritoryAssignment.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputReference>$Record</inputReference>
-    </recordUpdates>
-    <recordUpdates>
-        <name>Populate_AE_SA_ADR_and_Owner_For_International_Territory</name>
-        <label>Populate AE, SA, ADR and Owner For International Territory</label>
-        <locationX>1194</locationX>
-        <locationY>1271</locationY>
-        <inputAssignments>
-            <field>ADR__c</field>
-            <value>
-                <elementReference>varTerritoryAssignment.ADR__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>OwnerId</field>
-            <value>
-                <elementReference>varTerritoryAssignment.ADR__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Territory_Assignment_Lookup__c</field>
-            <value>
-                <elementReference>varTerritoryAssignment.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputReference>$Record</inputReference>
-    </recordUpdates>
-    <recordUpdates>
-        <name>Populate_Owner</name>
-        <label>Populate Owner</label>
-        <locationX>842</locationX>
-        <locationY>1187</locationY>
-        <inputAssignments>
-            <field>ADR__c</field>
-            <value>
-                <elementReference>Get_Default_Territory_Assignment.ADR__c</elementReference>
-            </value>
-        </inputAssignments>
+        <name>Populate_AE_and_SA_and_Default_Territory</name>
+        <label>Populate AE and SA and Default Territory</label>
+        <locationX>1061</locationX>
+        <locationY>2003</locationY>
         <inputAssignments>
             <field>AE__c</field>
             <value>
                 <elementReference>Get_Default_Territory_Assignment.AE__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>OwnerId</field>
-            <value>
-                <elementReference>Get_Catch_All_Queue.Id</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -583,10 +459,48 @@ Added ADR as owner to the assignment for international Territories</description>
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <recordUpdates>
+        <name>Populate_AE_SA_and_Territory</name>
+        <label>Populate AE, SA, and Territory</label>
+        <locationX>698</locationX>
+        <locationY>1427</locationY>
+        <inputAssignments>
+            <field>AE__c</field>
+            <value>
+                <elementReference>varTerritoryAssignment.AE__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SA__c</field>
+            <value>
+                <elementReference>varTerritoryAssignment.SA__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Territory_Assignment_Lookup__c</field>
+            <value>
+                <elementReference>varTerritoryAssignment.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Populate_International_Territory_on_Lead</name>
+        <label>Populate International Territory on Lead</label>
+        <locationX>1226</locationX>
+        <locationY>1319</locationY>
+        <inputAssignments>
+            <field>Territory_Assignment_Lookup__c</field>
+            <value>
+                <elementReference>varTerritoryAssignment.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
         <name>Populate_Owner_and_MSP_Registered_Territory_Assignment</name>
         <label>Populate Owner and MSP Registered Territory Assignment</label>
-        <locationX>50</locationX>
-        <locationY>539</locationY>
+        <locationX>170</locationX>
+        <locationY>587</locationY>
         <inputAssignments>
             <field>OwnerId</field>
             <value>
@@ -601,46 +515,9 @@ Added ADR as owner to the assignment for international Territories</description>
         </inputAssignments>
         <inputReference>$Record</inputReference>
     </recordUpdates>
-    <recordUpdates>
-        <name>Populate_Owner_For_International_Territory</name>
-        <label>Populate Owner For International Territory</label>
-        <locationX>1458</locationX>
-        <locationY>1187</locationY>
-        <inputAssignments>
-            <field>ADR__c</field>
-            <value>
-                <elementReference>Get_Default_Territory_Assignment.ADR__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>AE__c</field>
-            <value>
-                <elementReference>Get_Default_Territory_Assignment.AE__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>OwnerId</field>
-            <value>
-                <elementReference>Get_Catch_All_Queue.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SA__c</field>
-            <value>
-                <elementReference>Get_Default_Territory_Assignment.SA__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Territory_Assignment_Lookup__c</field>
-            <value>
-                <elementReference>Get_Default_Territory_Assignment.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputReference>$Record</inputReference>
-    </recordUpdates>
     <start>
-        <locationX>391</locationX>
-        <locationY>0</locationY>
+        <locationX>490</locationX>
+        <locationY>48</locationY>
         <connector>
             <targetReference>Is_Lead_Source_equal_to_MSP_Registered</targetReference>
         </connector>
@@ -666,20 +543,12 @@ Added ADR as owner to the assignment for international Territories</description>
     <status>Draft</status>
     <triggerOrder>1200</triggerOrder>
     <variables>
-        <name>currentItem_Filter_Territory_Assignemnt_For_International_Territory</name>
+        <name>currentItem_Filter_Territory_Assignment_For_United_States_and_Canada</name>
         <dataType>SObject</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>Territory_Assignment__c</objectType>
-    </variables>
-    <variables>
-        <name>varRecordCount</name>
-        <dataType>Number</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-        <scale>2</scale>
     </variables>
     <variables>
         <name>varTerritoryAssignment</name>
@@ -688,5 +557,13 @@ Added ADR as owner to the assignment for international Territories</description>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>Territory_Assignment__c</objectType>
+    </variables>
+    <variables>
+        <name>varTerritoryRecordCount</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
     </variables>
 </Flow>

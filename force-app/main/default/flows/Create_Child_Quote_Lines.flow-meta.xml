@@ -35,7 +35,6 @@
         </inputParameters>
         <nameSegment>CountRecordsAndFields</nameSegment>
         <offset>0</offset>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Get_All_Ids_and_ACV_Values</name>
@@ -64,7 +63,6 @@
         <nameSegment>ExtractStringsFromCollection</nameSegment>
         <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Get_Unique_product_names_lines_from_QL</name>
@@ -102,7 +100,6 @@
         <nameSegment>ExtractStringsFromCollection</nameSegment>
         <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Sort_Quote_Lines</name>
@@ -138,7 +135,6 @@
         <nameSegment>SortCollection</nameSegment>
         <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>62.0</apiVersion>
     <assignments>
@@ -487,7 +483,7 @@
         <recordTriggerType>Update</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Draft</status>
+    <status>Obsolete</status>
     <variables>
         <name>DurationValue</name>
         <dataType>String</dataType>

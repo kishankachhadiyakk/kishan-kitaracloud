@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
-        <name>Update_Accounts_s_AE_SA_ADR_Assignment</name>
-        <label>Update Accounts&apos;s AE, SA, ADR Assignment</label>
+        <name>Update_Accounts_s_AE_SA_Assignment</name>
+        <label>Update Accounts&apos;s AE, SA Assignment</label>
         <locationX>578</locationX>
         <locationY>458</locationY>
         <actionName>UpdateAssignmentInvocable</actionName>
@@ -37,11 +37,11 @@
             </value>
         </inputParameters>
         <nameSegment>UpdateAssignmentInvocable</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <actionCalls>
-        <name>Update_Lead_s_AE_SA_ADR_Assignment</name>
-        <label>Update Lead&apos;s AE, SA, ADR Assignment</label>
+        <name>Update_Lead_s_AE_SA_Assignment</name>
+        <label>Update Lead&apos;s AE, SA Assignment</label>
         <locationX>50</locationX>
         <locationY>458</locationY>
         <actionName>UpdateAssignmentInvocable</actionName>
@@ -75,11 +75,11 @@
             </value>
         </inputParameters>
         <nameSegment>UpdateAssignmentInvocable</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <actionCalls>
-        <name>Update_Opportunity_s_AE_SA_ADR_Assignment</name>
-        <label>Update Opportunity&apos;s AE, SA, ADR Assignment</label>
+        <name>Update_Opportunity_s_AE_SA_Assignment</name>
+        <label>Update Opportunity&apos;s AE, SA Assignment</label>
         <locationX>1106</locationX>
         <locationY>458</locationY>
         <actionName>UpdateAssignmentInvocable</actionName>
@@ -114,7 +114,7 @@
             </value>
         </inputParameters>
         <nameSegment>UpdateAssignmentInvocable</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <apiVersion>60.0</apiVersion>
     <decisions>
@@ -134,7 +134,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Update_Lead_s_AE_SA_ADR_Assignment</targetReference>
+                <targetReference>Update_Lead_s_AE_SA_Assignment</targetReference>
             </connector>
             <label>Lead</label>
         </rules>
@@ -149,7 +149,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Update_Accounts_s_AE_SA_ADR_Assignment</targetReference>
+                <targetReference>Update_Accounts_s_AE_SA_Assignment</targetReference>
             </connector>
             <label>Account</label>
         </rules>
@@ -164,11 +164,12 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Update_Opportunity_s_AE_SA_ADR_Assignment</targetReference>
+                <targetReference>Update_Opportunity_s_AE_SA_Assignment</targetReference>
             </connector>
             <label>Opportunity</label>
         </rules>
     </decisions>
+    <description>Removed ADR References from labels</description>
     <environments>Default</environments>
     <interviewLabel>Territory Assignment - Move to another Territory Assignment {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Territory Assignment - Move To Another Territory Assignment</label>

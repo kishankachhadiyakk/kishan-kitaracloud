@@ -4,135 +4,90 @@
     <decisions>
         <name>Previous_Stage</name>
         <label>Previous Stage?</label>
-        <locationX>1106</locationX>
-        <locationY>767</locationY>
+        <locationX>2624</locationX>
+        <locationY>803</locationY>
         <defaultConnectorLabel>Default</defaultConnectorLabel>
         <rules>
-            <name>Discover</name>
+            <name>Qualifying</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>$Record__Prior.StageName</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Discover</stringValue>
+                    <stringValue>Qualifying</stringValue>
                 </rightValue>
             </conditions>
             <connector>
                 <targetReference>Update_Discover_Stage_Duration</targetReference>
             </connector>
-            <label>Discover</label>
+            <label>Qualifying</label>
         </rules>
         <rules>
-            <name>Qualify</name>
+            <name>Discovery</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>$Record__Prior.StageName</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Qualify</stringValue>
+                    <stringValue>Discovery</stringValue>
                 </rightValue>
             </conditions>
             <connector>
                 <targetReference>Update_Qualify_Stage_Duration</targetReference>
             </connector>
-            <label>Qualify</label>
+            <label>Discovery</label>
         </rules>
         <rules>
-            <name>Develop</name>
+            <name>Proof_of_Value</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>$Record__Prior.StageName</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Develop</stringValue>
+                    <stringValue>Proof of Value</stringValue>
                 </rightValue>
             </conditions>
             <connector>
                 <targetReference>Update_Develop_Stage_Duration</targetReference>
             </connector>
-            <label>Develop</label>
+            <label>Proof of Value</label>
         </rules>
         <rules>
-            <name>Validate</name>
+            <name>Proposing</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>$Record__Prior.StageName</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Validate</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Update_Validate_Stage_Duration</targetReference>
-            </connector>
-            <label>Validate</label>
-        </rules>
-        <rules>
-            <name>Propose</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record__Prior.StageName</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Propose</stringValue>
+                    <stringValue>Proposing</stringValue>
                 </rightValue>
             </conditions>
             <connector>
                 <targetReference>Update_Propose_Stage_Duration</targetReference>
             </connector>
-            <label>Propose</label>
+            <label>Proposing</label>
         </rules>
         <rules>
-            <name>Finalize</name>
+            <name>Finalizing</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>$Record__Prior.StageName</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Finalize</stringValue>
+                    <stringValue>Finalizing</stringValue>
                 </rightValue>
             </conditions>
             <connector>
                 <targetReference>Update_Finalize_Stage_Duration</targetReference>
             </connector>
-            <label>Finalize</label>
-        </rules>
-        <rules>
-            <name>Order_Processing</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record__Prior.StageName</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Order Processing</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Update_Order_Processing_Stage_Duration</targetReference>
-            </connector>
-            <label>Order Processing</label>
-        </rules>
-        <rules>
-            <name>Win_Pending</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record__Prior.StageName</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Win Pending</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Update_Win_Pending_Stage_Duration</targetReference>
-            </connector>
-            <label>Win Pending</label>
+            <label>Finalizing</label>
         </rules>
     </decisions>
     <decisions>
         <name>Stage_Changed</name>
         <label>Stage Changed?</label>
-        <locationX>1766</locationX>
-        <locationY>647</locationY>
+        <locationX>3086</locationX>
+        <locationY>695</locationY>
         <defaultConnectorLabel>New</defaultConnectorLabel>
         <rules>
             <name>Stage_Changed1</name>
@@ -160,20 +115,20 @@
     <decisions>
         <name>Stage_Decision</name>
         <label>Stage Decision</label>
-        <locationX>1766</locationX>
-        <locationY>311</locationY>
+        <locationX>3086</locationX>
+        <locationY>287</locationY>
         <defaultConnector>
             <targetReference>Stage_Changed</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Default</defaultConnectorLabel>
         <rules>
-            <name>Discover_Stage</name>
+            <name>Qualifying_Stage</name>
             <conditionLogic>1 AND (2 OR 3)</conditionLogic>
             <conditions>
                 <leftValueReference>$Record.StageName</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Discover</stringValue>
+                    <stringValue>Qualifying</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
@@ -193,16 +148,16 @@
             <connector>
                 <targetReference>Update_Discover_Stage_Date</targetReference>
             </connector>
-            <label>Discover Stage</label>
+            <label>Qualifying Stage</label>
         </rules>
         <rules>
-            <name>Qualify_Stage</name>
+            <name>Discovery_Stage</name>
             <conditionLogic>1 AND (2 OR 3)</conditionLogic>
             <conditions>
                 <leftValueReference>$Record.StageName</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Qualify</stringValue>
+                    <stringValue>Discovery</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
@@ -222,16 +177,16 @@
             <connector>
                 <targetReference>Update_Qualify_Stage_Date</targetReference>
             </connector>
-            <label>Qualify Stage</label>
+            <label>Discovery Stage</label>
         </rules>
         <rules>
-            <name>Develop_Stage</name>
-            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <name>Proof_of_value_Stage</name>
+            <conditionLogic>1 AND (2 OR 3) AND 4</conditionLogic>
             <conditions>
                 <leftValueReference>$Record.StageName</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Develop</stringValue>
+                    <stringValue>Proof of Value</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
@@ -246,21 +201,57 @@
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>Qualifying</elementReference>
                 </rightValue>
             </conditions>
             <connector>
                 <targetReference>Update_Develop_Stage_Date</targetReference>
             </connector>
-            <label>Develop Stage</label>
+            <label>Proof of value Stage</label>
         </rules>
         <rules>
-            <name>Validate_Stage</name>
-            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <name>Develop_Stage_2</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
             <conditions>
                 <leftValueReference>$Record.StageName</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Validate</stringValue>
+                    <stringValue>Proof of Value</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Qualifying</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Develop_Stage_Date_0</targetReference>
+            </connector>
+            <label>Develop Stage 2</label>
+        </rules>
+        <rules>
+            <name>Validate_Stage</name>
+            <conditionLogic>1 AND (2 OR 3) AND 4 AND 5</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Proof of Value</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
@@ -275,6 +266,20 @@
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Qualifying</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Discovery</stringValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -283,13 +288,71 @@
             <label>Validate Stage</label>
         </rules>
         <rules>
-            <name>Propose_Stage</name>
-            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <name>Validate_Stage_2</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
             <conditions>
                 <leftValueReference>$Record.StageName</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Propose</stringValue>
+                    <stringValue>Proof of Value</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Qualifying</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Validate_Stage_Date_0</targetReference>
+            </connector>
+            <label>Validate Stage 2</label>
+        </rules>
+        <rules>
+            <name>Validate_Stage_3</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Proof of Value</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Discovery</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Validate_Stage_Date_0_0</targetReference>
+            </connector>
+            <label>Validate Stage 3</label>
+        </rules>
+        <rules>
+            <name>Propose_Stage</name>
+            <conditionLogic>1 AND (2 OR 3) AND 4 AND 5 AND 6</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Proposing</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
@@ -304,6 +367,27 @@
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Qualifying</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Discovery</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Proof of Value</stringValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -312,13 +396,100 @@
             <label>Propose Stage</label>
         </rules>
         <rules>
-            <name>Finalize_Stage</name>
-            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <name>Propose_Stage_2</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
             <conditions>
                 <leftValueReference>$Record.StageName</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Finalize</stringValue>
+                    <stringValue>Proposing</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Qualifying</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Propose_Stage_Date_0</targetReference>
+            </connector>
+            <label>Propose Stage 2</label>
+        </rules>
+        <rules>
+            <name>Propose_Stage_3</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Proposing</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Discovery</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Propose_Stage_Date_0_0</targetReference>
+            </connector>
+            <label>Propose Stage 3</label>
+        </rules>
+        <rules>
+            <name>Propose_Stage_4</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Proposing</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Proof of Value</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Propose_Stage_Date_0_0_0</targetReference>
+            </connector>
+            <label>Propose Stage 4</label>
+        </rules>
+        <rules>
+            <name>Finalizing_Stage</name>
+            <conditionLogic>1 AND (2 OR 3) AND 4 AND 5 AND 6 AND 7</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Finalizing</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
@@ -335,10 +506,154 @@
                     <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Qualifying</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Discovery</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Proof of Value</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Proof of Value</stringValue>
+                </rightValue>
+            </conditions>
             <connector>
                 <targetReference>Update_Finalize_Stage_Date</targetReference>
             </connector>
-            <label>Finalize Stage</label>
+            <label>Finalizing Stage</label>
+        </rules>
+        <rules>
+            <name>Finalize_Stage_2</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Finalizing</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Qualifying</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Finalize_Stage_Date_0</targetReference>
+            </connector>
+            <label>Finalize Stage 2</label>
+        </rules>
+        <rules>
+            <name>Finalize_Stage_3</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Finalizing</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Discovery</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Finalize_Stage_Date_0_0</targetReference>
+            </connector>
+            <label>Finalize Stage 3</label>
+        </rules>
+        <rules>
+            <name>Finalize_Stage_4</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Finalizing</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Proof of Value</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Finalize_Stage_Date_0_0_0</targetReference>
+            </connector>
+            <label>Finalize Stage 4</label>
+        </rules>
+        <rules>
+            <name>Finalize_Stage_5</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Finalizing</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Proof of Value</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Finalize_Stage_Date_0_0_0_0</targetReference>
+            </connector>
+            <label>Finalize Stage 5</label>
         </rules>
         <rules>
             <name>Order_Processing_Stage</name>
@@ -398,6 +713,151 @@
             </connector>
             <label>Win Pending Stage</label>
         </rules>
+        <rules>
+            <name>Closed_Stage</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Closed Won</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Qualifying</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Closed_Stage_Date</targetReference>
+            </connector>
+            <label>Closed Stage</label>
+        </rules>
+        <rules>
+            <name>Closed_Stage_2</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Closed Won</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Discovery</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Closed_Stage_Date_0</targetReference>
+            </connector>
+            <label>Closed Stage 2</label>
+        </rules>
+        <rules>
+            <name>Closed_Stage_3</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Closed Won</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Proof of Value</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Closed_Stage_Date_0_0</targetReference>
+            </connector>
+            <label>Closed Stage 3</label>
+        </rules>
+        <rules>
+            <name>Closed_Stage_4</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Closed Won</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Proof of Value</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Closed_Stage_Date_0_0_0</targetReference>
+            </connector>
+            <label>Closed Stage 4</label>
+        </rules>
+        <rules>
+            <name>Closed_Stage_5</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Closed Won</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Proposing</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Closed_Stage_Date_0_0_0_0</targetReference>
+            </connector>
+            <label>Closed Stage 5</label>
+        </rules>
     </decisions>
     <environments>Default</environments>
     <formulas>
@@ -409,12 +869,11 @@
         <name>NewStageStamp</name>
         <dataType>Date</dataType>
         <expression>CASE( TEXT({!$Record.StageName}),
-&quot;Discover&quot;, {!$Record.Discover_Stage_Date__c},
-&quot;Qualify&quot;, {!$Record.Qualify_Stage_Date__c},
-&quot;Develop&quot;, {!$Record.Develop_Stage_Date__c},
-&quot;Validate&quot;, {!$Record.Validate_Stage_Date__c},
-&quot;Propose&quot;, {!$Record.Propose_Stage_Date__c},
-&quot;Finalize&quot;, {!$Record.Finalize_Stage_Date__c},
+&quot;Qualifying&quot;, {!$Record.Qualifying_Stage_Date__c},
+&quot;Discovery&quot;, {!$Record.Discovery_Stage_Date__c},
+&quot;Proof of Value&quot;, {!$Record.Proof_of_Value_Stage_Date__c},
+&quot;Proposing&quot;, {!$Record.Proposing_Stage_Date__c},
+&quot;Finalizing&quot;, {!$Record.Finalizing_Stage_Date__c},
 &quot;Order Processing&quot;, {!$Record.Order_Processing_Stage_Date__c},
 &quot;Win Pending&quot;, {!$Record.Win_Pending_Stage_Date__c},
 TODAY() )</expression>
@@ -423,12 +882,11 @@ TODAY() )</expression>
         <name>PriorStageStamp</name>
         <dataType>Date</dataType>
         <expression>CASE( TEXT({!$Record__Prior.StageName}),
-&quot;Discover&quot;, {!$Record.Discover_Stage_Date__c},
-&quot;Qualify&quot;, {!$Record.Qualify_Stage_Date__c},
-&quot;Develop&quot;, {!$Record.Develop_Stage_Date__c},
-&quot;Validate&quot;, {!$Record.Validate_Stage_Date__c},
-&quot;Propose&quot;, {!$Record.Propose_Stage_Date__c},
-&quot;Finalize&quot;, {!$Record.Finalize_Stage_Date__c},
+&quot;Qualifying&quot;, {!$Record.Qualifying_Stage_Date__c},
+&quot;Discovery&quot;, {!$Record.Discovery_Stage_Date__c},
+&quot;Proof of Value&quot;, {!$Record.Proof_of_Value_Stage_Date__c},
+&quot;Proposing&quot;, {!$Record.Proposing_Stage_Date__c},
+&quot;Finalizing&quot;, {!$Record.Finalizing_Stage_Date__c},
 &quot;Order Processing&quot;, {!$Record.Order_Processing_Stage_Date__c},
 &quot;Win Pending&quot;, {!$Record.Win_Pending_Stage_Date__c},
 TODAY() )</expression>
@@ -461,15 +919,30 @@ TODAY() )</expression>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordUpdates>
-        <name>Update_Develop_Stage_Date</name>
-        <label>Update Develop Stage Date</label>
-        <locationX>1238</locationX>
-        <locationY>431</locationY>
-        <connector>
-            <targetReference>Stage_Changed</targetReference>
-        </connector>
+        <name>Update_Closed_Stage_Date</name>
+        <label>Update Closed Stage Date</label>
+        <locationX>4802</locationX>
+        <locationY>395</locationY>
         <inputAssignments>
-            <field>Develop_Stage_Date__c</field>
+            <field>Discovery_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Finalizing_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proof_of_Value_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposing_Stage_Date__c</field>
             <value>
                 <elementReference>$Flow.CurrentDate</elementReference>
             </value>
@@ -477,12 +950,168 @@ TODAY() )</expression>
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <recordUpdates>
+        <name>Update_Closed_Stage_Date_0</name>
+        <label>Update Closed Stage Date</label>
+        <locationX>5066</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Finalizing_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proof_of_Value_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposing_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Closed_Stage_Date_0_0</name>
+        <label>Update Closed Stage Date</label>
+        <locationX>5330</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Finalizing_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proof_of_Value_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposing_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Closed_Stage_Date_0_0_0</name>
+        <label>Update Closed Stage Date</label>
+        <locationX>5594</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Finalizing_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposing_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Closed_Stage_Date_0_0_0_0</name>
+        <label>Update Closed Stage Date</label>
+        <locationX>5858</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Finalizing_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Develop_Stage_Date</name>
+        <label>Update Develop Stage Date</label>
+        <locationX>578</locationX>
+        <locationY>395</locationY>
+        <connector>
+            <targetReference>Stage_Changed</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Finalizing_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Finalizing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order_Processing_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order_Processing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proof_of_Value_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proof_of_Value_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposing_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Win_Pending_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Win_Pending_Stage_Date__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Develop_Stage_Date_0</name>
+        <label>Update Develop Stage Date</label>
+        <locationX>842</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Discovery_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Finalizing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order_Processing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proof_of_Value_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Win_Pending_Stage_Date__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
         <name>Update_Develop_Stage_Duration</name>
         <label>Update Develop Stage Duration</label>
-        <locationX>578</locationX>
-        <locationY>887</locationY>
+        <locationX>2492</locationX>
+        <locationY>911</locationY>
         <inputAssignments>
-            <field>Develop_Duration__c</field>
+            <field>Proof_of_Value_Duration__c</field>
             <value>
                 <elementReference>TotalDuration</elementReference>
             </value>
@@ -492,26 +1121,65 @@ TODAY() )</expression>
     <recordUpdates>
         <name>Update_Discover_Stage_Date</name>
         <label>Update Discover Stage Date</label>
-        <locationX>710</locationX>
-        <locationY>431</locationY>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
         <connector>
             <targetReference>Stage_Changed</targetReference>
         </connector>
         <inputAssignments>
-            <field>Discover_Stage_Date__c</field>
+            <field>Discovery_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Discovery_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Finalizing_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Finalizing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order_Processing_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order_Processing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proof_of_Value_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proof_of_Value_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposing_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Qualifying_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Qualifying_Stage_Date__c</field>
             <value>
                 <elementReference>$Flow.CurrentDate</elementReference>
             </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Win_Pending_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Win_Pending_Stage_Date__c</field>
         </inputAssignments>
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <recordUpdates>
         <name>Update_Discover_Stage_Duration</name>
         <label>Update Discover Stage Duration</label>
-        <locationX>50</locationX>
-        <locationY>887</locationY>
+        <locationX>1964</locationX>
+        <locationY>911</locationY>
         <inputAssignments>
-            <field>Discover_Duration__c</field>
+            <field>Qualifying_Duration__c</field>
             <value>
                 <elementReference>TotalDuration</elementReference>
             </value>
@@ -521,26 +1189,165 @@ TODAY() )</expression>
     <recordUpdates>
         <name>Update_Finalize_Stage_Date</name>
         <label>Update Finalize Stage Date</label>
-        <locationX>2030</locationX>
-        <locationY>431</locationY>
+        <locationX>2954</locationX>
+        <locationY>395</locationY>
         <connector>
             <targetReference>Stage_Changed</targetReference>
         </connector>
         <inputAssignments>
-            <field>Finalize_Stage_Date__c</field>
+            <field>Finalizing_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Finalizing_Stage_Date__c</field>
             <value>
                 <elementReference>$Flow.CurrentDate</elementReference>
             </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order_Processing_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order_Processing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Win_Pending_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Win_Pending_Stage_Date__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Finalize_Stage_Date_0</name>
+        <label>Update Finalize Stage Date</label>
+        <locationX>3218</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Discovery_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Finalizing_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order_Processing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proof_of_Value_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposing_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Win_Pending_Stage_Date__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Finalize_Stage_Date_0_0</name>
+        <label>Update Finalize Stage Date</label>
+        <locationX>3482</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Finalizing_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order_Processing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proof_of_Value_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposing_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Win_Pending_Stage_Date__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Finalize_Stage_Date_0_0_0</name>
+        <label>Update Finalize Stage Date</label>
+        <locationX>3746</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Finalizing_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order_Processing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proof_of_Value_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposing_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Win_Pending_Stage_Date__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Finalize_Stage_Date_0_0_0_0</name>
+        <label>Update Finalize Stage Date</label>
+        <locationX>4010</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Finalizing_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order_Processing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposing_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Win_Pending_Stage_Date__c</field>
         </inputAssignments>
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <recordUpdates>
         <name>Update_Finalize_Stage_Duration</name>
         <label>Update Finalize Stage Duration</label>
-        <locationX>1370</locationX>
-        <locationY>887</locationY>
+        <locationX>3020</locationX>
+        <locationY>911</locationY>
         <inputAssignments>
-            <field>Finalize_Duration__c</field>
+            <field>Finalizing_Duration__c</field>
             <value>
                 <elementReference>TotalDuration</elementReference>
             </value>
@@ -550,8 +1357,8 @@ TODAY() )</expression>
     <recordUpdates>
         <name>Update_Order_Processing_Stage_Date</name>
         <label>Update Order Processing Stage Date</label>
-        <locationX>2294</locationX>
-        <locationY>431</locationY>
+        <locationX>4274</locationX>
+        <locationY>395</locationY>
         <connector>
             <targetReference>Stage_Changed</targetReference>
         </connector>
@@ -564,41 +1371,139 @@ TODAY() )</expression>
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <recordUpdates>
-        <name>Update_Order_Processing_Stage_Duration</name>
-        <label>Update Order Processing Stage Duration</label>
-        <locationX>1634</locationX>
-        <locationY>887</locationY>
-        <inputAssignments>
-            <field>Order_Processing_Duration__c</field>
-            <value>
-                <elementReference>TotalDuration</elementReference>
-            </value>
-        </inputAssignments>
-        <inputReference>$Record</inputReference>
-    </recordUpdates>
-    <recordUpdates>
         <name>Update_Propose_Stage_Date</name>
         <label>Update Propose Stage Date</label>
-        <locationX>1766</locationX>
-        <locationY>431</locationY>
+        <locationX>1898</locationX>
+        <locationY>395</locationY>
         <connector>
             <targetReference>Stage_Changed</targetReference>
         </connector>
         <inputAssignments>
-            <field>Propose_Stage_Date__c</field>
+            <field>Finalizing_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Finalizing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order_Processing_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order_Processing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposing_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposing_Stage_Date__c</field>
             <value>
                 <elementReference>$Flow.CurrentDate</elementReference>
             </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Win_Pending_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Win_Pending_Stage_Date__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Propose_Stage_Date_0</name>
+        <label>Update Propose Stage Date</label>
+        <locationX>2162</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Discovery_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Finalizing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order_Processing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proof_of_Value_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposing_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Win_Pending_Stage_Date__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Propose_Stage_Date_0_0</name>
+        <label>Update Propose Stage Date</label>
+        <locationX>2426</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Finalizing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order_Processing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proof_of_Value_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposing_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Win_Pending_Stage_Date__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Propose_Stage_Date_0_0_0</name>
+        <label>Update Propose Stage Date</label>
+        <locationX>2690</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Finalizing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order_Processing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proof_of_Value_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposing_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Win_Pending_Stage_Date__c</field>
         </inputAssignments>
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <recordUpdates>
         <name>Update_Propose_Stage_Duration</name>
         <label>Update Propose Stage Duration</label>
-        <locationX>1106</locationX>
-        <locationY>887</locationY>
+        <locationX>2756</locationX>
+        <locationY>911</locationY>
         <inputAssignments>
-            <field>Propose_Duration__c</field>
+            <field>Proposing_Duration__c</field>
             <value>
                 <elementReference>TotalDuration</elementReference>
             </value>
@@ -608,26 +1513,59 @@ TODAY() )</expression>
     <recordUpdates>
         <name>Update_Qualify_Stage_Date</name>
         <label>Update Qualify Stage Date</label>
-        <locationX>974</locationX>
-        <locationY>431</locationY>
+        <locationX>314</locationX>
+        <locationY>395</locationY>
         <connector>
             <targetReference>Stage_Changed</targetReference>
         </connector>
         <inputAssignments>
-            <field>Qualify_Stage_Date__c</field>
+            <field>Discovery_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Discovery_Stage_Date__c</field>
             <value>
                 <elementReference>$Flow.CurrentDate</elementReference>
             </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Finalizing_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Finalizing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order_Processing_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order_Processing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proof_of_Value_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proof_of_Value_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposing_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Win_Pending_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Win_Pending_Stage_Date__c</field>
         </inputAssignments>
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <recordUpdates>
         <name>Update_Qualify_Stage_Duration</name>
         <label>Update Qualify Stage Duration</label>
-        <locationX>314</locationX>
-        <locationY>887</locationY>
+        <locationX>2228</locationX>
+        <locationY>911</locationY>
         <inputAssignments>
-            <field>Qualify_Duration__c</field>
+            <field>Discovery_Duration__c</field>
             <value>
                 <elementReference>TotalDuration</elementReference>
             </value>
@@ -637,37 +1575,107 @@ TODAY() )</expression>
     <recordUpdates>
         <name>Update_Validate_Stage_Date</name>
         <label>Update Validate Stage Date</label>
-        <locationX>1502</locationX>
-        <locationY>431</locationY>
+        <locationX>1106</locationX>
+        <locationY>395</locationY>
         <connector>
             <targetReference>Stage_Changed</targetReference>
         </connector>
         <inputAssignments>
-            <field>Validate_Stage_Date__c</field>
+            <field>Finalize_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Finalizing_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order_Processing_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order_Processing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proof_of_Value_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proof_of_Value_Stage_Date__c</field>
             <value>
                 <elementReference>$Flow.CurrentDate</elementReference>
             </value>
         </inputAssignments>
+        <inputAssignments>
+            <field>Proposing_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Win_Pending_Duration__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Win_Pending_Stage_Date__c</field>
+        </inputAssignments>
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <recordUpdates>
-        <name>Update_Validate_Stage_Duration</name>
-        <label>Update Validate Stage Duration</label>
-        <locationX>842</locationX>
-        <locationY>887</locationY>
+        <name>Update_Validate_Stage_Date_0</name>
+        <label>Update Validate Stage Date</label>
+        <locationX>1370</locationX>
+        <locationY>395</locationY>
         <inputAssignments>
-            <field>Validate_Duration__c</field>
+            <field>Discovery_Stage_Date__c</field>
             <value>
-                <elementReference>TotalDuration</elementReference>
+                <elementReference>$Flow.CurrentDate</elementReference>
             </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Finalizing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order_Processing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proof_of_Value_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Win_Pending_Stage_Date__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Validate_Stage_Date_0_0</name>
+        <label>Update Validate Stage Date</label>
+        <locationX>1634</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Finalizing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order_Processing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proof_of_Value_Stage_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposing_Stage_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Win_Pending_Stage_Date__c</field>
         </inputAssignments>
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <recordUpdates>
         <name>Update_Win_Pending_Stage_Date</name>
         <label>Update Win Pending Stage Date</label>
-        <locationX>2558</locationX>
-        <locationY>431</locationY>
+        <locationX>4538</locationX>
+        <locationY>395</locationY>
         <connector>
             <targetReference>Stage_Changed</targetReference>
         </connector>
@@ -679,21 +1687,8 @@ TODAY() )</expression>
         </inputAssignments>
         <inputReference>$Record</inputReference>
     </recordUpdates>
-    <recordUpdates>
-        <name>Update_Win_Pending_Stage_Duration</name>
-        <label>Update Win Pending Stage Duration</label>
-        <locationX>1898</locationX>
-        <locationY>887</locationY>
-        <inputAssignments>
-            <field>Win_Pending_Duration__c</field>
-            <value>
-                <elementReference>TotalDuration</elementReference>
-            </value>
-        </inputAssignments>
-        <inputReference>$Record</inputReference>
-    </recordUpdates>
     <start>
-        <locationX>1640</locationX>
+        <locationX>2960</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Stage_Decision</targetReference>

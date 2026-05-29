@@ -1,0 +1,88 @@
+<template>
+    <lightning-quick-action-panel header="Send Notes via Email">
+
+        <!-- Lookup Input -->
+        <div class="lookup-container">
+            <lightning-input type="search" label="Select Note" value={selectedNoteName} placeholder="Search Notes..."
+                onfocus={openDropdown} onchange={handleSearch} onblur={closeDropdown}>
+            </lightning-input>
+
+            <template if:true={dropdownOpen}>
+                <div class="dropdown">
+                    <template if:true={notes}>
+                        <template for:each={notes} for:item="note">
+                            <div key={note.Id} class="dropdown-item" data-id={note.Id} data-name={note.Name}
+                                onclick={selectNote}>
+                                {note.Name}
+                            </div>
+                        </template>
+                    </template>
+
+                    <template if:true={noNotesFound}>
+                        <div class="dropdown-empty">
+                            No Notes Found
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <div class="slds-form-element">
+                <label class="slds-form-element__label">To Address *</label>
+                <div class="slds-form-element__control">
+                    <!-- Search Input -->
+                    <lightning-input variant="label-hidden" type="search" placeholder="Search Users..."
+                        value={userSearchTerm} onchange={handleUserSearch} class="slds-m-bottom_small">
+                    </lightning-input>
+
+                    <!-- Inline search results -->
+                    <template if:true={showResults}>
+                        <div class="result-list">
+                            <template for:each={filteredUserOptions} for:item="user">
+                                <div key={user.value} class="result-item" data-id={user.value}
+                                    onclick={handleSelectUser}>
+                                    <lightning-icon icon-name="standard:user" size="x-small"
+                                        class="slds-m-right_xx-small">
+                                    </lightning-icon>
+                                    {user.label}
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+
+                    <!-- Default user pills (non-removable, styled as disabled) -->
+                    <template if:true={defaultUsers.length}>
+                        <div class="slds-m-top_x-small">
+                            <template for:each={defaultUsers} for:item="user">
+                                <span key={user.Id} class="default-user-pill">
+                                    <lightning-pill label={user.displayLabel} class="locked-pill">
+                                    </lightning-pill>
+                                </span>
+                            </template>
+                        </div>
+                    </template>
+
+                    <!-- Selected user pills (removable) -->
+                    <template if:true={selectedUsers.length}>
+                        <div class="slds-m-top_x-small">
+                            <template for:each={selectedUsers} for:item="user">
+                                <lightning-pill key={user.Id} label={user.displayLabel} name={user.Id}
+                                    onremove={handleRemoveUser}>
+                                </lightning-pill>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer with centered buttons -->
+        <div slot="footer" class="slds-text-align_center">
+            <lightning-button variant="neutral" label="Cancel" onclick={closeAction}>
+            </lightning-button>
+            <lightning-button variant="brand" label="Send Email" onclick={handleSendEmail} class="slds-m-left_small">
+            </lightning-button>
+        </div>
+
+    </lightning-quick-action-panel>
+</template>

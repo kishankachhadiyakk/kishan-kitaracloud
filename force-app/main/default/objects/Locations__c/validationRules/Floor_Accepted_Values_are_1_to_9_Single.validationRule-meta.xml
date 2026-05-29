@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Floor_Accepted_Values_are_1_to_9_Single</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+  ISBLANK(Floor__c),
+  NOT(
+    REGEX(
+      Floor__c,
+      &quot;^(?i:All|(?:-?[0-9]{1,3}(?:\\.[0-9]+)?)(?:,-?[0-9]{1,3}(?:\\.[0-9]+)?)*)$&quot;
+    )
+  )
+)</errorConditionFormula>
+    <errorDisplayField>Floor__c</errorDisplayField>
+    <errorMessage>Please Enter Valid Comma separate Values</errorMessage>
+</ValidationRule>

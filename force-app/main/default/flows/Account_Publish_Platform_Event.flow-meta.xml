@@ -87,7 +87,7 @@
             <assignToReference>Account_Event_Variable.Segment__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>$Record.Segment__c</elementReference>
+                <elementReference>$Record.CustomerSegment__c</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -216,7 +216,7 @@
             </value>
         </filters>
         <filters>
-            <field>Segment__c</field>
+            <field>CustomerSegment__c</field>
             <operator>IsChanged</operator>
             <value>
                 <booleanValue>true</booleanValue>
@@ -240,7 +240,7 @@
         <recordTriggerType>Update</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Active</status>
+    <status>Draft</status>
     <variables>
         <name>Account_Event_Variable</name>
         <dataType>SObject</dataType>

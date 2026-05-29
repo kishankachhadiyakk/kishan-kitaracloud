@@ -1,0 +1,19 @@
+<template>
+    <template if:true={showModal} style="max-width: fit-content;">
+        <div >
+        <lightning-modal-header label="Send Welcome Email"></lightning-modal-header>
+        <!-- BODY -->
+        <lightning-modal-body>
+            <div class="slds-modal__content slds-p-around_medium slds-align_absolute-center">
+                <p style="font-size:large">Are you sure you want to send a Welcome Email?</p>
+            </div>
+        </lightning-modal-body>
+        <!-- FOOTER -->
+        <lightning-modal-footer>
+            <lightning-button variant="brand" label="Yes" onclick={handleYesClick}
+                class="slds-m-right_small"></lightning-button>
+            <lightning-button variant="neutral" label="No" onclick={handleNoClick}></lightning-button>
+        </lightning-modal-footer>
+        </div>
+    </template>
+</template>

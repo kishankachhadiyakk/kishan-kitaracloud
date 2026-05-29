@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Exception_Log</name>
+        <label>Exception Log</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>FlowExceptionLog</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>FlowAPIName</name>
+            <value>
+                <stringValue>Opportunity_Update_POC_End_Date</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>FlowFaultMessage</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>LogEntryMessage</name>
+            <value>
+                <stringValue>Opportunity - Update POC End Date</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>RecordID</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>FlowExceptionLog</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>64.0</apiVersion>
+    <assignments>
+        <name>extend_POC_end_date_30_days</name>
+        <label>extend  POC end date 30 days</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>POCenddate_VAR</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>plus30days</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Opportunity_POC_end_date</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>extend_POC_end_date_60_days</name>
+        <label>extend POC end date 60 days</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>POCenddate_VAR</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>extend60days</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Opportunity_POC_end_date</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Check_opportunity</name>
+        <label>Check opportunity</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Extend_to_30_days</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.PoC_Form__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Extended 30 Days</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>extend_POC_end_date_30_days</targetReference>
+            </connector>
+            <label>Extend to 30 days</label>
+        </rules>
+        <rules>
+            <name>Extend_to_60_days</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.PoC_Form__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Extended 60 Days</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>extend_POC_end_date_60_days</targetReference>
+            </connector>
+            <label>Extend to 60 days</label>
+        </rules>
+    </decisions>
+    <description>Update POC End Date on opportunity based on POC Status and POC Start Date</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>extend60days</name>
+        <dataType>Date</dataType>
+        <expression>{!$Record.POC_End_Date__c} + 60</expression>
+    </formulas>
+    <formulas>
+        <name>Is_New</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <name>plus30days</name>
+        <dataType>Date</dataType>
+        <expression>{!$Record.POC_End_Date__c} + 30</expression>
+    </formulas>
+    <formulas>
+        <name>plus90days</name>
+        <dataType>Date</dataType>
+        <expression>{!$Record.POC_Date__c} + 90</expression>
+    </formulas>
+    <interviewLabel>Opportunity - {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Opportunity - Update POC end date</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Opportunity_POC_end_date</name>
+        <label>Update Opportunity POC end date</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <faultConnector>
+            <targetReference>Exception_Log</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>POC_End_Date__c</field>
+            <value>
+                <elementReference>POCenddate_VAR</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_opportunity</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>PoC_Form__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>Opportunity</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>POCenddate_VAR</name>
+        <dataType>Date</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

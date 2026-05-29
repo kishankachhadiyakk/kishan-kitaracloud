@@ -23,8 +23,8 @@
     <masterLabel>Partner Submission</masterLabel>
     <redirectToCustomDomain>true</redirectToCustomDomain>
     <referrerPolicyOriginWhenCrossOrigin>true</referrerPolicyOriginWhenCrossOrigin>
-    <siteAdmin>dhrumit@nilesecure.com</siteAdmin>
-    <siteGuestRecordDefaultOwner>dhrumit@nilesecure.com</siteGuestRecordDefaultOwner>
+    <siteAdmin>rick@nilesecure.com</siteAdmin>
+    <siteGuestRecordDefaultOwner>rick@nilesecure.com</siteGuestRecordDefaultOwner>
     <siteTemplate>SiteTemplate</siteTemplate>
     <siteType>Visualforce</siteType>
     <subdomain>nileglobal</subdomain>
